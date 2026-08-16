@@ -1,0 +1,28 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# EF Core
+*.db
+*.sqlite
+*.sqlite3
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+
+# Capacitor
+android/app/build/
+ios/App/build/
+.capacitor/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
