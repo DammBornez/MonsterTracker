@@ -62,6 +62,7 @@ Este proyecto es el portfolio central del plan de estudio del usuario hacia Desa
 
 ## Estado — actualizar esta sección al final de cada sesión de trabajo
 
-- **Fase actual**: 0 — repo recién creado, sin código todavía.
-- **Último hito**: setup inicial del proyecto (carpeta, git, CLAUDE.md).
-- **Próximo paso**: arrancar Fase 1 — scaffold del backend (ASP.NET Core Web API + EF Core + SQLite).
+- **Fase actual**: pipeline móvil validado, antes de arrancar Fase 1 formal (backend).
+- **Último hito**: `frontend/` (Angular standalone mínimo, pantalla casi en blanco) + Capacitor + plataforma Android agregada. Entorno de build Android instalado desde cero sin Android Studio (JDK 21 + Android SDK cmdline-tools, ver `docs/setup-entorno-android.md`) y **`gradlew assembleDebug` compila OK** — APK generado en `frontend/android/app/build/outputs/apk/debug/app-debug.apk`.
+- **Pendiente inmediato**: instalar el APK en el móvil físico del usuario (USB passthrough VirtualBox pendiente de confirmar) y verificar que efectivamente arranca y muestra la pantalla.
+- **Próximo paso después de eso**: arrancar Fase 1 — scaffold del backend (ASP.NET Core Web API + EF Core + SQLite), carpeta `backend/` en la raíz del repo (hermana de `frontend/`).
