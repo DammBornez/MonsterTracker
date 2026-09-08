@@ -7,20 +7,26 @@
 
 ## Arquitectura técnica
 
+> Nota: sección superada por `CLAUDE.md` → "Arquitectura" (fuente canónica). Resumen aquí solo para contexto histórico.
+
 ```
-Angular + Capacitor (móvil)  →  HTTP/JSON  →  ASP.NET Core Web API + EF Core  →  SQLite (dev) → SQL Server (después)
+React Native (móvil, CLI bare)  →  HTTP/JSON  →  ASP.NET Core Web API + EF Core  →  SQLite (dev) → SQL Server (después)
 ```
 
-- Backend: ASP.NET Core Web API en C# + EF Core. Empieza con SQLite para iterar rápido; migración a SQL Server más adelante cambiando el proveedor y regenerando migraciones (ojo con diferencias de tipos entre ambos).
-- Frontend: Angular consumiendo la API vía `HttpClient`.
-- Empaquetado móvil: Capacitor envuelve el build de Angular y da acceso a APIs nativas (cámara).
-- Escáner de código de barras: plugin `@capacitor-mlkit/barcode-scanning` (basado en Google ML Kit). Soporta EAN-13 y UPC-A — normalizar UPC-A (12 dígitos, típico de EE. UU.) añadiendo un cero a la izquierda para guardarlo como EAN-13 de 13 dígitos y evitar problemas de búsqueda.
+- Backend: ASP.NET Core Web API en C# + EF Core. Empieza con SQLite para iterar rápido; migración a SQL Server más adelante cambiando el proveedor y regenerando migraciones (ojo con diferencias de tipos entre ambos). Sin cambios por la decisión de frontend de abajo.
+- App móvil: React Native, CLI bare (no Expo) — decisión tomada el 2026-09-08, sustituye a Angular + Capacitor. Angular queda reservado para un eventual frontend web futuro.
+- Escáner de código de barras: `react-native-vision-camera` (Google ML Kit por debajo). Soporta EAN-13 y UPC-A — normalizar UPC-A (12 dígitos, típico de EE. UU.) añadiendo un cero a la izquierda para guardarlo como EAN-13 de 13 dígitos y evitar problemas de búsqueda.
 
 ## Modelo de datos
 
-- `MonsterProduct` (catálogo): `Id`, `Name`, `Flavor`, `Barcode`, `Country`/`Market` (para diferenciar versiones de importación), `ServingSizeMl`, `Calories`, `SugarG`, `CaffeineMg` + otros campos nutricionales opcionales a futuro.
-- `ConsumptionEntry` (registro): `Id`, `MonsterProductId` (FK), `ConsumedAt`, `Quantity`.
-- Relación 1-a-N entre ambas. Sin entidad de usuario.
+> Nota: sección superada por `CLAUDE.md` → "Modelo de datos" (fuente canónica, se actualiza con más frecuencia). Resumen aquí solo para contexto histórico.
+
+Una única base de datos con dos esquemas lógicos (`usuarios` y `monster`), no dos BD separadas (Azure SQL no permite JOIN entre bases de datos distintas sin funcionalidad adicional).
+
+- `usuarios.Consumos`: `Id`, `IdMonster` (FK), `FechaConsumo`, `Cantidad`.
+- `monster.Catalogo`: `Id` (PK autoincremental, no el barcode), `Nombre`, `Categoría`/`Línea`, `País`/`Mercado`, `Barcode` (UNIQUE), `Precio` (opcional), `Moneda` (opcional).
+- `monster.Nutricion`: `Id`, `IdMonster` (FK), `Cafeína`, `Azúcar`, `Calorías`, `Sal`, `Vitaminas`, `ServingSizeMl`.
+- Relación `Catalogo` 1-a-1 `Nutricion`, `Catalogo` 1-a-N `Consumos`. Sin entidad de usuario.
 
 ## Fuentes de datos para el catálogo
 
@@ -32,10 +38,10 @@ Angular + Capacitor (móvil)  →  HTTP/JSON  →  ASP.NET Core Web API + EF Cor
 
 ## Plan de construcción por fases
 
-1. Backend base: Web API + EF Core + SQLite, modelos, CRUD + endpoint de consumo, probado con Swagger.
+1. Backend base: Web API + EF Core + SQLite, modelos, CRUD + endpoint de consumo + endpoint de estadísticas agregadas por día (`GroupBy`), probado con Swagger.
 2. Semilla del catálogo (tus latas + fuentes externas).
-3. Frontend Angular en navegador (sin Capacitor), formulario manual, validar el flujo completo.
-4. Envolver con Capacitor + escáner, probar en móvil físico.
+3. Scaffold de la app React Native (CLI bare), formulario manual, validar el flujo completo.
+4. Integrar `react-native-vision-camera` + escáner, probar en móvil físico.
 5. Gráficas/dashboard.
 6. Migrar SQLite → SQL Server.
 

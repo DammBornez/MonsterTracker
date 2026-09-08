@@ -2,6 +2,8 @@
 
 Instalado el 2026-08-16 en la VM `W11-DOTNET-DEV`, con herramientas de línea de comandos únicamente (sin Android Studio), porque `winget` no puede completar instaladores `.msi` que piden elevación UAC en sesiones no interactivas.
 
+> **Actualización (2026-09-08)**: la app móvil pasa de Angular + Capacitor a React Native CLI bare (ver `CLAUDE.md` → "Arquitectura"). JDK 21, Android SDK, variables de entorno y licencias de este documento **siguen vigentes tal cual** — React Native CLI bare también compila con Gradle sobre una carpeta `android/` nativa. Lo único que queda obsoleto es la sección "Comandos de referencia" de más abajo (específica de Capacitor) y la mención a `@capacitor/android` como motivo de exigir JDK 21.
+
 ## JDK — Eclipse Temurin **21** (no 17)
 
 `@capacitor/android` 7.x exige `sourceCompatibility`/`targetCompatibility` = Java 21 (falla con "invalid source release: 21" en JDK 17). Se instaló como **zip portable** (no el instalador `.msi`, que requiere UAC):
