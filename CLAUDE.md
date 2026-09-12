@@ -33,10 +33,11 @@ React Native (móvil, CLI bare)  →  HTTP/JSON  →  ASP.NET Core Web API + EF 
 Una única base de datos física con **dos esquemas lógicos** (`usuarios` y `monster`), no dos bases de datos separadas. Motivo: Azure SQL Database no permite JOIN directo entre bases de datos distintas sin funcionalidad adicional, y la consulta más habitual de la app (cruzar consumos con catálogo/nutrición para los contadores) necesita justo ese cruce. Con esquemas dentro de una única BD se mantiene el mismo aislamiento lógico sin ese problema, y funciona igual en SQLite que en Azure SQL.
 
 - **`usuarios.Consumos`**: `Id`, `IdMonster` (FK), `FechaConsumo`, `Cantidad`.
-- **`monster.Catalogo`**: `Id` (PK autoincremental — **no** el `Barcode`, así se puede corregir un barcode mal introducido sin romper las FK de consumos ya registrados), `Nombre`, `Categoría`/`Línea`, `País`/`Mercado`, `Barcode` (UNIQUE), `Precio` (opcional), `Moneda` (opcional).
-- **`monster.Nutricion`**: `Id`, `IdMonster` (FK), `Cafeína`, `Azúcar`, `Calorías`, `Sal`, `Vitaminas`, `ServingSizeMl` (tamaño de referencia, imprescindible para que los valores nutricionales tengan sentido).
+- **`monster.Catalogo`**: `Id` (PK autoincremental — **no** el `Barcode`, así se puede corregir un barcode mal introducido sin romper las FK de consumos ya registrados), `Nombre` (nombre comercial completo), `Sabor` (nombre normalizado del sabor, ej. "Original Green" — clave para agrupar variantes de tamaño/país del mismo sabor en gráficas por tipo), `Categoría`/`Línea` (opcional), `País`/`Mercado`, `Barcode` (**UNIQUE, nullable** — hay variantes de país/sabor conocidas pero con barcode aún sin confirmar; SQLite/SQL Server permiten múltiples `NULL` bajo índice único), `Descripción` (opcional, texto genérico/de marketing), `DescripciónFuenteUrl` (opcional), `Notas` (opcional, avisos de fiabilidad del dato, ej. discrepancias entre fuentes), `Precio` (opcional), `Moneda` (opcional).
+- **`monster.Nutricion`**: `Id`, `IdMonster` (FK), `Cafeína`, `Azúcar`, `Calorías`, `Sodio` (mg — **no** "Sal": las fuentes dan sodio, no el equivalente en sal/NaCl, y no se convierte para no introducir un dato estimado), `Taurina` (mg, opcional — ingrediente característico de los energéticos), `NutrientesExtraJson` (texto JSON libre y opcional, para vitaminas/minerales/aminoácidos/ginseng/guaraná y demás nutrientes secundarios que varían mucho de un producto a otro — sin columna propia por cada uno), `ServingSizeMl` (tamaño de referencia, imprescindible para que los valores nutricionales tengan sentido).
 - Relación `Catalogo` 1-a-1 `Nutricion`, `Catalogo` 1-a-N `Consumos`. Sin entidad de usuario.
 - El barcode es único por combinación **sabor + tamaño + país/mercado**, no por sabor: el mismo sabor en dos países, o la misma lata individual vs. en pack, son filas distintas del catálogo.
+- **Metadatos de procedencia por campo** (qué fuente dio cada dato nutricional) **no se guardan en la BD** — viven solo en el JSON de semilla versionado en el repo (ver "Fuentes de datos para el catálogo"), que es la referencia de auditoría. La BD solo guarda `Notas` como aviso legible suelto, no el detalle campo a campo.
 
 ## Fuentes de datos para el catálogo
 
@@ -45,6 +46,8 @@ Una única base de datos física con **dos esquemas lógicos** (`usuarios` y `mo
 3. Caffeineinformer.com — cafeína (dato flojo en Open Food Facts), útil para importados de EE. UU.
 4. USDA FoodData Central — verificación de formulaciones USA.
 5. monsterenergy.com (dominio por país) — desempate si las fuentes no coinciden.
+
+Ya existe una primera consolidación real de estas fuentes en `monster_products_consolidated (1).json` (139 productos, ~33% con barcode+nutrición completos, resto pendiente de completar vía el flujo de catálogo completable). Al importarla: **fusionar entradas que comparten el mismo barcode** (el JSON trae ~3 casos de un mismo producto con dos nombres — ej. renombrado de línea, o ficha en dos idiomas — que violarían la `UNIQUE` de `Barcode` si se insertan tal cual).
 
 ## Plan de construcción por fases (Alfa)
 
