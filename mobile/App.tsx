@@ -13,16 +13,24 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import BottomNavBar from './src/navigation/BottomNavBar';
 import { TABS, TabKey } from './src/navigation/tabs';
 import PlaceholderScreen from './src/screens/PlaceholderScreen';
+import InicioScreen from './src/screens/InicioScreen';
 
 function App() {
   const [activeTab, setActiveTab] = useState<TabKey>('inicio');
   const activeLabel = TABS.find(tab => tab.key === activeTab)?.label ?? '';
 
+  function renderActiveScreen() {
+    if (activeTab === 'inicio') {
+      return <InicioScreen />;
+    }
+    return <PlaceholderScreen title={activeLabel} />;
+  }
+
   return (
     <SafeAreaProvider>
       <StatusBar barStyle="light-content" backgroundColor="#000000" />
       <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
-        <PlaceholderScreen title={activeLabel} />
+        {renderActiveScreen()}
       </SafeAreaView>
       <SafeAreaView style={styles.navBarSafeArea} edges={['bottom', 'left', 'right']}>
         <BottomNavBar activeTab={activeTab} onSelectTab={setActiveTab} />
