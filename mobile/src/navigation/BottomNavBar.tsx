@@ -23,9 +23,7 @@ function BottomNavBar({ activeTab, onSelectTab }: Props) {
             style={styles.tab}
             onPress={() => onSelectTab(tab.key)}
             android_ripple={{ color: '#333333' }}>
-            <Text style={[styles.icon, isActive && styles.iconActive]}>
-              {tab.icon}
-            </Text>
+            <tab.icon width={22} height={22} color={isActive ? '#FFFFFF' : '#888888'} />
             <Text style={[styles.label, isActive && styles.labelActive]}>
               {tab.label}
             </Text>
