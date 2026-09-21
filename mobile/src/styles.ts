@@ -7,18 +7,38 @@ import { StyleSheet } from 'react-native';
 import colors from './colors';
 
 const styles = {
-  mainContainer: StyleSheet.create({
-    background: {
-      flex: 1,
-      backgroundColor: colors.background,
-    },
-  }),
-
-  header: StyleSheet.create({
+  main: StyleSheet.create({
     container: {
       flex: 1,
       backgroundColor: colors.background,
     },
+    centeredContainer: {
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    divider: {
+      width: 1,
+      alignSelf: 'stretch',
+      backgroundColor: colors.border,
+    },
+  }),
+
+  progressBar: StyleSheet.create({
+  track: {
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: colors.border,
+    overflow: 'hidden',
+    alignSelf: 'stretch',
+    marginTop: 6,
+  },
+  fill: {
+    height: '100%',
+    borderRadius: 3,
+  },
+}),
+
+  header: StyleSheet.create({
     header: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -44,11 +64,45 @@ const styles = {
       marginTop: 2,
     },
   }),
-  dataDiv: StyleSheet.create({
-    container: {
-      backgroundColor: 'green',
-      borderRadius: 5,
-      width: '90%',
+
+
+  CaffSugarData: StyleSheet.create({
+    doubleContainer: {
+      flexDirection: 'row',
+      alignSelf: 'stretch',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      marginHorizontal: 16,
+      paddingHorizontal: 20,
+      paddingVertical: 16,
+      backgroundColor: colors.surface,
+      borderRadius: 16,
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+    },
+    content: {
+      flexDirection: 'column',
+      alignItems: 'flex-start',
+    },
+    infoText: {
+      color: colors.textMuted,
+      fontSize: 14,
+      paddingVertical: 4,
+    },
+    primaryValue_S: {
+      color: colors.primary,
+      fontSize: 30,
+      fontWeight: '700',
+    },
+    primaryValue_A: {
+      color: colors.secondary,
+      fontSize: 30,
+      fontWeight: '700',
+    },
+    SecondaryValue: {
+      color: colors.text,
+      fontSize: 13,
+      fontWeight: '400',
     }
   }),
 };
