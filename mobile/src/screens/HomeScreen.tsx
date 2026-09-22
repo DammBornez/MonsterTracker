@@ -1,6 +1,5 @@
 /**
- * Pantalla de inicio de la aplicación: cabecera con garras de Monster,
- * saludo + eslogan y acceso a ajustes.
+ * Pantalla de inicio de la aplicación
  */
 
 import { Image, Text, View } from 'react-native';

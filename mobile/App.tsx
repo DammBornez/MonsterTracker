@@ -14,6 +14,7 @@ import BottomNavBar from './src/navigation/BottomNavBar';
 import { TABS, TabKey } from './src/navigation/tabs';
 import PlaceholderScreen from './src/screens/PlaceholderScreen';
 import HomeScreen from './src/screens/HomeScreen';
+import ScannerScreen from './src/screens/ScannerScreen';
 
 function App() {
   const [activeTab, setActiveTab] = useState<TabKey>('inicio');
@@ -22,6 +23,9 @@ function App() {
   function renderActiveScreen() {
     if (activeTab === 'inicio') {
       return <HomeScreen  />;
+    }
+    else if (activeTab === 'escaner') {
+      return <ScannerScreen />;
     }
     return <PlaceholderScreen title={activeLabel} />;
   }
