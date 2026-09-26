@@ -8,6 +8,7 @@ import { Camera, useCameraDevice, useCodeScanner } from 'react-native-vision-cam
 import { CodeScanner } from 'react-native-vision-camera';
 import { useCameraPermission } from 'react-native-vision-camera'
 import { fetchCatalogoByBarcode } from '../services/catalogApi';
+import { postConsumo } from '../services/consumoApi';
 
 
 function ScannerScreen() {
@@ -23,6 +24,7 @@ function ScannerScreen() {
         try {
             const producto = await fetchCatalogoByBarcode(barcode);
             if (producto) {
+                await postConsumo(producto.id, 1);
                 ToastAndroid.show(`${producto.nombre} (${producto.sabor ?? 'sin sabor'})`, ToastAndroid.LONG);
             } else {
                 ToastAndroid.show(`No está en el catálogo: ${barcode}`, ToastAndroid.LONG);

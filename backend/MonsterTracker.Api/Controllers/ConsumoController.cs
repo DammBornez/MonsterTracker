@@ -39,5 +39,21 @@ namespace MonsterTracker.Api.Controllers
 
             return Ok(response);
         }
+
+        [HttpGet]
+        public async Task<ActionResult<ConsumoResponse[]>> GetConsumos()
+        {
+            var consumos = await context.Consumos
+                .Select(c => new ConsumoResponse
+                {
+                    Id = c.Id,
+                    IdMonster = c.IdMonster,
+                    Cantidad = c.Cantidad,
+                    FechaConsumo = c.FechaConsumo,
+                })
+                .ToListAsync();
+
+            return Ok(consumos);
+        }
     }
 }

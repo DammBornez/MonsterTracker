@@ -66,6 +66,20 @@ const styles = {
   }),
 
 
+  history: StyleSheet.create({
+    container: {
+      flex: 1,
+      paddingTop: 22,
+      backgroundColor: colors.background,
+    },
+    item: {
+      padding: 10,
+      fontSize: 18,
+      height: 44,
+      color: colors.text,
+    },
+  }),
+
   CaffSugarData: StyleSheet.create({
     doubleContainer: {
       flexDirection: 'row',

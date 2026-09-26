@@ -15,6 +15,7 @@ import { TABS, TabKey } from './src/navigation/tabs';
 import PlaceholderScreen from './src/screens/PlaceholderScreen';
 import HomeScreen from './src/screens/HomeScreen';
 import ScannerScreen from './src/screens/ScannerScreen';
+import HistoryScreen from './src/screens/HistoryScreen'
 
 function App() {
   const [activeTab, setActiveTab] = useState<TabKey>('inicio');
@@ -26,6 +27,9 @@ function App() {
     }
     else if (activeTab === 'escaner') {
       return <ScannerScreen />;
+    }
+    else if (activeTab === 'historial') {
+      return <HistoryScreen />;
     }
     return <PlaceholderScreen title={activeLabel} />;
   }
