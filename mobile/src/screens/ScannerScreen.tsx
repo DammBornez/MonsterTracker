@@ -2,8 +2,8 @@
  * Vista con el escáner de códigos de barras para registrarlas monster 
  */
 
-import { useEffect } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect, useRef } from 'react';
+import { StyleSheet, Text, View, ToastAndroid } from 'react-native';
 import { Camera, useCameraDevice, useCodeScanner } from 'react-native-vision-camera'
 import { CodeScanner } from 'react-native-vision-camera';
 import { useCameraPermission } from 'react-native-vision-camera'
@@ -16,12 +16,20 @@ function ScannerScreen() {
     //const isForeground = useIsForeground()
     const isActive = true //isFocused && isForeground
     const device = useCameraDevice('back');
+    const isProcessing = useRef(false);
+
     const codeScanner = useCodeScanner({
-    codeTypes: ['qr', 'ean-13'],
+    codeTypes: ['ean-13', 'upc-a'],
     onCodeScanned: (codes) => {
-        console.log(`Scanned ${codes.length} codes!`)
-    }
-    })
+        if (isProcessing.current) return;
+        const code = codes[0];
+        if (!code?.value) return;
+
+        isProcessing.current = true;
+        const normalizedValue = normalizeBarcode(code.value, code.type);
+        ToastAndroid.show(normalizedValue, ToastAndroid.LONG);
+    },
+    });
 
     useEffect(() => { if (!hasPermission) requestPermission()}, [hasPermission])
 
@@ -37,6 +45,13 @@ function ScannerScreen() {
           enableZoomGesture={true}
         />
     )
+}
+
+function normalizeBarcode(value: string, type: string): string {
+  if (type === 'upc-a' && value.length === 12) {
+    return '0' + value;
+  }
+  return value;
 }
 
 export default ScannerScreen;
