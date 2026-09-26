@@ -14,14 +14,17 @@ builder.Services.AddDbContext<MonsterTrackerContext>(options =>
 
 var app = builder.Build();
 
-// "dotnet run -- seed": importa Seed/monster_products_consolidated.json a la BD y sale,
-// sin arrancar el servidor. Repetible — no hace nada si Catalogo ya tiene datos.
+// "dotnet run -- seed [archivo.json]": importa Seed/<archivo.json> (por defecto
+// monster_products_consolidated.json) a la BD y sale, sin arrancar el servidor.
+// Repetible — no hace nada si Catalogo ya tiene datos.
 if (args.Contains("seed"))
 {
     using var scope = app.Services.CreateScope();
     var db = scope.ServiceProvider.GetRequiredService<MonsterTrackerContext>();
     var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
-    var seedPath = Path.Combine(AppContext.BaseDirectory, "Seed", "monster_products_consolidated.json");
+    var seedFileName = args.SkipWhile(a => a != "seed").Skip(1).FirstOrDefault()
+                        ?? "monster_products_consolidated.json";
+    var seedPath = Path.Combine(AppContext.BaseDirectory, "Seed", seedFileName);
 
     await CatalogSeeder.SeedAsync(db, seedPath, logger);
     return;

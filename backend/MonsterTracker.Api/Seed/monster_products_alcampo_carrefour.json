@@ -1,0 +1,731 @@
+[
+  {
+    "name": "MONSTER Energy Bebida energética ultra peachy keen lata 500 ml.",
+    "flavor": "Ultra Peachy Keen",
+    "categoria": "Ultra",
+    "barcode": "5061013945042",
+    "barcodeType": "EAN-13",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 15,
+    "sugarG": 0,
+    "caffeineMg": 150,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "pantothenicAcidMgPerCan": 4.2,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "saltGPer100ml": 0.15
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "Confirmado en tienda (Alcampo + Carrefour)",
+      "nutrition": "Etiqueta oficial vía Alcampo y Carrefour"
+    }
+  },
+  {
+    "name": "MONSTER Energy Ultra golden pineapple Bebida energética sin azúcar y con sabor a piña lata 500 ml.",
+    "flavor": "Ultra Golden Pineapple",
+    "categoria": "Ultra",
+    "barcode": "5060896626864",
+    "barcodeType": "EAN-13",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 10,
+    "sugarG": 0,
+    "caffeineMg": 150,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "pantothenicAcidMgPerCan": 4.2,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "saltGPer100ml": 0.11
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "Confirmado en tienda (Alcampo + Carrefour)",
+      "nutrition": "Etiqueta oficial vía Alcampo y Carrefour"
+    }
+  },
+  {
+    "name": "MONSTER Energy Ultra Rosa Bebida energética lata 500 ml.",
+    "flavor": "Ultra Rosa",
+    "categoria": "Ultra",
+    "barcode": "5060947541795",
+    "barcodeType": "EAN-13",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 15,
+    "sugarG": 0,
+    "caffeineMg": 150,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "pantothenicAcidMgPerCan": 4.2,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "saltGPer100ml": 0.2
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "Confirmado en tienda (Alcampo + Carrefour)",
+      "nutrition": "Etiqueta oficial vía Alcampo y Carrefour"
+    }
+  },
+  {
+    "name": "MONSTER Absolutely energy Bebida energética zero azúcar lata de 500ml",
+    "flavor": "Absolutely Zero",
+    "categoria": "Absolutely Zero",
+    "barcode": "5056784920855",
+    "barcodeType": "EAN-13",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 15,
+    "sugarG": 0,
+    "caffeineMg": 150,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "riboflavinMgPerCan": 0.7,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "saltGPer100ml": 0.2
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "Confirmado en tienda (Alcampo + Carrefour)",
+      "nutrition": "Etiqueta oficial vía Alcampo y Carrefour"
+    }
+  },
+  {
+    "name": "MONSTER Energy Zero Sugar Bebida energética zero azúcares lata 500 ml.",
+    "flavor": "Zero Sugar",
+    "categoria": "Original",
+    "barcode": "5056784917138",
+    "barcodeType": "EAN-13",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 15,
+    "sugarG": 0,
+    "caffeineMg": 150,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "riboflavinMgPerCan": 0.7,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "saltGPer100ml": 0.21
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "Confirmado en tienda (Alcampo + Carrefour)",
+      "nutrition": "Etiqueta oficial vía Alcampo y Carrefour"
+    }
+  },
+  {
+    "name": "MONSTER Energy Ultra paradise Bebida energética sin azúcar lata de 500ml",
+    "flavor": "Ultra Paradise",
+    "categoria": "Ultra",
+    "barcode": "5056784918043",
+    "barcodeType": "EAN-13",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 15,
+    "sugarG": 0,
+    "caffeineMg": 150,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "pantothenicAcidMgPerCan": 4.2,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "saltGPer100ml": 0.16
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "Confirmado en tienda (Alcampo + Carrefour)",
+      "nutrition": "Etiqueta oficial vía Alcampo y Carrefour"
+    }
+  },
+  {
+    "name": "MONSTER Energy White Bebida energética ultra lata de 500 ml.",
+    "flavor": "Ultra White",
+    "categoria": "Ultra",
+    "barcode": "5060337501316",
+    "barcodeType": "EAN-13",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 10,
+    "sugarG": 0,
+    "caffeineMg": 150,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "pantothenicAcidMgPerCan": 4.2,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "saltGPer100ml": 0.2
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Sal 0.2g/100ml en Alcampo (=1000mg sodio/500ml). Open Food Facts para el mismo EAN daba sal 0.04g/100ml (5x menos) — discrepancia entre fuentes, priorizar Alcampo/Carrefour por ser transcripción directa de la etiqueta oficial. Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "Confirmado en tienda (Alcampo)",
+      "nutrition": "Etiqueta oficial vía Alcampo"
+    }
+  },
+  {
+    "name": "MONSTER Energy Rehab Bebida energética, sabor wildberry lata 50 cl.",
+    "flavor": "Rehab Wildberry",
+    "categoria": "Rehab",
+    "barcode": "5056784920350",
+    "barcodeType": "EAN-13",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 50,
+    "sugarG": 10,
+    "caffeineMg": 160,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "pantothenicAcidMgPerCan": 4.2,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "magnesiumMgPerCan": 13.7,
+      "saltGPer100ml": 0.13
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Sin gas, con electrolitos (línea Rehab). No lleva declaración 'Zero Azúcar' (2g azúcar/100ml). Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "Confirmado en tienda (Alcampo)",
+      "nutrition": "Etiqueta oficial vía Alcampo"
+    }
+  },
+  {
+    "name": "MONSTER Energy Ultra red Bebida energética lata de 500 ml.",
+    "flavor": "Ultra Red",
+    "categoria": "Ultra",
+    "barcode": "5060337501378",
+    "barcodeType": "EAN-13",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 15,
+    "sugarG": 0,
+    "caffeineMg": 150,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "pantothenicAcidMgPerCan": 4.2,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "saltGPer100ml": 0.19
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "Confirmado en tienda (Alcampo + Carrefour)",
+      "nutrition": "Etiqueta oficial vía Alcampo y Carrefour"
+    }
+  },
+  {
+    "name": "MONSTER Energy Bebida energética lata de 500 ml.",
+    "flavor": "Original Green",
+    "categoria": "Original",
+    "barcode": "5060166690380",
+    "barcodeType": "EAN-13",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 235,
+    "sugarG": 55,
+    "caffeineMg": 160,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "riboflavinMgPerCan": 0.7,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "saltGPer100ml": 0.19
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Fórmula original con azúcar (Monster Energy 'verde' clásico), no Zero. Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "Confirmado en tienda (Alcampo + Carrefour)",
+      "nutrition": "Etiqueta oficial vía Alcampo y Carrefour"
+    }
+  },
+  {
+    "name": "MONSTER Energy Rehab lemonade Bebida energética con té chá y limonada lata de 500ml",
+    "flavor": "Rehab Lemonade",
+    "categoria": "Rehab",
+    "barcode": "5060166697778",
+    "barcodeType": "EAN-13",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 50,
+    "sugarG": 10.5,
+    "caffeineMg": 160,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "riboflavinMgPerCan": 0.7,
+      "pantothenicAcidMgPerCan": 4.2,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "magnesiumMgPerCan": 14.1,
+      "saltGPer100ml": 0.15
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Sin gas, línea Rehab, con electrolitos. 50kcal por lata de 500ml según etiqueta. Carrefour lo vende como 'Rehab tea+lemonade' (mismo producto). Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "Confirmado en tienda (Alcampo + Carrefour)",
+      "nutrition": "Etiqueta oficial vía Alcampo y Carrefour"
+    }
+  },
+  {
+    "name": "MONSTER Energy Ultra fiesta Bebida energética con sabor a mango y zero azúcar Lata 500ml",
+    "flavor": "Ultra Fiesta Mango",
+    "categoria": "Ultra",
+    "barcode": "5056784917862",
+    "barcodeType": "EAN-13",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 15,
+    "sugarG": 0,
+    "caffeineMg": 150,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "pantothenicAcidMgPerCan": 4.2,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "saltGPer100ml": 0.2
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "Confirmado en tienda (Alcampo + Carrefour)",
+      "nutrition": "Etiqueta oficial vía Alcampo y Carrefour"
+    }
+  },
+  {
+    "name": "MONSTER Energy Aussie Style Lemonade Bebida energética estilo limonada, lata 500 ml.",
+    "flavor": "Aussie Style Lemonade",
+    "categoria": "Juiced",
+    "barcode": "5060947542013",
+    "barcodeType": "EAN-13",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 210,
+    "sugarG": 48.5,
+    "caffeineMg": 160,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "riboflavinMgPerCan": 0.7,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "saltGPer100ml": 0.08
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Con azúcar (no Zero). No vegetariano/vegano según Alcampo. Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "Confirmado en tienda (Alcampo + Carrefour)",
+      "nutrition": "Etiqueta oficial vía Alcampo y Carrefour"
+    }
+  },
+  {
+    "name": "MONSTER Energy Zero sugar full throttle Bebida energética sin azúcar lata de 500ml",
+    "flavor": "Full Throttle",
+    "categoria": "Original",
+    "barcode": "5060896625669",
+    "barcodeType": "EAN-13",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 15,
+    "sugarG": 0,
+    "caffeineMg": 150,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "riboflavinMgPerCan": 0.7,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "saltGPer100ml": 0.16
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "Confirmado en tienda (Alcampo + Carrefour)",
+      "nutrition": "Etiqueta oficial vía Alcampo y Carrefour"
+    }
+  },
+  {
+    "name": "MONSTER Ultra watermelon energy Bebida energética sin azúcar con sabor a sandía lata de 500ml",
+    "flavor": "Ultra Watermelon",
+    "categoria": "Ultra",
+    "barcode": "5060896621548",
+    "barcodeType": "EAN-13",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 15,
+    "sugarG": 0,
+    "caffeineMg": 150,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "pantothenicAcidMgPerCan": 4.2,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "saltGPer100ml": 0.1
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "Confirmado en tienda (Alcampo + Carrefour)",
+      "nutrition": "Etiqueta oficial vía Alcampo y Carrefour"
+    }
+  },
+  {
+    "name": "MONSTER Energy Juiced Bad Apple Bebida energética lata 500ml",
+    "flavor": "Juiced Bad Apple",
+    "categoria": "Juiced",
+    "barcode": "5061013944748",
+    "barcodeType": "EAN-13",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 180,
+    "sugarG": 41,
+    "caffeineMg": 160,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "riboflavinMgPerCan": 0.7,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "saltGPer100ml": 0.17
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Sub-marca 'Bad Apple' de Monster, con azúcar (no Zero). Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "Confirmado en tienda (Alcampo + Carrefour)",
+      "nutrition": "Etiqueta oficial vía Alcampo y Carrefour"
+    }
+  },
+  {
+    "name": "MONSTER Energy Juiced Monarch Bebida energética con ligero sabor a nectarina y melocotón lata de 500ml",
+    "flavor": "Juiced Monarch",
+    "categoria": "Juiced",
+    "barcode": "5060751213550",
+    "barcodeType": "EAN-13",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 220,
+    "sugarG": 50,
+    "caffeineMg": 160,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "riboflavinMgPerCan": 0.7,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "saltGPer100ml": 0.1
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Con azúcar (no Zero). Sin ficha propia en Carrefour (el enlace de búsqueda redirige a la categoría). Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "Confirmado en tienda (Alcampo)",
+      "nutrition": "Etiqueta oficial vía Alcampo"
+    }
+  },
+  {
+    "name": "MONSTER Energy Bebida energética juiced viking berry lata 500 ml.",
+    "flavor": "Juiced Viking Berry",
+    "categoria": "Juiced",
+    "barcode": "5056784911495",
+    "barcodeType": "EAN-13",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 210,
+    "sugarG": 49,
+    "caffeineMg": 150,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "riboflavinMgPerCan": 0.7,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "saltGPer100ml": 0.1
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "INCONSISTENCIA EN LA FICHA DE ALCAMPO: dice 'Zero azúcar' pero la tabla muestra 9.8g de azúcares/100ml. Tratar 'Zero azúcar' como no fiable; los 9.8g/100ml de la tabla son el dato correcto (con azúcar, como el resto de la línea Juiced). Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "Confirmado en tienda (Alcampo)",
+      "nutrition": "Etiqueta oficial vía Alcampo"
+    }
+  },
+  {
+    "name": "MONSTER Energy Juiced Mixxd Punch Bebida Energética lata 500 ml.",
+    "flavor": "Juiced Mixxd Punch",
+    "categoria": "Juiced",
+    "barcode": "",
+    "barcodeType": "",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 190,
+    "sugarG": 45,
+    "caffeineMg": 160,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "riboflavinMgPerCan": 0.7,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "saltGPer100ml": 0.05
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Alcampo tenía ingredientes pero SIN tabla nutricional ni EAN; nutrición completada con la ficha de Carrefour (que tampoco publica EAN). Pendiente de EAN por otra vía. Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "No publicado por ninguna de las tiendas consultadas",
+      "nutrition": "Etiqueta oficial vía Alcampo (solo ingredientes) y Carrefour (nutrición)"
+    }
+  },
+  {
+    "name": "MONSTER Energy Juiced khaotic Bebida energética lata 500 ml.",
+    "flavor": "Juiced Khaotic",
+    "categoria": "Juiced",
+    "barcode": "5060896621739",
+    "barcodeType": "EAN-13",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 170,
+    "sugarG": 39,
+    "caffeineMg": 160,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "riboflavinMgPerCan": 0.7,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "saltGPer100ml": 0.06
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Con azúcar (no Zero). Sin ficha propia encontrada en Carrefour. Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "Confirmado en tienda (Alcampo)",
+      "nutrition": "Etiqueta oficial vía Alcampo"
+    }
+  },
+  {
+    "name": "MONSTER Energy Juiced Mango Loco bebida energética con sabor a mango lata de 500 ml.",
+    "flavor": "Mango Loco",
+    "categoria": "Juiced",
+    "barcode": "5060639121915",
+    "barcodeType": "EAN-13",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 240,
+    "sugarG": 55,
+    "caffeineMg": 160,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "riboflavinMgPerCan": 0.7,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "saltGPer100ml": 0.05
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Mismo EAN que 'Monster Mango Loco (España)' ya presente en Seed/monster_products_consolidated.json del proyecto — confirma el dato existente, no crear duplicado en la BD. Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "Confirmado en tienda (Alcampo)",
+      "nutrition": "Etiqueta oficial vía Alcampo"
+    }
+  },
+  {
+    "name": "MONSTER Energy Bebida energética ultra strawberry dreams lata 500 ml",
+    "flavor": "Ultra Strawberry Dreams",
+    "categoria": "Ultra",
+    "barcode": "5056784917954",
+    "barcodeType": "EAN-13",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 10,
+    "sugarG": 0,
+    "caffeineMg": 150,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "pantothenicAcidMgPerCan": 4.2,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "saltGPer100ml": 0.16
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "Confirmado en tienda (Alcampo + Carrefour)",
+      "nutrition": "Etiqueta oficial vía Alcampo y Carrefour"
+    }
+  },
+  {
+    "name": "MONSTER Energy Bebida energética ultra fantasy ruby red lata 500 ml.",
+    "flavor": "Ultra Fantasy Ruby Red",
+    "categoria": "Ultra",
+    "barcode": "5056784910788",
+    "barcodeType": "EAN-13",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 15,
+    "sugarG": 0,
+    "caffeineMg": 160,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "pantothenicAcidMgPerCan": 4.2,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "saltGPer100ml": 0.21
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "Confirmado en tienda (Alcampo + Carrefour)",
+      "nutrition": "Etiqueta oficial vía Alcampo y Carrefour"
+    }
+  },
+  {
+    "name": "MONSTER Energy Juiced Rio Punch Bebida energética lata 500 ml.",
+    "flavor": "Juiced Rio Punch",
+    "categoria": "Juiced",
+    "barcode": "5056784902882",
+    "barcodeType": "EAN-13",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 150,
+    "sugarG": 35,
+    "caffeineMg": 160,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "riboflavinMgPerCan": 0.7,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "saltGPer100ml": 0.1
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Confirmado por Carrefour: 7g azúcar/100ml. La ficha de Alcampo decía 'Sin azúcar' en el texto (error de esa web), pero su propia tabla ya daba 7g — dato correcto conservado aquí. Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "Confirmado en tienda (Alcampo + Carrefour)",
+      "nutrition": "Etiqueta oficial vía Alcampo y Carrefour"
+    }
+  },
+  {
+    "name": "MONSTER Energy Lando Norris Bebida energética zero sugar, sin azúcar lata 500 ml.",
+    "flavor": "Lando Norris (F1 Edition)",
+    "categoria": "Ultra",
+    "barcode": "",
+    "barcodeType": "",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 10,
+    "sugarG": 0,
+    "caffeineMg": 160,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 8.5,
+      "riboflavinMgPerCan": 0.7,
+      "vitaminB6MgPerCan": 0.8,
+      "vitaminB12MgPerCan": 0.0025,
+      "saltGPer100ml": 0.14
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Edición especial Lando Norris (F1). NI Alcampo NI Carrefour publican EAN para este producto — pendiente de conseguirlo con foto de lata física. Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "No publicado por ninguna de las tiendas consultadas",
+      "nutrition": "Etiqueta oficial vía Alcampo y Carrefour"
+    }
+  },
+  {
+    "name": "Monster Energy Rehab Bebida Energética tea+peach lata 500 ml.",
+    "flavor": "Rehab Tea+Peach",
+    "categoria": "Rehab",
+    "barcode": "",
+    "barcodeType": "",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 50,
+    "sugarG": 10.5,
+    "caffeineMg": 160,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "pantothenicAcidMgPerCan": 4.2,
+      "magnesiumMgPerCan": 14.1,
+      "saltGPer100ml": 0.15
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "PRODUCTO NUEVO: única bebida que apareció solo en Carrefour, no vista en Alcampo. Línea Rehab sabor melocotón/té, sin gas, con electrolitos. Sin EAN publicado. Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "dataSources": {
+      "barcode": "No publicado por ninguna de las tiendas consultadas",
+      "nutrition": "Etiqueta oficial vía Carrefour"
+    }
+  }
+]
