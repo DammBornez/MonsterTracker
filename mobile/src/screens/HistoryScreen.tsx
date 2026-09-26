@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import {FlatList, Text, ToastAndroid, View} from 'react-native';
-import {ConsumoResponse, getConsumos} from '../services/consumoApi';
+import type {ConsumoResponse} from '../services/consumoApi';
+import {getConsumosLocal} from '../database/consumoRepository';
 import sharedStyles from '../styles';
 
 const styles = sharedStyles.history;
@@ -14,7 +15,7 @@ function HistoryScreen() {
 
     async function cargarConsumos() {
         try {
-            const data = await getConsumos();
+            const data = await getConsumosLocal();
             setConsumos(data);
         } catch {
             ToastAndroid.show('Error al cargar el historial', ToastAndroid.LONG);

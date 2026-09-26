@@ -7,8 +7,8 @@ import { StyleSheet, Text, View, ToastAndroid } from 'react-native';
 import { Camera, useCameraDevice, useCodeScanner } from 'react-native-vision-camera'
 import { CodeScanner } from 'react-native-vision-camera';
 import { useCameraPermission } from 'react-native-vision-camera'
-import { fetchCatalogoByBarcode } from '../services/catalogApi';
-import { postConsumo } from '../services/consumoApi';
+import { fetchCatalogoByBarcodeLocal } from '../database/catalogRepository';
+import { postConsumoLocal } from '../database/consumoRepository';
 
 
 function ScannerScreen() {
@@ -24,9 +24,9 @@ function ScannerScreen() {
 
     async function handleBarcodeScanned(barcode: string) {
         try {
-            const producto = await fetchCatalogoByBarcode(barcode);
+            const producto = await fetchCatalogoByBarcodeLocal(barcode);
             if (producto) {
-                await postConsumo(producto.id, 1);
+                await postConsumoLocal(producto.id, 1);
                 ToastAndroid.show(`${producto.nombre} (${producto.sabor ?? 'sin sabor'})`, ToastAndroid.LONG);
             } else {
                 ToastAndroid.show(`No está en el catálogo: ${barcode}`, ToastAndroid.LONG);

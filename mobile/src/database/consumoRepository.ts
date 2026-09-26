@@ -1,0 +1,48 @@
+import {getDatabase} from './db';
+import type {ConsumoResponse} from '../services/consumoApi';
+
+/** Equivalente local de postConsumo (consumoApi.ts) — misma firma, inserta
+ *  en la BD del teléfono en vez de llamar a la API remota. */
+export async function postConsumoLocal(idMonster: number, cantidad: number = 1): Promise<ConsumoResponse> {
+  const db = await getDatabase();
+
+  const [existe] = await db.executeSql('SELECT Id FROM Catalogo WHERE Id = ?', [idMonster]);
+  if (existe.rows.length === 0) {
+    throw new Error(`No existe ningún producto con id ${idMonster} en el catálogo local`);
+  }
+
+  const fechaConsumo = new Date().toISOString();
+  const [result] = await db.executeSql(
+    'INSERT INTO Consumos (IdMonster, FechaConsumo, Cantidad) VALUES (?, ?, ?)',
+    [idMonster, fechaConsumo, cantidad],
+  );
+
+  return {
+    id: result.insertId,
+    idMonster,
+    cantidad,
+    fechaConsumo,
+  };
+}
+
+/** Equivalente local de getConsumos (consumoApi.ts) — misma firma, lee de
+ *  la BD del teléfono en vez de la API remota. Orden: más reciente primero. */
+export async function getConsumosLocal(): Promise<ConsumoResponse[]> {
+  const db = await getDatabase();
+
+  const [result] = await db.executeSql(
+    'SELECT Id, IdMonster, FechaConsumo, Cantidad FROM Consumos ORDER BY FechaConsumo DESC',
+  );
+
+  const consumos: ConsumoResponse[] = [];
+  for (let i = 0; i < result.rows.length; i++) {
+    const row = result.rows.item(i);
+    consumos.push({
+      id: row.Id,
+      idMonster: row.IdMonster,
+      cantidad: row.Cantidad,
+      fechaConsumo: row.FechaConsumo,
+    });
+  }
+  return consumos;
+}
