@@ -19,6 +19,8 @@ function ScannerScreen() {
     const isActive = true //isFocused && isForeground
     const device = useCameraDevice('back');
     const isProcessing = useRef(false);
+    const lastScanned = useRef<{ barcode: string; at: number } | null>(null);
+    const COOLDOWN_MS = 3000; // no reprocesar el mismo código antes de 3s
 
     async function handleBarcodeScanned(barcode: string) {
         try {
@@ -37,16 +39,24 @@ function ScannerScreen() {
     }
 
     const codeScanner = useCodeScanner({
-    codeTypes: ['ean-13', 'upc-a'],
-    onCodeScanned: (codes) => {
-        if (isProcessing.current) return;
-        const code = codes[0];
-        if (!code?.value) return;
+        codeTypes: ['ean-13', 'upc-a'],
+        onCodeScanned: (codes) => {
+            if (isProcessing.current) return;
+            const code = codes[0];
+            if (!code?.value) return;
 
-        isProcessing.current = true;
-        const normalizedValue = normalizeBarcode(code.value, code.type);
-        handleBarcodeScanned(normalizedValue);
-    },
+            const normalizedValue = normalizeBarcode(code.value, code.type);
+            const ahora = Date.now();
+            const anterior = lastScanned.current;
+
+            if (anterior && anterior.barcode === normalizedValue && ahora - anterior.at < COOLDOWN_MS) {
+                return; // mismo código, demasiado reciente — ignorar
+            }
+
+            lastScanned.current = { barcode: normalizedValue, at: ahora };
+            isProcessing.current = true;
+            handleBarcodeScanned(normalizedValue);
+        },
     });
 
     useEffect(() => { if (!hasPermission) requestPermission()}, [hasPermission])
