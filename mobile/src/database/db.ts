@@ -35,3 +35,14 @@ export function getDatabase(): Promise<SQLiteDatabase> {
   }
   return initPromise;
 }
+
+/** SOLO PARA PRUEBAS: borra las tablas locales y las vuelve a crear con el
+ *  catálogo de semilla, como si fuera un primer arranque. No usar en producción. */
+export async function resetDatabaseForTesting(): Promise<void> {
+  const db = await getDatabase();
+  await db.executeSql('DROP TABLE IF EXISTS Consumos;');
+  await db.executeSql('DROP TABLE IF EXISTS Nutricion;');
+  await db.executeSql('DROP TABLE IF EXISTS Catalogo;');
+  await runMigrations(db);
+  await importSeedIfEmpty(db);
+}

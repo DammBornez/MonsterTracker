@@ -80,6 +80,82 @@ const styles = {
     },
   }),
 
+  scanner: StyleSheet.create({
+    manualEntryButton: {
+      position: 'absolute',
+      bottom: 32,
+      alignSelf: 'center',
+      backgroundColor: 'rgba(14, 20, 22, 0.85)',
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderRadius: 24,
+      paddingHorizontal: 20,
+      paddingVertical: 12,
+    },
+    manualEntryButtonText: {
+      color: colors.text,
+      fontSize: 14,
+      fontWeight: '600',
+    },
+    modalOverlay: {
+      flex: 1,
+      backgroundColor: 'rgba(0, 0, 0, 0.6)',
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    modalCard: {
+      width: '85%',
+      backgroundColor: colors.surface,
+      borderRadius: 16,
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+      padding: 20,
+    },
+    modalTitle: {
+      color: colors.text,
+      fontSize: 18,
+      fontWeight: '700',
+      marginBottom: 16,
+    },
+    input: {
+      backgroundColor: colors.background,
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderRadius: 8,
+      paddingHorizontal: 14,
+      paddingVertical: 10,
+      fontSize: 18,
+      color: colors.text,
+      letterSpacing: 2,
+    },
+    modalActions: {
+      flexDirection: 'row',
+      justifyContent: 'flex-end',
+      marginTop: 20,
+      gap: 12,
+    },
+    cancelButton: {
+      paddingHorizontal: 16,
+      paddingVertical: 10,
+    },
+    cancelButtonText: {
+      color: colors.textMuted,
+      fontSize: 15,
+      fontWeight: '600',
+    },
+    submitButton: {
+      backgroundColor: colors.primary,
+      borderRadius: 8,
+      paddingHorizontal: 20,
+      paddingVertical: 10,
+    },
+    submitButtonText: {
+      color: colors.background,
+      fontSize: 15,
+      fontWeight: '700',
+    },
+  }),
+
   CaffSugarData: StyleSheet.create({
     doubleContainer: {
       flexDirection: 'row',

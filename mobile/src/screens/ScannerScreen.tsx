@@ -2,13 +2,18 @@
  * Vista con el escáner de códigos de barras para registrarlas monster 
  */
 
-import { useEffect, useRef } from 'react';
-import { StyleSheet, Text, View, ToastAndroid } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Modal, Pressable, StyleSheet, Text, TextInput, ToastAndroid, View } from 'react-native';
 import { Camera, useCameraDevice, useCodeScanner } from 'react-native-vision-camera'
 import { CodeScanner } from 'react-native-vision-camera';
 import { useCameraPermission } from 'react-native-vision-camera'
 import { fetchCatalogoByBarcodeLocal } from '../database/catalogRepository';
 import { postConsumoLocal } from '../database/consumoRepository';
+import { resetDatabaseForTesting } from '../database/db';
+import sharedStyles from '../styles';
+import colors from '../colors';
+
+const styles = sharedStyles.scanner;
 
 
 function ScannerScreen() {
@@ -21,6 +26,9 @@ function ScannerScreen() {
     const isProcessing = useRef(false);
     const lastScanned = useRef<{ barcode: string; at: number } | null>(null);
     const COOLDOWN_MS = 3000; // no reprocesar el mismo código antes de 3s
+
+    const [manualModalVisible, setManualModalVisible] = useState(false);
+    const [manualCode, setManualCode] = useState('');
 
     async function handleBarcodeScanned(barcode: string) {
         try {
@@ -61,23 +69,93 @@ function ScannerScreen() {
 
     useEffect(() => { if (!hasPermission) requestPermission()}, [hasPermission])
 
-    if (!hasPermission) return null 
+    function handleManualSubmit() {
+        const trimmed = manualCode.trim();
+        if (!/^\d{12,13}$/.test(trimmed)) {
+            if (trimmed === 'DELETE') {
+                setManualModalVisible(false);
+                setManualCode('');
+                resetDatabaseForTesting()
+                    .then(() => ToastAndroid.show('BD reiniciada (solo pruebas)', ToastAndroid.LONG))
+                    .catch(() => ToastAndroid.show('Error al reiniciar la BD', ToastAndroid.LONG));
+                return;
+            }
+            ToastAndroid.show('Código inválido: deben ser 12 o 13 dígitos', ToastAndroid.LONG);
+            return;
+        }
+        if (isProcessing.current) return;
+
+        isProcessing.current = true;
+        setManualModalVisible(false);
+        setManualCode('');
+        handleBarcodeScanned(normalizeManualBarcode(trimmed));
+    }
+
+    if (!hasPermission) return null
     if (device == null) return null
 
     return (
-        <Camera
-          style={StyleSheet.absoluteFill}
-          device={device}
-          isActive={isActive}
-          codeScanner={codeScanner}
-          enableZoomGesture={true}
-          androidPreviewViewType="texture-view"
-        />
+        <View style={{ flex: 1 }}>
+            <Camera
+              style={StyleSheet.absoluteFill}
+              device={device}
+              isActive={isActive}
+              codeScanner={codeScanner}
+              enableZoomGesture={true}
+              androidPreviewViewType="texture-view"
+            />
+
+            <Pressable style={styles.manualEntryButton} onPress={() => setManualModalVisible(true)}>
+                <Text style={styles.manualEntryButtonText}>Introducirlo a mano</Text>
+            </Pressable>
+
+            <Modal
+              visible={manualModalVisible}
+              transparent
+              animationType="fade"
+              onRequestClose={() => setManualModalVisible(false)}
+            >
+                <View style={styles.modalOverlay}>
+                    <View style={styles.modalCard}>
+                        <Text style={styles.modalTitle}>Introducir código de barras</Text>
+                        <TextInput
+                          style={styles.input}
+                          value={manualCode}
+                          onChangeText={setManualCode}
+                          keyboardType="default"
+                          autoCapitalize="characters"
+                          maxLength={13}
+                          placeholder="EAN-13 o UPC-A"
+                          placeholderTextColor={colors.textDim}
+                          autoFocus
+                        />
+                        <View style={styles.modalActions}>
+                            <Pressable
+                              style={styles.cancelButton}
+                              onPress={() => { setManualModalVisible(false); setManualCode(''); }}
+                            >
+                                <Text style={styles.cancelButtonText}>Cancelar</Text>
+                            </Pressable>
+                            <Pressable style={styles.submitButton} onPress={handleManualSubmit}>
+                                <Text style={styles.submitButtonText}>Buscar</Text>
+                            </Pressable>
+                        </View>
+                    </View>
+                </View>
+            </Modal>
+        </View>
     )
 }
 
 function normalizeBarcode(value: string, type: string): string {
   if (type === 'upc-a' && value.length === 12) {
+    return '0' + value;
+  }
+  return value;
+}
+
+function normalizeManualBarcode(value: string): string {
+  if (value.length === 12) {
     return '0' + value;
   }
   return value;
