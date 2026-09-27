@@ -2,15 +2,35 @@
  * Pantalla de inicio de la aplicación
  */
 
-import { Image, Text, View } from 'react-native';
+import { Image, Text, View, ToastAndroid } from 'react-native';
 import SettingsIcon from '../assets/icons/settings.svg';
 import homeStyles from '../styles';
 import ProgressBar from '../components/ProgressBar';
 import colors from '../colors';
+import { useEffect, useState } from 'react';
+import { CAFEINA_MAX_MG_DIA, AZUCAR_MAX_G_DIA } from '../config/config';
+import { getResumenConsumoHoy } from '../database/consumoRepository';
 
 const USER_NAME = 'Nicolás';
 
 function HomeScreen() {
+  const [cafeinaHoy, setCafeinaHoy] = useState(0);
+  const [azucarHoy, setAzucarHoy] = useState(0);
+
+  useEffect(() => {
+    cargarResumen();
+  }, []);
+
+  async function cargarResumen() {
+    try {
+      const resumen = await getResumenConsumoHoy();
+      setCafeinaHoy(resumen.cafeinaMg);
+      setAzucarHoy(resumen.azucarG);
+    } catch {
+      ToastAndroid.show('Error al cargar el resumen del día', ToastAndroid.LONG);
+    }
+  }
+
   return (
     <View style={homeStyles.main.container}>
       <View>
@@ -31,18 +51,18 @@ function HomeScreen() {
         <View style={homeStyles.CaffSugarData.doubleContainer}>
           <View style={homeStyles.CaffSugarData.content}>
             <Text style={homeStyles.CaffSugarData.infoText}>⚡ Cafeína hoy</Text>
-            <Text style={homeStyles.CaffSugarData.primaryValue_S}>320 mg</Text>
-            <Text style={homeStyles.CaffSugarData.SecondaryValue}>de 400 mg</Text>
-            <ProgressBar value={320} max={400} color={colors.primary} />
-            <Text style={[homeStyles.CaffSugarData.SecondaryValue, {color: colors.primary}]}>80%</Text>
+            <Text style={homeStyles.CaffSugarData.primaryValue_S}>{cafeinaHoy} mg</Text>
+            <Text style={homeStyles.CaffSugarData.SecondaryValue}>de {CAFEINA_MAX_MG_DIA} mg</Text>
+            <ProgressBar value={cafeinaHoy} max={CAFEINA_MAX_MG_DIA} color={colors.primary} />
+            <Text style={[homeStyles.CaffSugarData.SecondaryValue, {color: colors.primary}]}>{Math.round((cafeinaHoy / CAFEINA_MAX_MG_DIA) * 100)}%</Text>
           </View>
           <View style={homeStyles.main.divider} />
           <View style={homeStyles.CaffSugarData.content}>
             <Text style={homeStyles.CaffSugarData.infoText}>🍬 Azúcar hoy</Text>
-            <Text style={homeStyles.CaffSugarData.primaryValue_A}>54 g</Text>
-            <Text style={homeStyles.CaffSugarData.SecondaryValue}>de 90 g</Text>
-            <ProgressBar value={54} max={90} color={colors.secondary} />
-            <Text style={[homeStyles.CaffSugarData.SecondaryValue, {color: colors.secondary}]}>60%</Text>
+            <Text style={homeStyles.CaffSugarData.primaryValue_A}>{azucarHoy} g</Text>
+            <Text style={homeStyles.CaffSugarData.SecondaryValue}>de {AZUCAR_MAX_G_DIA} g</Text>
+            <ProgressBar value={azucarHoy} max={AZUCAR_MAX_G_DIA} color={colors.secondary} />
+            <Text style={[homeStyles.CaffSugarData.SecondaryValue, {color: colors.secondary}]}>{Math.round((azucarHoy / AZUCAR_MAX_G_DIA) * 100)}%</Text>
           </View>
         </View>
       </View>

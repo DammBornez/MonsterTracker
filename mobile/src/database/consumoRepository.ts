@@ -55,3 +55,25 @@ export async function getConsumosLocal(): Promise<ConsumoConSabor[]> {
   }
   return consumos;
 }
+
+export async function getResumenConsumoHoy(): Promise<{cafeinaMg: number; azucarG: number}> {
+  const inicioHoy = new Date();
+  inicioHoy.setHours(0, 0, 0, 0);
+  const hoy = inicioHoy.toISOString(); // inicio del día de hoy
+  const manana = new Date(inicioHoy.getTime() + 24 * 60 * 60 * 1000).toISOString();
+
+  const db = await getDatabase();
+  const [result] = await db.executeSql(`
+    SELECT
+      SUM(n.Cafeina * c.Cantidad) AS CafeinaMg,
+      SUM(n.Azucar * c.Cantidad) AS AzucarG
+    FROM Consumos c
+    JOIN Nutricion n ON n.IdMonster = c.IdMonster
+    WHERE c.FechaConsumo >= ? AND c.FechaConsumo < ?
+  `, [hoy, manana]);
+
+  return {
+    cafeinaMg: result.rows.item(0).CafeinaMg ?? 0,
+    azucarG: result.rows.item(0).AzucarG ?? 0
+  }
+}
