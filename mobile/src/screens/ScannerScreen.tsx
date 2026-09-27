@@ -71,6 +71,7 @@ function ScannerScreen() {
           isActive={isActive}
           codeScanner={codeScanner}
           enableZoomGesture={true}
+          androidPreviewViewType="texture-view"
         />
     )
 }

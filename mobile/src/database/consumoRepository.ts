@@ -1,6 +1,10 @@
 import {getDatabase} from './db';
 import type {ConsumoResponse} from '../services/consumoApi';
 
+export type ConsumoConSabor = ConsumoResponse & {
+  sabor: string | null;
+};
+
 /** Equivalente local de postConsumo (consumoApi.ts) — misma firma, inserta
  *  en la BD del teléfono en vez de llamar a la API remota. */
 export async function postConsumoLocal(idMonster: number, cantidad: number = 1): Promise<ConsumoResponse> {
@@ -25,16 +29,20 @@ export async function postConsumoLocal(idMonster: number, cantidad: number = 1):
   };
 }
 
-/** Equivalente local de getConsumos (consumoApi.ts) — misma firma, lee de
- *  la BD del teléfono en vez de la API remota. Orden: más reciente primero. */
-export async function getConsumosLocal(): Promise<ConsumoResponse[]> {
+/** Equivalente local de getConsumos (consumoApi.ts) — misma firma más el
+ *  sabor (join con Catalogo), lee de la BD del teléfono en vez de la API
+ *  remota. Orden: más reciente primero. */
+export async function getConsumosLocal(): Promise<ConsumoConSabor[]> {
   const db = await getDatabase();
 
-  const [result] = await db.executeSql(
-    'SELECT Id, IdMonster, FechaConsumo, Cantidad FROM Consumos ORDER BY FechaConsumo DESC',
-  );
+  const [result] = await db.executeSql(`
+    SELECT c.Id, c.IdMonster, c.FechaConsumo, c.Cantidad, cat.Sabor
+    FROM Consumos c
+    JOIN Catalogo cat ON cat.Id = c.IdMonster
+    ORDER BY c.FechaConsumo DESC
+  `);
 
-  const consumos: ConsumoResponse[] = [];
+  const consumos: ConsumoConSabor[] = [];
   for (let i = 0; i < result.rows.length; i++) {
     const row = result.rows.item(i);
     consumos.push({
@@ -42,6 +50,7 @@ export async function getConsumosLocal(): Promise<ConsumoResponse[]> {
       idMonster: row.IdMonster,
       cantidad: row.Cantidad,
       fechaConsumo: row.FechaConsumo,
+      sabor: row.Sabor,
     });
   }
   return consumos;
