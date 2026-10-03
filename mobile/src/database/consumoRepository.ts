@@ -77,3 +77,25 @@ export async function getResumenConsumoHoy(): Promise<{cafeinaMg: number; azucar
     azucarG: result.rows.item(0).AzucarG ?? 0
   }
 }
+
+
+export async function getConsumoPorFecha(inicio: string, fin: string): Promise<{date: string; count: number}[]> {
+  const db = await getDatabase();
+  const [result] = await db.executeSql(`
+    SELECT DATE(FechaConsumo) AS date, COUNT(*) AS count
+    FROM Consumos
+    WHERE FechaConsumo >= ? AND FechaConsumo < ?
+    GROUP BY DATE(FechaConsumo)
+    ORDER BY DATE(FechaConsumo) ASC
+  `, [inicio, fin]);
+  
+  const consumosPorFecha: {date: string; count: number}[] = [];
+  for (let i = 0; i < result.rows.length; i++) {
+    const row = result.rows.item(i);
+    consumosPorFecha.push({
+      date: row.date,
+      count: row.count,
+    });
+  }
+  return consumosPorFecha;
+}

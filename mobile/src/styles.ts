@@ -21,6 +21,15 @@ const styles = {
       alignSelf: 'stretch',
       backgroundColor: colors.border,
     },
+    chartContainer: {
+      alignItems: 'center',
+      margin: 16,
+      padding: 12,
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderRadius: 24,
+      backgroundColor: colors.surface,
+    },
   }),
 
   progressBar: StyleSheet.create({

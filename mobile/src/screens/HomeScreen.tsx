@@ -2,23 +2,40 @@
  * Pantalla de inicio de la aplicación
  */
 
-import { Image, Text, View, ToastAndroid } from 'react-native';
+import { Image, Text, View, ToastAndroid, Dimensions } from 'react-native';
 import SettingsIcon from '../assets/icons/settings.svg';
 import homeStyles from '../styles';
 import ProgressBar from '../components/ProgressBar';
 import colors from '../colors';
 import { useEffect, useState } from 'react';
 import { CAFEINA_MAX_MG_DIA, AZUCAR_MAX_G_DIA } from '../config/config';
-import { getResumenConsumoHoy } from '../database/consumoRepository';
+import { getResumenConsumoHoy, getConsumoPorFecha } from '../database/consumoRepository';
+import { ContributionGraph } from "react-native-chart-kit/v2";
 
 const USER_NAME = 'Nicolás';
 
+const windowWidth = Dimensions.get('window').width;
+const windowHeight = Dimensions.get('window').height;
+
+const now = new Date();
+const hoy = now.getDate();
+const inicioMesActual = new Date(now.getFullYear(), now.getMonth(), 1);
+inicioMesActual.setHours(0, 0, 0, 0);
+const ultimoDiaMes = new Date(now.getFullYear(), now.getMonth() + 4, 0);
+ultimoDiaMes.setHours(0, 0, 0, 0);
+const finRangoExclusivo = new Date(now.getFullYear(), now.getMonth() + 4, 1);
+finRangoExclusivo.setHours(0, 0, 0, 0);
+const numDiasRango = Math.round((ultimoDiaMes.getTime() - inicioMesActual.getTime()) / (24 * 60 * 60 * 1000)) + 1;
+
 function HomeScreen() {
+
   const [cafeinaHoy, setCafeinaHoy] = useState(0);
   const [azucarHoy, setAzucarHoy] = useState(0);
+  const [consumoPorFecha, setConsumoPorFecha] = useState<{date: string; count: number}[]>([]);
 
   useEffect(() => {
     cargarResumen();
+    cargarConsumoPorFecha();
   }, []);
 
   async function cargarResumen() {
@@ -28,6 +45,15 @@ function HomeScreen() {
       setAzucarHoy(resumen.azucarG);
     } catch {
       ToastAndroid.show('Error al cargar el resumen del día', ToastAndroid.LONG);
+    }
+  }
+
+  async function cargarConsumoPorFecha() {
+    try {
+      const consumosPorFecha = await getConsumoPorFecha(inicioMesActual.toISOString(), finRangoExclusivo.toISOString());
+      setConsumoPorFecha(consumosPorFecha);
+    } catch{
+      ToastAndroid.show('Error al cargar el consumo por fecha', ToastAndroid.LONG);
     }
   }
 
@@ -65,6 +91,22 @@ function HomeScreen() {
             <Text style={[homeStyles.CaffSugarData.SecondaryValue, {color: colors.secondary}]}>{Math.round((azucarHoy / AZUCAR_MAX_G_DIA) * 100)}%</Text>
           </View>
         </View>
+      </View>
+      <View style={homeStyles.main.chartContainer}>
+        <ContributionGraph
+          values={consumoPorFecha}
+          endDate={ultimoDiaMes.toDateString()}
+          theme={'dark'}
+          preset={{ background: colors.surface }}
+          numDays={numDiasRango}
+          width={windowWidth - 56}
+          height={180}
+          weekStartsOn={1}
+          cellSize={15}
+          gutterSize={6}
+          showWeekdayLabels={false}
+          colors={Object.values(colors.heatmap)}
+        />
       </View>
     </View>
   );

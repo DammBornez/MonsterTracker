@@ -678,8 +678,8 @@
     "name": "MONSTER Energy Lando Norris Bebida energética zero sugar, sin azúcar lata 500 ml.",
     "flavor": "Lando Norris (F1 Edition)",
     "categoria": "Ultra",
-    "barcode": "",
-    "barcodeType": "",
+    "barcode": "5056784917169",
+    "barcodeType": "EAN-13",
     "country": "Spain",
     "servingSizeMl": 500,
     "calories": 10,
@@ -696,9 +696,9 @@
     },
     "description": null,
     "descriptionSourceUrl": null,
-    "notes": "Edición especial Lando Norris (F1). NI Alcampo NI Carrefour publican EAN para este producto — pendiente de conseguirlo con foto de lata física. Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
+    "notes": "Edición especial Lando Norris (F1). NI Alcampo NI Carrefour publican EAN para este producto — confirmado con foto de lata física. Sodio y taurina no incluidos: las fuentes (Alcampo/Carrefour) dan Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Sal de referencia guardada en otherNutrients.saltGPer100ml.",
     "dataSources": {
-      "barcode": "No publicado por ninguna de las tiendas consultadas",
+      "barcode": "Confirmado con foto de lata física",
       "nutrition": "Etiqueta oficial vía Alcampo y Carrefour"
     }
   },

@@ -15,6 +15,14 @@ const colors = {
   danger: '#E42854',
   info: '#00A8E4',
   chartExtra: '#B430F0',
+
+  heatmap:{
+    0: '#1F3A12',
+    1: '#357D1E',
+    2: '#4FB42E',
+    3: '#63D83B',
+    4: '#78E848',
+  }
 };
 
 export default colors;
