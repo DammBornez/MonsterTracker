@@ -1,8 +1,16 @@
+import type {ImageSourcePropType} from 'react-native';
 import {getDatabase} from './db';
 import type {ConsumoResponse} from '../services/consumoApi';
+import imagenesMonster from '../assets/imagenesMonster';
 
 export type ConsumoConSabor = ConsumoResponse & {
   sabor: string | null;
+};
+
+export type UltimosConsumos = ConsumoConSabor & {
+  imagen: ImageSourcePropType | null;
+  cafeina: number | null;
+  azucar: number | null;
 };
 
 /** Equivalente local de postConsumo (consumoApi.ts) — misma firma, inserta
@@ -98,4 +106,32 @@ export async function getConsumoPorFecha(inicio: string, fin: string): Promise<{
     });
   }
   return consumosPorFecha;
+}
+
+export async function getUltimosConsumos(limit: number = 5): Promise<UltimosConsumos[]> {
+  const db = await getDatabase();
+  const [result] = await db.executeSql(`
+    SELECT c.Id, c.IdMonster, c.FechaConsumo, c.Cantidad, n.Cafeina, n.Azucar, cat.Sabor
+    FROM Consumos c
+    JOIN Catalogo cat ON cat.Id = c.IdMonster
+    JOIN Nutricion n ON n.IdMonster = c.IdMonster
+    ORDER BY c.FechaConsumo DESC
+    LIMIT ?
+  `, [limit]);
+
+  const consumos: UltimosConsumos[] = [];
+  for (let i = 0; i < result.rows.length; i++) {
+    const row = result.rows.item(i);
+    consumos.push({
+      id: row.Id,
+      idMonster: row.IdMonster,
+      cantidad: row.Cantidad,
+      fechaConsumo: row.FechaConsumo,
+      sabor: row.Sabor,
+      cafeina: row.Cafeina,
+      azucar: row.Azucar,
+      imagen: imagenesMonster[row.Sabor] ?? null,
+    });
+  }
+  return consumos;
 }

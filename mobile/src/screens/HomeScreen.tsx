@@ -2,14 +2,17 @@
  * Pantalla de inicio de la aplicación
  */
 
-import { Image, Text, View, ToastAndroid, Dimensions } from 'react-native';
+import { Image, Text, View, ToastAndroid, Dimensions, FlatList } from 'react-native';
 import SettingsIcon from '../assets/icons/settings.svg';
+import EnergyIcon from '../assets/icons/energy.svg';
+import SugarIcon from '../assets/icons/sugar.svg';
 import homeStyles from '../styles';
 import ProgressBar from '../components/ProgressBar';
+import ConsumoCustomRow from '../components/ConsumoCustomRow';
 import colors from '../colors';
 import { useEffect, useState } from 'react';
 import { CAFEINA_MAX_MG_DIA, AZUCAR_MAX_G_DIA } from '../config/config';
-import { getResumenConsumoHoy, getConsumoPorFecha } from '../database/consumoRepository';
+import { getResumenConsumoHoy, getConsumoPorFecha, getUltimosConsumos, UltimosConsumos } from '../database/consumoRepository';
 import { ContributionGraph } from "react-native-chart-kit/v2";
 
 const USER_NAME = 'Nicolás';
@@ -32,10 +35,12 @@ function HomeScreen() {
   const [cafeinaHoy, setCafeinaHoy] = useState(0);
   const [azucarHoy, setAzucarHoy] = useState(0);
   const [consumoPorFecha, setConsumoPorFecha] = useState<{date: string; count: number}[]>([]);
+  const [ultimosConsumos, setUltimosConsumos] = useState<UltimosConsumos[]>([]);
 
   useEffect(() => {
     cargarResumen();
     cargarConsumoPorFecha();
+    cargarUltimosConsumos();
   }, []);
 
   async function cargarResumen() {
@@ -54,6 +59,15 @@ function HomeScreen() {
       setConsumoPorFecha(consumosPorFecha);
     } catch{
       ToastAndroid.show('Error al cargar el consumo por fecha', ToastAndroid.LONG);
+    }
+  }
+
+  async function cargarUltimosConsumos() {
+    try{
+      const ultimosConsumos = await getUltimosConsumos();
+      setUltimosConsumos(ultimosConsumos);
+    } catch {
+      ToastAndroid.show('Error al cargar los últimos consumos', ToastAndroid.LONG);
     }
   }
 
@@ -76,7 +90,10 @@ function HomeScreen() {
       <View style={homeStyles.main.centeredContainer}>
         <View style={homeStyles.CaffSugarData.doubleContainer}>
           <View style={homeStyles.CaffSugarData.content}>
-            <Text style={homeStyles.CaffSugarData.infoText}>⚡ Cafeína hoy</Text>
+            <View style={homeStyles.CaffSugarData.infoLabelRow}>
+              <EnergyIcon color={colors.primary} width={14} height={14} />
+              <Text style={homeStyles.CaffSugarData.infoText}>Cafeína hoy</Text>
+            </View>
             <Text style={homeStyles.CaffSugarData.primaryValue_S}>{cafeinaHoy} mg</Text>
             <Text style={homeStyles.CaffSugarData.SecondaryValue}>de {CAFEINA_MAX_MG_DIA} mg</Text>
             <ProgressBar value={cafeinaHoy} max={CAFEINA_MAX_MG_DIA} color={colors.primary} />
@@ -84,7 +101,10 @@ function HomeScreen() {
           </View>
           <View style={homeStyles.main.divider} />
           <View style={homeStyles.CaffSugarData.content}>
-            <Text style={homeStyles.CaffSugarData.infoText}>🍬 Azúcar hoy</Text>
+            <View style={homeStyles.CaffSugarData.infoLabelRow}>
+              <SugarIcon color={colors.secondary} width={14} height={14} />
+              <Text style={homeStyles.CaffSugarData.infoText}>Azúcar hoy</Text>
+            </View>
             <Text style={homeStyles.CaffSugarData.primaryValue_A}>{azucarHoy} g</Text>
             <Text style={homeStyles.CaffSugarData.SecondaryValue}>de {AZUCAR_MAX_G_DIA} g</Text>
             <ProgressBar value={azucarHoy} max={AZUCAR_MAX_G_DIA} color={colors.secondary} />
@@ -106,6 +126,21 @@ function HomeScreen() {
           gutterSize={6}
           showWeekdayLabels={false}
           colors={Object.values(colors.heatmap)}
+        />
+      </View>
+      <View style={{flex: 1}}>
+        <FlatList
+          data={ultimosConsumos}
+          keyExtractor={item => item.id.toString()}
+          renderItem={({item}) => (
+            <ConsumoCustomRow
+              sabor={item.sabor ?? 'Desconocido'}
+              fecha={new Date(item.fechaConsumo).toLocaleString()}
+              imagen={item.imagen}
+              cafeinaMg={item.cafeina ?? 0}
+              azucarG={item.azucar ?? 0}
+            />
+          )}
         />
       </View>
     </View>

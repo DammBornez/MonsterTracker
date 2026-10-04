@@ -188,6 +188,11 @@ const styles = {
       fontSize: 14,
       paddingVertical: 4,
     },
+    infoLabelRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 4,
+    },
     primaryValue_S: {
       color: colors.primary,
       fontSize: 30,
@@ -203,6 +208,67 @@ const styles = {
       fontSize: 13,
       fontWeight: '400',
     }
+  }),
+
+  consumoCustomRow: StyleSheet.create({
+    container: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginHorizontal: 16,
+      marginVertical: 6,
+      padding: 12,
+      backgroundColor: colors.surface,
+      borderRadius: 16,
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+    },
+    imagen: {
+      width: 48,
+      height: 48,
+      borderRadius: 8,
+      backgroundColor: colors.background,
+    },
+    info: {
+      flex: 1,
+      marginLeft: 12,
+    },
+    sabor: {
+      color: colors.text,
+      fontSize: 16,
+      fontWeight: '700',
+    },
+    fecha: {
+      color: colors.textMuted,
+      fontSize: 13,
+      marginTop: 2,
+    },
+    stats: {
+      flexDirection: 'row',
+      marginRight: 8,
+    },
+    statBlock: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginLeft: 14,
+    },
+    statIcon: {
+      fontSize: 16,
+      marginRight: 4,
+    },
+    statValue: {
+      color: colors.text,
+      fontSize: 14,
+      fontWeight: '700',
+    },
+    statLabel: {
+      color: colors.textMuted,
+      fontSize: 11,
+    },
+    chevron: {
+      color: colors.textMuted,
+      fontSize: 20,
+      marginLeft: 6,
+    },
   }),
 };
 
