@@ -727,5 +727,38 @@
       "barcode": "No publicado por ninguna de las tiendas consultadas",
       "nutrition": "Etiqueta oficial vía Carrefour"
     }
+  },
+  {
+    "name": "MONSTER Energy Ultra Vice Guava Bebida energética zero azúcar lata 500 ml.",
+    "flavor": "Ultra Vice Guava",
+    "categoria": "Ultra",
+    "barcode": "5056784925201",
+    "barcodeType": "EAN-13",
+    "country": "Spain",
+    "servingSizeMl": 500,
+    "calories": 22,
+    "sugarG": 0,
+    "caffeineMg": 160,
+    "sodiumMg": null,
+    "taurineMg": null,
+    "otherNutrients": {
+      "niacinMgPerCan": 43,
+      "pantothenicAcidMgPerCan": 21,
+      "vitaminB6MgPerCan": 4.0,
+      "vitaminB12MgPerCan": 0.013,
+      "saltGPer100ml": 0.18,
+      "carbohydratesGPer100ml": 1.3,
+      "taurinePercent": 0.4,
+      "panaxGinsengPercent": 0.08,
+      "lCarnitineTartratePercent": 0.015,
+      "guaranaSeedExtractPercent": 0.002
+    },
+    "description": null,
+    "descriptionSourceUrl": null,
+    "notes": "Sodio y taurina en mg no incluidos: la etiqueta da Sal (g) e ingrediente en % (taurina 0.4%), no el valor absoluto en mg — no se estiman por política del proyecto (ver Nutricion.Sodio). Cafeína 160 mg = 32 mg/100 ml x 5, indicado en la advertencia de la etiqueta. Vitaminas por lata (columna 'Por 500 ml' de la etiqueta). Etiqueta bilingüe ES/PT.",
+    "dataSources": {
+      "barcode": "Leído de la imagen de la etiqueta trasera (Mercadona); dígito de control EAN-13 verificado",
+      "nutrition": "Etiqueta oficial vía imágenes de Mercadona"
+    }
   }
 ]
