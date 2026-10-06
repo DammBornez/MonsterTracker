@@ -16,6 +16,7 @@ import PlaceholderScreen from './src/screens/PlaceholderScreen';
 import HomeScreen from './src/screens/HomeScreen';
 import ScannerScreen from './src/screens/ScannerScreen';
 import HistoryScreen from './src/screens/HistoryScreen'
+import GlossaryScreen from './src/screens/GlossaryScreen'
 
 function App() {
   const [activeTab, setActiveTab] = useState<TabKey>('inicio');
@@ -30,6 +31,9 @@ function App() {
     }
     else if (activeTab === 'historial') {
       return <HistoryScreen />;
+    }
+    else if (activeTab === 'glosario') {
+      return <GlossaryScreen />;
     }
     return <PlaceholderScreen title={activeLabel} />;
   }

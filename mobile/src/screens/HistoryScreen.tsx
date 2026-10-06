@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import {useEffect, useState, useMemo} from 'react';
 import {FlatList, Text, ToastAndroid, View} from 'react-native';
 import {getConsumosLocal, ConsumoConSabor, getUltimosConsumos, UltimosConsumos} from '../database/consumoRepository';
 import ConsumoCustomRow from '../components/ConsumoCustomRow';

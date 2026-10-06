@@ -89,6 +89,63 @@ const styles = {
     },
   }),
 
+  glossary: StyleSheet.create({
+    gridItemContainer: {
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: 12,
+      margin: 8,
+      borderRadius: 16,
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+      backgroundColor: colors.surface,
+    },
+    gridItemImagen: {
+      flex: 1,
+      width: 64,
+      height: 64,
+      borderRadius: 8,
+      backgroundColor: colors.background,
+    },
+    gridItemSabor: {
+      color: colors.text,
+      fontSize: 14,
+      fontWeight: '700',
+      marginTop: 6,
+    },
+    badge: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      alignSelf: 'stretch',        // ocupa el ancho de la tarjeta
+      gap: 6,                      // separa icono y texto
+      marginTop: 10,
+      paddingVertical: 6,
+      borderRadius: 999,           // píldora
+    },
+    badgeUnlocked: {
+      backgroundColor: 'rgba(120, 232, 72, 0.12)',   // colors.primary al 12%
+    },
+    badgeLocked: {
+      backgroundColor: 'rgba(255, 255, 255, 0.06)',  // gris translúcido
+    },
+    badgeText: {
+      fontSize: 12,
+      fontWeight: '600',
+    },
+    badgeTextUnlocked: { color: colors.primary },
+    badgeTextLocked: { color: colors.textMuted },
+    gridContent: {
+      paddingHorizontal: 12,
+      paddingBottom: 24,
+    },
+    gridRow: {
+      gap: 8,
+      marginBottom: 8,
+    },
+  }),
+
   scanner: StyleSheet.create({
     manualEntryButton: {
       position: 'absolute',

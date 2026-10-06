@@ -1,5 +1,13 @@
 import {getDatabase} from './db';
+import type {ImageSourcePropType} from 'react-native';
 import type {CatalogoResponse, NutricionResponse} from '../services/catalogApi';
+
+export type GlosarioItem = {
+  id: number;
+  sabor: string;
+  imagen: ImageSourcePropType | null;
+  blocked: boolean;
+};
 
 function mapRowToCatalogoResponse(row: any): CatalogoResponse {
   const tieneNutricion = row.Cafeina !== null || row.Azucar !== null || row.Calorias !== null
@@ -54,4 +62,36 @@ export async function fetchCatalogoByBarcodeLocal(barcode: string): Promise<Cata
   }
 
   return mapRowToCatalogoResponse(result.rows.item(0));
+}
+
+export async function getAllCatalogoLocal(): Promise<CatalogoResponse[]> {
+  const db = await getDatabase();
+
+  const [result] = await db.executeSql(
+    `SELECT c.Id, c.Nombre, c.Sabor, c.Categoria, c.Pais, c.Barcode, c.Descripcion,
+            c.DescripcionFuenteUrl, c.Notas, c.Precio, c.Moneda,
+            n.Cafeina, n.Azucar, n.Calorias, n.Sodio, n.Taurina, n.NutrientesExtraJson, n.ServingSizeMl
+     FROM Catalogo c
+     LEFT JOIN Nutricion n ON n.IdMonster = c.Id`,
+  );
+
+  const catalogo: CatalogoResponse[] = [];
+  for (let i = 0; i < result.rows.length; i++) {
+    catalogo.push(mapRowToCatalogoResponse(result.rows.item(i)));
+  }
+  return catalogo;
+}
+
+export async function getUnlockedDrinks(): Promise<{id: number}[]> {
+  const db = await getDatabase();
+
+  const [result] = await db.executeSql(
+    `SELECT DISTINCT IdMonster AS Id FROM Consumos`,
+  );
+
+  const unlockedDrinks: number[] = [];
+  for (let i = 0; i < result.rows.length; i++) {
+    unlockedDrinks.push(result.rows.item(i).Id);
+  }
+  return unlockedDrinks.map((id) => ({ id }));
 }

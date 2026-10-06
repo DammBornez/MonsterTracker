@@ -31,7 +31,6 @@ finRangoExclusivo.setHours(0, 0, 0, 0);
 const numDiasRango = Math.round((ultimoDiaMes.getTime() - inicioMesActual.getTime()) / (24 * 60 * 60 * 1000)) + 1;
 
 function HomeScreen() {
-
   const [cafeinaHoy, setCafeinaHoy] = useState(0);
   const [azucarHoy, setAzucarHoy] = useState(0);
   const [consumoPorFecha, setConsumoPorFecha] = useState<{date: string; count: number}[]>([]);
