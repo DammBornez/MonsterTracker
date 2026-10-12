@@ -5,6 +5,7 @@ import type {CatalogoResponse, NutricionResponse} from '../services/catalogApi';
 export type GlosarioItem = {
   id: number;
   sabor: string;
+  categoria: string | null;
   imagen: ImageSourcePropType | null;
   blocked: boolean;
 };

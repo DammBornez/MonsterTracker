@@ -28,6 +28,23 @@ type SeedRow = {
   servingSizeMl: number | null;
 };
 
+/** Aplica la categoría de la semilla a las filas ya existentes del catálogo.
+ *  importSeedIfEmpty no toca una BD ya poblada, así que sin esto los móviles
+ *  con catálogo previo se quedarían con Categoria = NULL. Idempotente. */
+export async function syncCategoriasFromSeed(db: SQLiteDatabase): Promise<void> {
+  const productos = (catalogoSeed as SeedRow[]).filter(p => p.categoria);
+
+  // Mismo motivo que en importSeedIfEmpty: encolar de forma síncrona.
+  await db.transaction(tx => {
+    productos.forEach(p => {
+      tx.executeSql(
+        `UPDATE Catalogo SET Categoria = ? WHERE Id = ? AND IFNULL(Categoria, '') <> ?`,
+        [p.categoria, p.id, p.categoria],
+      );
+    });
+  });
+}
+
 export async function importSeedIfEmpty(db: SQLiteDatabase): Promise<void> {
   const [result] = await db.executeSql('SELECT COUNT(*) as total FROM Catalogo');
   const total = result.rows.item(0).total as number;

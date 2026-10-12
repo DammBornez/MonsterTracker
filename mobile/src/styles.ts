@@ -81,10 +81,37 @@ const styles = {
   }),
 
 
+  // Chips de filtro reutilizables (glosario, historial)
+  filterChips: StyleSheet.create({
+    content: {
+      paddingVertical: 18,
+      gap: 8,
+    },
+    chip: {
+      paddingHorizontal: 16,
+      paddingVertical: 8,
+      borderRadius: 999,
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+      backgroundColor: colors.surface,
+    },
+    chipActive: {
+      backgroundColor: colors.primary,
+      borderColor: colors.primary,
+    },
+    chipText: {
+      color: colors.text,
+      fontSize: 14,
+    },
+    chipTextActive: {
+      color: colors.background,
+      fontWeight: '700',
+    },
+  }),
+
   history: StyleSheet.create({
     container: {
       flex: 1,
-      paddingTop: 22,
       backgroundColor: colors.background,
     },
     item: {
@@ -119,7 +146,20 @@ const styles = {
       fontWeight: '700',
       marginTop: 6,
       textAlign: 'center',
-      minHeight: 34,
+    },
+    // Reserva el alto de nombre a 2 líneas + categoría, así las tarjetas miden lo
+    // mismo y la categoría queda pegada al nombre aunque este ocupe 1 sola línea.
+    gridItemTexts: {
+      alignSelf: 'stretch',
+      alignItems: 'center',
+      justifyContent: 'flex-start',
+      minHeight: 52,
+    },
+    gridItemCategoria: {
+      color: colors.textMuted,
+      fontSize: 11,
+      marginTop: 1,
+      textAlign: 'center',
     },
     badge: {
       flexDirection: 'row',
@@ -143,9 +183,64 @@ const styles = {
     },
     badgeTextUnlocked: { color: colors.primary },
     badgeTextLocked: { color: colors.textMuted },
+    collectionCard: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginHorizontal: GLOSSARY_SIDE_MARGIN,
+      marginTop: 16,
+      paddingVertical: 14,
+      paddingHorizontal: 16,
+      backgroundColor: colors.surface,
+      borderRadius: 16,
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+    },
+    collectionLogo: {
+      width: 40,
+      height: 48,
+    },
+    collectionCount: {
+      marginLeft: 14,
+    },
+    collectionLabel: {
+      color: colors.textMuted,
+      fontSize: 14,
+    },
+    collectionUnlocked: {
+      color: colors.primary,
+      fontSize: 28,
+      fontWeight: '700',
+    },
+    collectionTotal: {
+      color: colors.textMuted,
+      fontSize: 22,
+      fontWeight: '400',
+    },
+    collectionDivider: {
+      width: 1,
+      alignSelf: 'stretch',
+      marginHorizontal: 14,
+      backgroundColor: colors.border,
+    },
+    collectionProgress: {
+      flex: 1,
+    },
+    collectionProgressRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginTop: 6,
+    },
+    collectionBar: {
+      flex: 1,
+      marginRight: 10,
+    },
+    collectionPercent: {
+      color: colors.text,
+      fontSize: 15,
+      fontWeight: '600',
+    },
     gridContent: {
       paddingHorizontal: GLOSSARY_SIDE_MARGIN,
-      paddingTop: 16,
       paddingBottom: 24,
     },
     gridRow: {

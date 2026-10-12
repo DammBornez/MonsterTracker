@@ -2,7 +2,7 @@
   {
     "name": "MONSTER Energy Bebida energética ultra peachy keen lata 500 ml.",
     "flavor": "Ultra Peachy Keen",
-    "categoria": "Ultra",
+    "categoria": "Monster Ultra",
     "barcode": "5061013945042",
     "barcodeType": "EAN-13",
     "country": "Spain",
@@ -30,7 +30,7 @@
   {
     "name": "MONSTER Energy Ultra golden pineapple Bebida energética sin azúcar y con sabor a piña lata 500 ml.",
     "flavor": "Ultra Golden Pineapple",
-    "categoria": "Ultra",
+    "categoria": "Monster Ultra",
     "barcode": "5060896626864",
     "barcodeType": "EAN-13",
     "country": "Spain",
@@ -58,7 +58,7 @@
   {
     "name": "MONSTER Energy Ultra Rosa Bebida energética lata 500 ml.",
     "flavor": "Ultra Rosa",
-    "categoria": "Ultra",
+    "categoria": "Monster Ultra",
     "barcode": "5060947541795",
     "barcodeType": "EAN-13",
     "country": "Spain",
@@ -86,7 +86,7 @@
   {
     "name": "MONSTER Absolutely energy Bebida energética zero azúcar lata de 500ml",
     "flavor": "Absolutely Zero",
-    "categoria": "Absolutely Zero",
+    "categoria": "Monster Energy",
     "barcode": "5056784920855",
     "barcodeType": "EAN-13",
     "country": "Spain",
@@ -114,7 +114,7 @@
   {
     "name": "MONSTER Energy Zero Sugar Bebida energética zero azúcares lata 500 ml.",
     "flavor": "Zero Sugar",
-    "categoria": "Original",
+    "categoria": "Monster Energy",
     "barcode": "5056784917138",
     "barcodeType": "EAN-13",
     "country": "Spain",
@@ -142,7 +142,7 @@
   {
     "name": "MONSTER Energy Ultra paradise Bebida energética sin azúcar lata de 500ml",
     "flavor": "Ultra Paradise",
-    "categoria": "Ultra",
+    "categoria": "Monster Ultra",
     "barcode": "5056784918043",
     "barcodeType": "EAN-13",
     "country": "Spain",
@@ -170,7 +170,7 @@
   {
     "name": "MONSTER Energy White Bebida energética ultra lata de 500 ml.",
     "flavor": "Ultra White",
-    "categoria": "Ultra",
+    "categoria": "Monster Ultra",
     "barcode": "5060337501316",
     "barcodeType": "EAN-13",
     "country": "Spain",
@@ -198,7 +198,7 @@
   {
     "name": "MONSTER Energy Rehab Bebida energética, sabor wildberry lata 50 cl.",
     "flavor": "Rehab Wildberry",
-    "categoria": "Rehab",
+    "categoria": "Rehab Monster",
     "barcode": "5056784920350",
     "barcodeType": "EAN-13",
     "country": "Spain",
@@ -227,7 +227,7 @@
   {
     "name": "MONSTER Energy Ultra red Bebida energética lata de 500 ml.",
     "flavor": "Ultra Red",
-    "categoria": "Ultra",
+    "categoria": "Monster Ultra",
     "barcode": "5060337501378",
     "barcodeType": "EAN-13",
     "country": "Spain",
@@ -255,7 +255,7 @@
   {
     "name": "MONSTER Energy Bebida energética lata de 500 ml.",
     "flavor": "Original Green",
-    "categoria": "Original",
+    "categoria": "Monster Energy",
     "barcode": "5060166690380",
     "barcodeType": "EAN-13",
     "country": "Spain",
@@ -283,7 +283,7 @@
   {
     "name": "MONSTER Energy Rehab lemonade Bebida energética con té chá y limonada lata de 500ml",
     "flavor": "Rehab Lemonade",
-    "categoria": "Rehab",
+    "categoria": "Rehab Monster",
     "barcode": "5060166697778",
     "barcodeType": "EAN-13",
     "country": "Spain",
@@ -313,7 +313,7 @@
   {
     "name": "MONSTER Energy Ultra fiesta Bebida energética con sabor a mango y zero azúcar Lata 500ml",
     "flavor": "Ultra Fiesta Mango",
-    "categoria": "Ultra",
+    "categoria": "Monster Ultra",
     "barcode": "5056784917862",
     "barcodeType": "EAN-13",
     "country": "Spain",
@@ -341,7 +341,7 @@
   {
     "name": "MONSTER Energy Aussie Style Lemonade Bebida energética estilo limonada, lata 500 ml.",
     "flavor": "Aussie Style Lemonade",
-    "categoria": "Juiced",
+    "categoria": "Juiced Monster",
     "barcode": "5060947542013",
     "barcodeType": "EAN-13",
     "country": "Spain",
@@ -369,7 +369,7 @@
   {
     "name": "MONSTER Energy Zero sugar full throttle Bebida energética sin azúcar lata de 500ml",
     "flavor": "Full Throttle",
-    "categoria": "Original",
+    "categoria": "Monster Energy",
     "barcode": "5060896625669",
     "barcodeType": "EAN-13",
     "country": "Spain",
@@ -397,7 +397,7 @@
   {
     "name": "MONSTER Ultra watermelon energy Bebida energética sin azúcar con sabor a sandía lata de 500ml",
     "flavor": "Ultra Watermelon",
-    "categoria": "Ultra",
+    "categoria": "Monster Ultra",
     "barcode": "5060896621548",
     "barcodeType": "EAN-13",
     "country": "Spain",
@@ -425,7 +425,7 @@
   {
     "name": "MONSTER Energy Juiced Bad Apple Bebida energética lata 500ml",
     "flavor": "Juiced Bad Apple",
-    "categoria": "Juiced",
+    "categoria": "Juiced Monster",
     "barcode": "5061013944748",
     "barcodeType": "EAN-13",
     "country": "Spain",
@@ -453,7 +453,7 @@
   {
     "name": "MONSTER Energy Juiced Monarch Bebida energética con ligero sabor a nectarina y melocotón lata de 500ml",
     "flavor": "Juiced Monarch",
-    "categoria": "Juiced",
+    "categoria": "Juiced Monster",
     "barcode": "5060751213550",
     "barcodeType": "EAN-13",
     "country": "Spain",
@@ -481,7 +481,7 @@
   {
     "name": "MONSTER Energy Bebida energética juiced viking berry lata 500 ml.",
     "flavor": "Juiced Viking Berry",
-    "categoria": "Juiced",
+    "categoria": "Juiced Monster",
     "barcode": "5056784911495",
     "barcodeType": "EAN-13",
     "country": "Spain",
@@ -509,7 +509,7 @@
   {
     "name": "MONSTER Energy Juiced Mixxd Punch Bebida Energética lata 500 ml.",
     "flavor": "Juiced Mixxd Punch",
-    "categoria": "Juiced",
+    "categoria": "Juiced Monster",
     "barcode": "",
     "barcodeType": "",
     "country": "Spain",
@@ -537,7 +537,7 @@
   {
     "name": "MONSTER Energy Juiced khaotic Bebida energética lata 500 ml.",
     "flavor": "Juiced Khaotic",
-    "categoria": "Juiced",
+    "categoria": "Juiced Monster",
     "barcode": "5060896621739",
     "barcodeType": "EAN-13",
     "country": "Spain",
@@ -565,7 +565,7 @@
   {
     "name": "MONSTER Energy Juiced Mango Loco bebida energética con sabor a mango lata de 500 ml.",
     "flavor": "Mango Loco",
-    "categoria": "Juiced",
+    "categoria": "Juiced Monster",
     "barcode": "5060639121915",
     "barcodeType": "EAN-13",
     "country": "Spain",
@@ -593,7 +593,7 @@
   {
     "name": "MONSTER Energy Bebida energética ultra strawberry dreams lata 500 ml",
     "flavor": "Ultra Strawberry Dreams",
-    "categoria": "Ultra",
+    "categoria": "Monster Ultra",
     "barcode": "5056784917954",
     "barcodeType": "EAN-13",
     "country": "Spain",
@@ -621,7 +621,7 @@
   {
     "name": "MONSTER Energy Bebida energética ultra fantasy ruby red lata 500 ml.",
     "flavor": "Ultra Fantasy Ruby Red",
-    "categoria": "Ultra",
+    "categoria": "Monster Ultra",
     "barcode": "5056784910788",
     "barcodeType": "EAN-13",
     "country": "Spain",
@@ -649,7 +649,7 @@
   {
     "name": "MONSTER Energy Juiced Rio Punch Bebida energética lata 500 ml.",
     "flavor": "Juiced Rio Punch",
-    "categoria": "Juiced",
+    "categoria": "Juiced Monster",
     "barcode": "5056784902882",
     "barcodeType": "EAN-13",
     "country": "Spain",
@@ -677,7 +677,7 @@
   {
     "name": "MONSTER Energy Lando Norris Bebida energética zero sugar, sin azúcar lata 500 ml.",
     "flavor": "Lando Norris (F1 Edition)",
-    "categoria": "Ultra",
+    "categoria": "Monster Energy",
     "barcode": "5056784917169",
     "barcodeType": "EAN-13",
     "country": "Spain",
@@ -705,7 +705,7 @@
   {
     "name": "Monster Energy Rehab Bebida Energética tea+peach lata 500 ml.",
     "flavor": "Rehab Tea+Peach",
-    "categoria": "Rehab",
+    "categoria": "Rehab Monster",
     "barcode": "",
     "barcodeType": "",
     "country": "Spain",
@@ -731,7 +731,7 @@
   {
     "name": "MONSTER Energy Ultra Vice Guava Bebida energética zero azúcar lata 500 ml.",
     "flavor": "Ultra Vice Guava",
-    "categoria": "Ultra",
+    "categoria": "Monster Ultra",
     "barcode": "5056784925201",
     "barcodeType": "EAN-13",
     "country": "Spain",

@@ -2,8 +2,8 @@
  * Pantalla de inicio de la aplicación
  */
 
-import { Image, Text, View, ToastAndroid, Dimensions, FlatList } from 'react-native';
-import SettingsIcon from '../assets/icons/settings.svg';
+import { Text, View, ToastAndroid, Dimensions, FlatList } from 'react-native';
+import ScreenHeader from '../components/ScreenHeader';
 import EnergyIcon from '../assets/icons/energy.svg';
 import SugarIcon from '../assets/icons/sugar.svg';
 import homeStyles from '../styles';
@@ -72,20 +72,11 @@ function HomeScreen() {
 
   return (
     <View style={homeStyles.main.container}>
-      <View>
-        <View style={homeStyles.header.header}>
-          <Image
-            source={require('../assets/images/monster-claws.png')}
-            style={homeStyles.header.logo}
-            resizeMode="contain"
-          />
-          <View style={homeStyles.header.texts}>
-            <Text style={homeStyles.header.greeting}>Buenas, {USER_NAME}</Text>
-            <Text style={homeStyles.header.slogan}>Sigue controlando tu energía ⚡</Text>
-          </View>
-          <SettingsIcon color="#FFFFFF" width={24} height={24} />
-        </View>
-      </View>
+      <ScreenHeader
+        title={`Buenas, ${USER_NAME}`}
+        subtitle="Sigue controlando tu energía ⚡"
+        showSettings
+      />
       <View style={homeStyles.main.centeredContainer}>
         <View style={homeStyles.CaffSugarData.doubleContainer}>
           <View style={homeStyles.CaffSugarData.content}>

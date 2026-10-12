@@ -2,13 +2,43 @@ import {useEffect, useState, useMemo} from 'react';
 import {FlatList, Text, ToastAndroid, View} from 'react-native';
 import {getConsumosLocal, ConsumoConSabor, getUltimosConsumos, UltimosConsumos} from '../database/consumoRepository';
 import ConsumoCustomRow from '../components/ConsumoCustomRow';
+import FilterChips from '../components/FilterChips';
+import ScreenHeader from '../components/ScreenHeader';
 import sharedStyles from '../styles';
 
 const styles = sharedStyles.history;
 
+const FILTRO_TODOS = 'Todos';
+const FILTRO_SEMANA = 'Última semana';
+const FILTRO_MES = 'Último mes';
+const FILTROS = [FILTRO_TODOS, FILTRO_SEMANA, FILTRO_MES];
+
+/** Fecha mínima (inclusive) de cada filtro, o null si no limita. */
+function fechaDesde(filtro: string): Date | null {
+    const desde = new Date();
+    if (filtro === FILTRO_SEMANA) {
+        desde.setDate(desde.getDate() - 7);
+        return desde;
+    }
+    if (filtro === FILTRO_MES) {
+        desde.setMonth(desde.getMonth() - 1);
+        return desde;
+    }
+    return null;
+}
+
 function HistoryScreen() {
     const [consumos, setConsumos] = useState<ConsumoConSabor[]>([]);
     const [ultimosConsumos, setUltimosConsumos] = useState<UltimosConsumos[]>([]);
+    const [filtro, setFiltro] = useState<string>(FILTRO_TODOS);
+
+    const consumosFiltrados = useMemo(() => {
+        const desde = fechaDesde(filtro);
+        if (!desde) {
+            return ultimosConsumos;
+        }
+        return ultimosConsumos.filter(c => new Date(c.fechaConsumo) >= desde);
+    }, [ultimosConsumos, filtro]);
 
     useEffect(() => {
         cargarConsumos();
@@ -35,8 +65,10 @@ function HistoryScreen() {
 
     return (
         <View style={styles.container}>
+            <ScreenHeader title="Historial" subtitle="Cada lata que te has tomado, en orden" />
+            <FilterChips options={FILTROS} selected={filtro} onSelect={setFiltro} horizontalPadding={16} />
             <FlatList
-                data={ultimosConsumos}
+                data={consumosFiltrados}
                 keyExtractor={item => item.id.toString()}
                 renderItem={({item}) => (
                     <ConsumoCustomRow

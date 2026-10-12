@@ -1,5 +1,7 @@
 import {useEffect, useMemo, useState} from 'react';
-import {FlatList, Text, ToastAndroid, View} from 'react-native';
+import {FlatList, Image, Text, ToastAndroid, View} from 'react-native';
+import FilterChips from '../components/FilterChips';
+import ScreenHeader from '../components/ScreenHeader';
 import sharedStyles from '../styles';
 import ProgressBar from '../components/ProgressBar';
 import colors from '../colors';
@@ -12,6 +14,9 @@ import imagenesMonster from '../assets/imagenesMonster';
 
 const styles = sharedStyles.glossary;
 
+const FILTRO_TODOS = 'Todos';
+const FILTROS = [FILTRO_TODOS, 'Monster Energy', 'Monster Ultra', 'Juiced Monster', 'Rehab Monster'];
+
 function GlossaryScreen() {
     const [catalogo, setCatalogo] = useState<CatalogoResponse[]>([]);
     const [unlocked, setUnlocked] = useState<{id: number}[]>([]);
@@ -23,12 +28,24 @@ function GlossaryScreen() {
         return {
             id: c.id,
             sabor,
+            categoria: c.categoria,
             imagen: imagenesMonster[sabor] ?? null,
             blocked: !unlockedIds.has(c.id),
         };
     }),
     [catalogo, unlockedIds],
 );
+
+    const [filtro, setFiltro] = useState<string>(FILTRO_TODOS);
+    const itemsFiltrados = useMemo(
+        () => filtro === FILTRO_TODOS ? items : items.filter(i => i.categoria === filtro),
+        [items, filtro],
+    );
+
+    // El contador y el % de la colección son siempre globales, no dependen del filtro.
+    const totalCount = items.length;
+    const unlockedCount = items.filter(i => !i.blocked).length;
+    const unlockedPercent = totalCount > 0 ? Math.round((unlockedCount / totalCount) * 100) : 0;
 
     useEffect(() => {
         fetchCatalogo();
@@ -57,8 +74,33 @@ function GlossaryScreen() {
 
     return (
         <View style={{flex: 1, backgroundColor: colors.background}}>
+            <ScreenHeader title="Glosario" subtitle="Descubre y completa todos los sabores" />
+            <View style={styles.collectionCard}>
+                <Image
+                    source={require('../assets/images/monster-claws.png')}
+                    style={styles.collectionLogo}
+                    resizeMode="contain"
+                />
+                <View style={styles.collectionCount}>
+                    <Text style={styles.collectionLabel}>Tu colección</Text>
+                    <Text style={styles.collectionUnlocked}>
+                        {unlockedCount} <Text style={styles.collectionTotal}>/ {totalCount}</Text>
+                    </Text>
+                </View>
+                <View style={styles.collectionDivider} />
+                <View style={styles.collectionProgress}>
+                    <Text style={styles.collectionLabel}>Progreso</Text>
+                    <View style={styles.collectionProgressRow}>
+                        <View style={styles.collectionBar}>
+                            <ProgressBar value={unlockedCount} max={totalCount || 1} color={colors.primary} />
+                        </View>
+                        <Text style={styles.collectionPercent}>{unlockedPercent}%</Text>
+                    </View>
+                </View>
+            </View>
+            <FilterChips options={FILTROS} selected={filtro} onSelect={setFiltro} horizontalPadding={20} />
             <FlatList
-                data={items}
+                data={itemsFiltrados}
                 keyExtractor={item => String(item.id)}
                 numColumns={3}
                 columnWrapperStyle={styles.gridRow}
@@ -66,6 +108,7 @@ function GlossaryScreen() {
                 renderItem={({item}) => (
                     <GlosarioCustomGridItem
                         sabor={item.sabor}
+                        categoria={item.categoria}
                         imagen={item.imagen}
                         blocked={item.blocked}
                     />

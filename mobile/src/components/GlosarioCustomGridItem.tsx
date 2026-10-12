@@ -8,15 +8,19 @@ const styles = sharedStyles.glossary;
 
 type Props = {
     sabor: string,
+    categoria: string | null,
     imagen: ImageSourcePropType | null,
     blocked: boolean | false,
 }
 
-function GlosarioCustomGridItem({ sabor, imagen, blocked }: Props) {
+function GlosarioCustomGridItem({ sabor, categoria, imagen, blocked }: Props) {
     return (
         <View style={styles.gridItemContainer}>
             {imagen && <Image source={imagen} style={styles.gridItemImagen} resizeMode="contain" />}
-            <Text style={styles.gridItemSabor} numberOfLines={2}>{sabor}</Text>
+            <View style={styles.gridItemTexts}>
+                <Text style={styles.gridItemSabor} numberOfLines={2}>{sabor}</Text>
+                {categoria && <Text style={styles.gridItemCategoria} numberOfLines={1}>{categoria}</Text>}
+            </View>
             <View style={[styles.badge, blocked ? styles.badgeLocked : styles.badgeUnlocked]}>
                 {blocked
                     ? <LockIcon color={colors.textMuted} width={12} height={12} />
