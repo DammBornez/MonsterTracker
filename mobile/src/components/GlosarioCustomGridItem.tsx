@@ -16,7 +16,7 @@ function GlosarioCustomGridItem({ sabor, imagen, blocked }: Props) {
     return (
         <View style={styles.gridItemContainer}>
             {imagen && <Image source={imagen} style={styles.gridItemImagen} resizeMode="contain" />}
-            <Text style={styles.gridItemSabor}>{sabor}</Text>
+            <Text style={styles.gridItemSabor} numberOfLines={2}>{sabor}</Text>
             <View style={[styles.badge, blocked ? styles.badgeLocked : styles.badgeUnlocked]}>
                 {blocked
                     ? <LockIcon color={colors.textMuted} width={12} height={12} />

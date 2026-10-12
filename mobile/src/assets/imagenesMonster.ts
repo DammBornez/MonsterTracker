@@ -21,6 +21,7 @@ const imagenesMonster: Record<string, ImageSourcePropType> = {
   'Original Green': require('./images/Original Green.png'),
   'Rehab Lemonade': require('./images/Rehab Lemonade.png'),
   'Rehab Tea+Peach': require('./images/Rehab Tea+Peach.png'),
+  'Rehab Wildberry': require('./images/Rehab Wildberry.png'),
   'Ultra Fantasy Ruby Red': require('./images/Ultra Fantasy Ruby Red.png'),
   'Ultra Fiesta Mango': require('./images/Ultra Fiesta Mango.png'),
   'Ultra Golden Pineapple': require('./images/Ultra Golden Pineapple.png'),

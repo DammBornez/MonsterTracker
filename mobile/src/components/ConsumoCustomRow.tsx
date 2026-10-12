@@ -24,14 +24,14 @@ function ConsumoCustomRow({ sabor, fecha, imagen, cafeinaMg, azucarG }: Props) {
             </View>
             <View style={styles.stats}>
                 <View style={styles.statBlock}>
-                    <EnergyIcon color={colors.primary} width={16} height={16} style={styles.statIcon} />
+                    <EnergyIcon color={colors.primary} width={16.8} height={16.8} style={styles.statIcon} />
                     <View>
                         <Text style={styles.statValue}>{cafeinaMg} mg</Text>
                         <Text style={styles.statLabel}>cafeína</Text>
                     </View>
                 </View>
                 <View style={styles.statBlock}>
-                    <SugarIcon color={colors.secondary} width={16} height={16} style={styles.statIcon} />
+                    <SugarIcon color={colors.secondary} width={16.8} height={16.8} style={styles.statIcon} />
                     <View>
                         <Text style={styles.statValue}>{azucarG} g</Text>
                         <Text style={styles.statLabel}>azúcar</Text>

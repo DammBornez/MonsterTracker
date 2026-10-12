@@ -93,10 +93,10 @@ function HomeScreen() {
               <EnergyIcon color={colors.primary} width={14} height={14} />
               <Text style={homeStyles.CaffSugarData.infoText}>Cafeína hoy</Text>
             </View>
-            <Text style={homeStyles.CaffSugarData.primaryValue_S}>{cafeinaHoy} mg</Text>
+            <Text style={homeStyles.CaffSugarData.primaryValue}>{cafeinaHoy} <Text style={homeStyles.CaffSugarData.unit_S}>mg</Text></Text>
             <Text style={homeStyles.CaffSugarData.SecondaryValue}>de {CAFEINA_MAX_MG_DIA} mg</Text>
             <ProgressBar value={cafeinaHoy} max={CAFEINA_MAX_MG_DIA} color={colors.primary} />
-            <Text style={[homeStyles.CaffSugarData.SecondaryValue, {color: colors.primary}]}>{Math.round((cafeinaHoy / CAFEINA_MAX_MG_DIA) * 100)}%</Text>
+            <Text style={[homeStyles.CaffSugarData.percentage, {color: colors.primary}]}>{Math.round((cafeinaHoy / CAFEINA_MAX_MG_DIA) * 100)}%</Text>
           </View>
           <View style={homeStyles.main.divider} />
           <View style={homeStyles.CaffSugarData.content}>
@@ -104,10 +104,10 @@ function HomeScreen() {
               <SugarIcon color={colors.secondary} width={14} height={14} />
               <Text style={homeStyles.CaffSugarData.infoText}>Azúcar hoy</Text>
             </View>
-            <Text style={homeStyles.CaffSugarData.primaryValue_A}>{azucarHoy} g</Text>
+            <Text style={homeStyles.CaffSugarData.primaryValue}>{azucarHoy} <Text style={homeStyles.CaffSugarData.unit_A}>g</Text></Text>
             <Text style={homeStyles.CaffSugarData.SecondaryValue}>de {AZUCAR_MAX_G_DIA} g</Text>
             <ProgressBar value={azucarHoy} max={AZUCAR_MAX_G_DIA} color={colors.secondary} />
-            <Text style={[homeStyles.CaffSugarData.SecondaryValue, {color: colors.secondary}]}>{Math.round((azucarHoy / AZUCAR_MAX_G_DIA) * 100)}%</Text>
+            <Text style={[homeStyles.CaffSugarData.percentage, {color: colors.secondary}]}>{Math.round((azucarHoy / AZUCAR_MAX_G_DIA) * 100)}%</Text>
           </View>
         </View>
       </View>

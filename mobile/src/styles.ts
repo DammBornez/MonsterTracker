@@ -3,8 +3,13 @@
  * (un StyleSheet.create por parte, bajo un namespace por nombre).
  */
 
-import { StyleSheet } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 import colors from './colors';
+
+// Glosario: 3 columnas de ancho fijo (ancho pantalla - margen lateral 2*20 - 2 huecos de 14)
+const GLOSSARY_SIDE_MARGIN = 20;
+const GLOSSARY_GAP = 14;
+const GLOSSARY_ITEM_WIDTH = (Dimensions.get('window').width - GLOSSARY_SIDE_MARGIN * 2 - GLOSSARY_GAP * 2) / 3;
 
 const styles = {
   main: StyleSheet.create({
@@ -19,6 +24,7 @@ const styles = {
     divider: {
       width: 1,
       alignSelf: 'stretch',
+      marginHorizontal: 12,
       backgroundColor: colors.border,
     },
     chartContainer: {
@@ -94,17 +100,16 @@ const styles = {
       flexDirection: 'column',
       alignItems: 'center',
       justifyContent: 'center',
-      padding: 12,
-      margin: 8,
+      width: GLOSSARY_ITEM_WIDTH,
+      padding: 8,
       borderRadius: 16,
       borderColor: colors.border,
       borderWidth: StyleSheet.hairlineWidth,
       backgroundColor: colors.surface,
     },
     gridItemImagen: {
-      flex: 1,
-      width: 64,
-      height: 64,
+      width: 96,
+      height: 96,
       borderRadius: 8,
       backgroundColor: colors.background,
     },
@@ -113,6 +118,8 @@ const styles = {
       fontSize: 14,
       fontWeight: '700',
       marginTop: 6,
+      textAlign: 'center',
+      minHeight: 34,
     },
     badge: {
       flexDirection: 'row',
@@ -137,12 +144,13 @@ const styles = {
     badgeTextUnlocked: { color: colors.primary },
     badgeTextLocked: { color: colors.textMuted },
     gridContent: {
-      paddingHorizontal: 12,
+      paddingHorizontal: GLOSSARY_SIDE_MARGIN,
+      paddingTop: 16,
       paddingBottom: 24,
     },
     gridRow: {
-      gap: 8,
-      marginBottom: 8,
+      gap: GLOSSARY_GAP,
+      marginBottom: GLOSSARY_GAP,
     },
   }),
 
@@ -237,12 +245,16 @@ const styles = {
       borderWidth: StyleSheet.hairlineWidth,
     },
     content: {
+      flex: 1,
+      flexBasis: 0,
+      minWidth: 0,
       flexDirection: 'column',
       alignItems: 'flex-start',
+      paddingHorizontal: 8,
     },
     infoText: {
-      color: colors.textMuted,
-      fontSize: 14,
+      color: colors.text,
+      fontSize: 15,
       paddingVertical: 4,
     },
     infoLabelRow: {
@@ -250,20 +262,30 @@ const styles = {
       alignItems: 'center',
       gap: 4,
     },
-    primaryValue_S: {
-      color: colors.primary,
-      fontSize: 30,
+    primaryValue: {
+      color: colors.text,
+      fontSize: 38,
       fontWeight: '700',
     },
-    primaryValue_A: {
+    unit_S: {
+      color: colors.primary,
+      fontSize: 22,
+      fontWeight: '700',
+    },
+    unit_A: {
       color: colors.secondary,
-      fontSize: 30,
+      fontSize: 22,
       fontWeight: '700',
     },
     SecondaryValue: {
-      color: colors.text,
-      fontSize: 13,
+      color: colors.textMuted,
+      fontSize: 15,
       fontWeight: '400',
+    },
+    percentage: {
+      marginTop: 10,
+      fontSize: 16,
+      fontWeight: '700',
     }
   }),
 
@@ -272,59 +294,59 @@ const styles = {
       flexDirection: 'row',
       alignItems: 'center',
       marginHorizontal: 16,
-      marginVertical: 6,
-      padding: 12,
+      marginVertical: 6.3,
+      padding: 12.6,
       backgroundColor: colors.surface,
-      borderRadius: 16,
+      borderRadius: 16.8,
       borderColor: colors.border,
       borderWidth: StyleSheet.hairlineWidth,
     },
     imagen: {
-      width: 48,
-      height: 48,
-      borderRadius: 8,
+      width: 50.4,
+      height: 50.4,
+      borderRadius: 8.4,
       backgroundColor: colors.background,
     },
     info: {
       flex: 1,
-      marginLeft: 12,
+      marginLeft: 12.6,
     },
     sabor: {
       color: colors.text,
-      fontSize: 16,
+      fontSize: 16.8,
       fontWeight: '700',
     },
     fecha: {
       color: colors.textMuted,
-      fontSize: 13,
-      marginTop: 2,
+      fontSize: 13.65,
+      marginTop: 2.1,
     },
     stats: {
       flexDirection: 'row',
-      marginRight: 8,
+      marginRight: 8.4,
     },
     statBlock: {
       flexDirection: 'row',
       alignItems: 'center',
-      marginLeft: 14,
+      marginLeft: 14.7,
     },
     statIcon: {
-      fontSize: 16,
-      marginRight: 4,
+      fontSize: 16.8,
+      marginRight: 4.2,
     },
     statValue: {
       color: colors.text,
-      fontSize: 14,
+      fontSize: 14.7,
       fontWeight: '700',
     },
     statLabel: {
       color: colors.textMuted,
-      fontSize: 11,
+      fontSize: 11.55,
     },
     chevron: {
       color: colors.textMuted,
-      fontSize: 20,
-      marginLeft: 6,
+      fontSize: 21,
+      marginLeft: 6.3,
     },
   }),
 };
