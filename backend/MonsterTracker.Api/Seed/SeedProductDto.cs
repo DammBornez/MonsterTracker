@@ -27,6 +27,5 @@ public class SeedProductDto
     public JsonElement? OtherNutrients { get; set; }
 
     public string? Description { get; set; }
-    public string? DescriptionSourceUrl { get; set; }
     public string? Notes { get; set; }
 }

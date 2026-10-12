@@ -32,12 +32,6 @@ namespace MonsterTracker.Api.Migrations
                     b.Property<string>("Descripcion")
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("DescripcionFuenteUrl")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("Moneda")
-                        .HasColumnType("TEXT");
-
                     b.Property<string>("Nombre")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -46,9 +40,6 @@ namespace MonsterTracker.Api.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Pais")
-                        .HasColumnType("TEXT");
-
-                    b.Property<decimal?>("Precio")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Sabor")

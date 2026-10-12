@@ -30,6 +30,7 @@ const imagenesMonster: Record<string, ImageSourcePropType> = {
   'Ultra Red': require('./images/Ultra Red.png'),
   'Ultra Rosa': require('./images/Ultra Rosa.png'),
   'Ultra Strawberry Dreams': require('./images/Ultra Strawberry Dreams.png'),
+  'Ultra Vice Guava': require('./images/Ultra Vice Guava.png'),
   'Ultra Watermelon': require('./images/Ultra Watermelon.png'),
   'Ultra White': require('./images/Ultra White.png'),
   'Zero Sugar': require('./images/Zero Sugar.png'),

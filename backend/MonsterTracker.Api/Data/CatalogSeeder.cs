@@ -74,7 +74,6 @@ public static class CatalogSeeder
                 Pais = producto.Pais,
                 Barcode = producto.Barcode,
                 Descripcion = producto.Descripcion,
-                DescripcionFuenteUrl = producto.DescripcionFuenteUrl,
                 Notas = producto.Notas,
             };
             db.Catalogo.Add(catalogo);
@@ -112,7 +111,7 @@ public static class CatalogSeeder
 
     private record ProductoFusionado(
         string Nombre, string? Sabor, string? Pais, string? Barcode,
-        string? Descripcion, string? DescripcionFuenteUrl, string? Notas,
+        string? Descripcion, string? Notas,
         decimal? Cafeina, decimal? Azucar, decimal? Calorias, decimal? Sodio, decimal? Taurina,
         string? NutrientesExtraJson, int? ServingSizeMl);
 
@@ -149,7 +148,6 @@ public static class CatalogSeeder
             Pais: grupo.Select(d => d.Country).FirstOrDefault(v => !string.IsNullOrWhiteSpace(v)),
             Barcode: barcode,
             Descripcion: grupo.Select(d => d.Description).FirstOrDefault(v => !string.IsNullOrWhiteSpace(v)),
-            DescripcionFuenteUrl: grupo.Select(d => d.DescriptionSourceUrl).FirstOrDefault(v => !string.IsNullOrWhiteSpace(v)),
             Notas: notas,
             Cafeina: grupo.Select(d => d.CaffeineMg).FirstOrDefault(v => v is not null),
             Azucar: grupo.Select(d => d.SugarG).FirstOrDefault(v => v is not null),

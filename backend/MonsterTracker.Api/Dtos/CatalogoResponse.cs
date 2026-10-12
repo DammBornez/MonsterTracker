@@ -14,10 +14,7 @@ public class CatalogoResponse
     public string? Pais { get; set; }
     public string? Barcode { get; set; }
     public string? Descripcion { get; set; }
-    public string? DescripcionFuenteUrl { get; set; }
     public string? Notas { get; set; }
-    public decimal? Precio { get; set; }
-    public string? Moneda { get; set; }
     public NutricionResponse? Nutricion { get; set; }
 }
 

@@ -30,10 +30,7 @@ namespace MonsterTracker.Api.Controllers
                 Pais = producto.Pais,
                 Barcode = producto.Barcode,
                 Descripcion = producto.Descripcion,
-                DescripcionFuenteUrl = producto.DescripcionFuenteUrl,
                 Notas = producto.Notas,
-                Precio = producto.Precio,
-                Moneda = producto.Moneda,
                 Nutricion = producto.Nutricion is null ? null : new NutricionResponse
                 {
                     Cafeina = producto.Nutricion.Cafeina,

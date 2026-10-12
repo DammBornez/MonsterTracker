@@ -20,10 +20,7 @@ export type CatalogoResponse = {
   pais: string | null;
   barcode: string | null;
   descripcion: string | null;
-  descripcionFuenteUrl: string | null;
   notas: string | null;
-  precio: number | null;
-  moneda: string | null;
   nutricion: NutricionResponse | null;
 };
 

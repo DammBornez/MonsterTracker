@@ -35,10 +35,7 @@ function mapRowToCatalogoResponse(row: any): CatalogoResponse {
     pais: row.Pais,
     barcode: row.Barcode,
     descripcion: row.Descripcion,
-    descripcionFuenteUrl: row.DescripcionFuenteUrl,
     notas: row.Notas,
-    precio: row.Precio,
-    moneda: row.Moneda,
     nutricion,
   };
 }
@@ -50,7 +47,7 @@ export async function fetchCatalogoByBarcodeLocal(barcode: string): Promise<Cata
 
   const [result] = await db.executeSql(
     `SELECT c.Id, c.Nombre, c.Sabor, c.Categoria, c.Pais, c.Barcode, c.Descripcion,
-            c.DescripcionFuenteUrl, c.Notas, c.Precio, c.Moneda,
+            c.Notas,
             n.Cafeina, n.Azucar, n.Calorias, n.Sodio, n.Taurina, n.NutrientesExtraJson, n.ServingSizeMl
      FROM Catalogo c
      LEFT JOIN Nutricion n ON n.IdMonster = c.Id
@@ -70,7 +67,7 @@ export async function getAllCatalogoLocal(): Promise<CatalogoResponse[]> {
 
   const [result] = await db.executeSql(
     `SELECT c.Id, c.Nombre, c.Sabor, c.Categoria, c.Pais, c.Barcode, c.Descripcion,
-            c.DescripcionFuenteUrl, c.Notas, c.Precio, c.Moneda,
+            c.Notas,
             n.Cafeina, n.Azucar, n.Calorias, n.Sodio, n.Taurina, n.NutrientesExtraJson, n.ServingSizeMl
      FROM Catalogo c
      LEFT JOIN Nutricion n ON n.IdMonster = c.Id`,

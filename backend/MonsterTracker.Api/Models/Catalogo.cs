@@ -31,15 +31,8 @@ public class Catalogo
     /// <summary>Texto genérico/de marketing del producto.</summary>
     public string? Descripcion { get; set; }
 
-    public string? DescripcionFuenteUrl { get; set; }
-
     /// <summary>Avisos de fiabilidad del dato (ej. discrepancias entre fuentes al dar de alta).</summary>
     public string? Notas { get; set; }
-
-    /// <summary>Precio de referencia, para el gasto acumulado (opcional).</summary>
-    public decimal? Precio { get; set; }
-
-    public string? Moneda { get; set; }
 
     public Nutricion? Nutricion { get; set; }
 

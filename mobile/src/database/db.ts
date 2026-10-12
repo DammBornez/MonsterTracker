@@ -9,7 +9,12 @@
 
 import SQLite, {SQLiteDatabase} from 'react-native-sqlite-storage';
 import {runMigrations} from './schema';
-import {importSeedIfEmpty, syncCategoriasFromSeed} from './seedImport';
+import {
+  importSeedIfEmpty,
+  syncCategoriasFromSeed,
+  syncDescripcionesFromSeed,
+  syncNuevosProductosFromSeed,
+} from './seedImport';
 
 SQLite.enablePromise(true);
 
@@ -20,7 +25,9 @@ async function openAndInit(): Promise<SQLiteDatabase> {
   const db = await SQLite.openDatabase({name: 'monstertracker.db', location: 'default'});
   await runMigrations(db);
   await importSeedIfEmpty(db);
+  await syncNuevosProductosFromSeed(db);
   await syncCategoriasFromSeed(db);
+  await syncDescripcionesFromSeed(db);
   return db;
 }
 
