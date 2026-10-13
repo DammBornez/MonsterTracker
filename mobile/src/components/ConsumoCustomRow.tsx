@@ -1,4 +1,4 @@
-import { Image, ImageSourcePropType, Text, View } from 'react-native';
+import { Image, ImageSourcePropType, Pressable, Text, View } from 'react-native';
 import sharedStyles from '../styles';
 import colors from '../colors';
 import EnergyIcon from '../assets/icons/energy.svg';
@@ -12,11 +12,12 @@ type Props = {
     imagen: ImageSourcePropType | null,
     cafeinaMg: number,
     azucarG: number,
+    onPress?: () => void,
 }
 
-function ConsumoCustomRow({ sabor, fecha, imagen, cafeinaMg, azucarG }: Props) {
+function ConsumoCustomRow({ sabor, fecha, imagen, cafeinaMg, azucarG, onPress }: Props) {
     return (
-        <View style={styles.container}>
+        <Pressable style={styles.container} onPress={onPress} accessibilityRole="button">
             {imagen && <Image source={imagen} style={styles.imagen} resizeMode="contain" />}
             <View style={styles.info}>
                 <Text style={styles.sabor}>{sabor}</Text>
@@ -39,7 +40,7 @@ function ConsumoCustomRow({ sabor, fecha, imagen, cafeinaMg, azucarG }: Props) {
                 </View>
             </View>
             <Text style={styles.chevron}>›</Text>
-        </View>
+        </Pressable>
     );
 }
 

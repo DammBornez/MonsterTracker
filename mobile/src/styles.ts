@@ -80,6 +80,60 @@ const styles = {
     },
   }),
 
+  // Cabecera de las vistas de detalle (DetailHeader)
+  detailHeader: StyleSheet.create({
+    header: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 4,
+      paddingVertical: 4,
+    },
+    iconButton: {
+      width: 48,
+      height: 48,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    title: {
+      flex: 1,
+      textAlign: 'center',
+      color: colors.text,
+      fontSize: 18,
+      fontWeight: '700',
+    },
+  }),
+
+  // Esqueleto común de las vistas de detalle + LinkButton
+  detailScreen: StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: colors.background,
+    },
+    body: {
+      padding: 16,
+      gap: 12,
+    },
+    linkButton: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      minHeight: 48,
+      paddingHorizontal: 16,
+      borderRadius: 14,
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+      backgroundColor: colors.surface,
+    },
+    linkButtonText: {
+      color: colors.text,
+      fontSize: 15,
+      fontWeight: '600',
+    },
+    linkButtonChevron: {
+      color: colors.textMuted,
+      fontSize: 21,
+    },
+  }),
 
   // Chips de filtro reutilizables (glosario, historial)
   filterChips: StyleSheet.create({

@@ -10,6 +10,7 @@ import { getAllCatalogoLocal, getUnlockedDrinks } from '../database/catalogRepos
 import type {GlosarioItem} from '../database/catalogRepository';
 import GlosarioCustomGridItem from '../components/GlosarioCustomGridItem';
 import imagenesMonster from '../assets/imagenesMonster';
+import { useStackNavigation } from '../navigation/StackNavigation';
 
 
 const styles = sharedStyles.glossary;
@@ -20,6 +21,7 @@ const FILTROS = [FILTRO_TODOS, 'Monster Energy', 'Monster Ultra', 'Juiced Monste
 function GlossaryScreen() {
     const [catalogo, setCatalogo] = useState<CatalogoResponse[]>([]);
     const [unlocked, setUnlocked] = useState<{id: number}[]>([]);
+    const { push } = useStackNavigation();
 
     const unlockedIds = useMemo(() => new Set(unlocked.map(u => u.id)), [unlocked]);
     const items: GlosarioItem[] = useMemo(
@@ -111,6 +113,7 @@ function GlossaryScreen() {
                         categoria={item.categoria}
                         imagen={item.imagen}
                         blocked={item.blocked}
+                        onPress={() => push({ name: 'fichaProducto', idMonster: item.id })}
                     />
                 )}
             />

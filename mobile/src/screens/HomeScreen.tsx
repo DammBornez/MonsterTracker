@@ -2,7 +2,7 @@
  * Pantalla de inicio de la aplicación
  */
 
-import { Text, View, ToastAndroid, Dimensions, FlatList } from 'react-native';
+import { Text, View, ToastAndroid, Dimensions, FlatList, Pressable } from 'react-native';
 import ScreenHeader from '../components/ScreenHeader';
 import EnergyIcon from '../assets/icons/energy.svg';
 import SugarIcon from '../assets/icons/sugar.svg';
@@ -14,6 +14,7 @@ import { useEffect, useState } from 'react';
 import { CAFEINA_MAX_MG_DIA, AZUCAR_MAX_G_DIA } from '../config/config';
 import { getResumenConsumoHoy, getConsumoPorFecha, getUltimosConsumos, UltimosConsumos } from '../database/consumoRepository';
 import { ContributionGraph } from "react-native-chart-kit/v2";
+import { useStackNavigation } from '../navigation/StackNavigation';
 
 const USER_NAME = 'Nicolás';
 
@@ -35,6 +36,7 @@ function HomeScreen() {
   const [azucarHoy, setAzucarHoy] = useState(0);
   const [consumoPorFecha, setConsumoPorFecha] = useState<{date: string; count: number}[]>([]);
   const [ultimosConsumos, setUltimosConsumos] = useState<UltimosConsumos[]>([]);
+  const { push } = useStackNavigation();
 
   useEffect(() => {
     cargarResumen();
@@ -79,7 +81,10 @@ function HomeScreen() {
       />
       <View style={homeStyles.main.centeredContainer}>
         <View style={homeStyles.CaffSugarData.doubleContainer}>
-          <View style={homeStyles.CaffSugarData.content}>
+          <Pressable
+            style={homeStyles.CaffSugarData.content}
+            onPress={() => push({ name: 'nutriente', tipo: 'cafeina' })}
+            accessibilityRole="button">
             <View style={homeStyles.CaffSugarData.infoLabelRow}>
               <EnergyIcon color={colors.primary} width={14} height={14} />
               <Text style={homeStyles.CaffSugarData.infoText}>Cafeína hoy</Text>
@@ -88,9 +93,12 @@ function HomeScreen() {
             <Text style={homeStyles.CaffSugarData.SecondaryValue}>de {CAFEINA_MAX_MG_DIA} mg</Text>
             <ProgressBar value={cafeinaHoy} max={CAFEINA_MAX_MG_DIA} color={colors.primary} />
             <Text style={[homeStyles.CaffSugarData.percentage, {color: colors.primary}]}>{Math.round((cafeinaHoy / CAFEINA_MAX_MG_DIA) * 100)}%</Text>
-          </View>
+          </Pressable>
           <View style={homeStyles.main.divider} />
-          <View style={homeStyles.CaffSugarData.content}>
+          <Pressable
+            style={homeStyles.CaffSugarData.content}
+            onPress={() => push({ name: 'nutriente', tipo: 'azucar' })}
+            accessibilityRole="button">
             <View style={homeStyles.CaffSugarData.infoLabelRow}>
               <SugarIcon color={colors.secondary} width={14} height={14} />
               <Text style={homeStyles.CaffSugarData.infoText}>Azúcar hoy</Text>
@@ -99,10 +107,15 @@ function HomeScreen() {
             <Text style={homeStyles.CaffSugarData.SecondaryValue}>de {AZUCAR_MAX_G_DIA} g</Text>
             <ProgressBar value={azucarHoy} max={AZUCAR_MAX_G_DIA} color={colors.secondary} />
             <Text style={[homeStyles.CaffSugarData.percentage, {color: colors.secondary}]}>{Math.round((azucarHoy / AZUCAR_MAX_G_DIA) * 100)}%</Text>
-          </View>
+          </Pressable>
         </View>
       </View>
-      <View style={homeStyles.main.chartContainer}>
+      <Pressable
+        style={homeStyles.main.chartContainer}
+        onPress={() => push({ name: 'mapaCalor' })}
+        accessibilityRole="button"
+        accessibilityLabel="Mapa de calor de consumos">
+
         <ContributionGraph
           values={consumoPorFecha}
           endDate={ultimoDiaMes.toDateString()}
@@ -117,7 +130,7 @@ function HomeScreen() {
           showWeekdayLabels={false}
           colors={Object.values(colors.heatmap)}
         />
-      </View>
+      </Pressable>
       <View style={{flex: 1}}>
         <FlatList
           data={ultimosConsumos}
@@ -129,6 +142,7 @@ function HomeScreen() {
               imagen={item.imagen}
               cafeinaMg={item.cafeina ?? 0}
               azucarG={item.azucar ?? 0}
+              onPress={() => push({ name: 'detalleConsumo', idConsumo: item.id, idMonster: item.idMonster })}
             />
           )}
         />

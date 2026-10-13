@@ -1,4 +1,4 @@
-import { Image, ImageSourcePropType, Text, View } from 'react-native';
+import { Image, ImageSourcePropType, Pressable, Text, View } from 'react-native';
 import sharedStyles from '../styles';
 import colors from '../colors';
 import LockIcon from '../assets/icons/lock.svg';
@@ -11,11 +11,12 @@ type Props = {
     categoria: string | null,
     imagen: ImageSourcePropType | null,
     blocked: boolean | false,
+    onPress?: () => void,
 }
 
-function GlosarioCustomGridItem({ sabor, categoria, imagen, blocked }: Props) {
+function GlosarioCustomGridItem({ sabor, categoria, imagen, blocked, onPress }: Props) {
     return (
-        <View style={styles.gridItemContainer}>
+        <Pressable style={styles.gridItemContainer} onPress={onPress} accessibilityRole="button">
             {imagen && <Image source={imagen} style={styles.gridItemImagen} resizeMode="contain" />}
             <View style={styles.gridItemTexts}>
                 <Text style={styles.gridItemSabor} numberOfLines={2}>{sabor}</Text>
@@ -29,7 +30,7 @@ function GlosarioCustomGridItem({ sabor, categoria, imagen, blocked }: Props) {
                     {blocked ? 'Bloqueado' : 'Desbloqueado'}
                 </Text>
             </View>
-        </View>
+        </Pressable>
     );
 }
 

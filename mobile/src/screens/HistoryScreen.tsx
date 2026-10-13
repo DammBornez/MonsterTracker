@@ -5,6 +5,7 @@ import ConsumoCustomRow from '../components/ConsumoCustomRow';
 import FilterChips from '../components/FilterChips';
 import ScreenHeader from '../components/ScreenHeader';
 import sharedStyles from '../styles';
+import {useStackNavigation} from '../navigation/StackNavigation';
 
 const styles = sharedStyles.history;
 
@@ -31,6 +32,7 @@ function HistoryScreen() {
     const [consumos, setConsumos] = useState<ConsumoConSabor[]>([]);
     const [ultimosConsumos, setUltimosConsumos] = useState<UltimosConsumos[]>([]);
     const [filtro, setFiltro] = useState<string>(FILTRO_TODOS);
+    const {push} = useStackNavigation();
 
     const consumosFiltrados = useMemo(() => {
         const desde = fechaDesde(filtro);
@@ -77,6 +79,7 @@ function HistoryScreen() {
                     imagen={item.imagen}
                     cafeinaMg={item.cafeina ?? 0}
                     azucarG={item.azucar ?? 0}
+                    onPress={() => push({name: 'detalleConsumo', idConsumo: item.id, idMonster: item.idMonster})}
                     />
                 )}
             />
