@@ -7,10 +7,10 @@ import colors from '../colors';
 const styles = sharedStyles.detailHeader;
 
 type Props = {
-    title: string,
+    title?: string,
 }
 
-/** Cabecera de las vistas de detalle: botón de volver (48dp) + título centrado. */
+/** Cabecera de las vistas de detalle: botón de volver (48dp) + título centrado (opcional). */
 function DetailHeader({ title }: Props) {
     const { goBack } = useStackNavigation();
     return (

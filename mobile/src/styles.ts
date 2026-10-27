@@ -135,6 +135,302 @@ const styles = {
     },
   }),
 
+  // Ficha de producto (ProductDetailScreen)
+  productDetail: StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: colors.background,
+    },
+    scrollContent: {
+      paddingBottom: 24,
+    },
+    heroWatermark: {
+      position: 'absolute',
+      top: 24,
+      right: -20,
+      width: 200,
+      height: 200,
+      opacity: 0.08,
+    },
+    hero: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 16,
+      paddingBottom: 20,
+    },
+    heroImagen: {
+      width: 110,
+      height: 190,
+    },
+    heroTexts: {
+      flex: 1,
+      marginLeft: 16,
+    },
+    categoriaPill: {
+      alignSelf: 'flex-start',
+      paddingHorizontal: 10,
+      paddingVertical: 3,
+      borderRadius: 999,
+      backgroundColor: colors.primary,
+      marginBottom: 8,
+    },
+    categoriaPillText: {
+      color: colors.background,
+      fontSize: 13,
+      fontWeight: '700',
+    },
+    heroMarca: {
+      color: colors.text,
+      fontSize: 26,
+      fontWeight: '800',
+    },
+    heroSabor: {
+      color: colors.primary,
+      fontSize: 22,
+      fontWeight: '800',
+    },
+    heroSubtitulo: {
+      color: colors.textMuted,
+      fontSize: 14,
+      marginTop: 6,
+    },
+    chips: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: 6,
+      marginTop: 12,
+    },
+    chip: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 5,
+      paddingHorizontal: 10,
+      paddingVertical: 6,
+      borderRadius: 999,
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+      backgroundColor: colors.surface,
+    },
+    chipText: {
+      color: colors.text,
+      fontSize: 12,
+    },
+    chipTextMuted: {
+      color: colors.textMuted,
+    },
+    card: {
+      marginHorizontal: 16,
+      marginBottom: 12,
+      padding: 16,
+      backgroundColor: colors.surface,
+      borderRadius: 16,
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+    },
+    cardHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+    },
+    cardTitle: {
+      flex: 1,
+      color: colors.text,
+      fontSize: 17,
+      fontWeight: '700',
+    },
+    cardHeaderNote: {
+      color: colors.textMuted,
+      fontSize: 13,
+    },
+    cardHeaderDivider: {
+      height: StyleSheet.hairlineWidth,
+      backgroundColor: colors.border,
+      marginVertical: 12,
+    },
+    cardBodyText: {
+      color: colors.textMuted,
+      fontSize: 14,
+      lineHeight: 20,
+      marginTop: 8,
+      marginLeft: 32,   // alineado con el título (icono 22 + gap 10)
+    },
+    chevronAbierto: {
+      transform: [{ rotate: '180deg' }],
+    },
+    statsCard: {
+      flexDirection: 'row',
+      paddingHorizontal: 8,
+    },
+    stat: {
+      flex: 1,
+      flexBasis: 0,
+      minWidth: 0,
+      paddingHorizontal: 8,
+    },
+    statDivider: {
+      width: StyleSheet.hairlineWidth,
+      alignSelf: 'stretch',
+      backgroundColor: colors.border,
+    },
+    statLabelRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+    },
+    statLabel: {
+      color: colors.text,
+      fontSize: 14,
+    },
+    statValor: {
+      color: colors.text,
+      fontSize: 26,
+      fontWeight: '700',
+      marginTop: 6,
+    },
+    statUnidad: {
+      fontSize: 16,
+      fontWeight: '700',
+    },
+    statNota: {
+      color: colors.textMuted,
+      fontSize: 12,
+      marginTop: 4,
+    },
+    nutriRow: {
+      flexDirection: 'row',
+    },
+    nutriCol: {
+      flex: 1,
+      flexBasis: 0,
+      minWidth: 0,
+      paddingHorizontal: 6,
+    },
+    nutriDivider: {
+      width: StyleSheet.hairlineWidth,
+      alignSelf: 'stretch',
+      backgroundColor: colors.border,
+    },
+    nutriLabel: {
+      color: colors.textMuted,
+      fontSize: 13,
+    },
+    nutriValor: {
+      color: colors.text,
+      fontSize: 17,
+      fontWeight: '700',
+      marginTop: 6,
+    },
+    nutriUnidad: {
+      fontSize: 13,
+      fontWeight: '400',
+    },
+    nutriNota: {
+      color: colors.textMuted,
+      fontSize: 11,
+      marginTop: 4,
+    },
+    extraRow: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      marginLeft: 32,
+      paddingVertical: 6,
+      borderBottomColor: colors.border,
+      borderBottomWidth: StyleSheet.hairlineWidth,
+    },
+    extraLabel: {
+      color: colors.textMuted,
+      fontSize: 14,
+    },
+    extraValor: {
+      color: colors.text,
+      fontSize: 14,
+      fontWeight: '600',
+    },
+    featuresRow: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      gap: 8,
+      marginTop: 16,
+    },
+    feature: {
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+    },
+    featureIcon: {
+      width: 34,
+      height: 34,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: 17,
+      backgroundColor: 'rgba(120, 232, 72, 0.12)',   // colors.primary al 12%
+    },
+    featureText: {
+      flex: 1,
+      color: colors.text,
+      fontSize: 12,
+    },
+    lineaCard: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingVertical: 12,
+    },
+    lineaLogo: {
+      width: 40,
+      height: 48,
+    },
+    lineaTexts: {
+      flex: 1,
+      marginLeft: 12,
+    },
+    lineaNombre: {
+      color: colors.text,
+      fontSize: 15,
+      fontWeight: '600',
+    },
+    lineaLabel: {
+      color: colors.textMuted,
+      fontSize: 13,
+      marginTop: 2,
+    },
+    lineaButton: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+      minHeight: 40,
+      paddingHorizontal: 12,
+      borderRadius: 999,
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+    },
+    lineaButtonText: {
+      color: colors.text,
+      fontSize: 14,
+      fontWeight: '600',
+    },
+    footer: {
+      paddingHorizontal: 16,
+      paddingTop: 8,
+      paddingBottom: 12,
+      backgroundColor: colors.background,
+    },
+    addButton: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 10,
+      minHeight: 56,
+      borderRadius: 18,
+      backgroundColor: colors.primary,
+    },
+    addButtonText: {
+      color: colors.background,
+      fontSize: 18,
+      fontWeight: '800',
+    },
+  }),
+
   // Chips de filtro reutilizables (glosario, historial)
   filterChips: StyleSheet.create({
     content: {

@@ -62,6 +62,27 @@ export async function fetchCatalogoByBarcodeLocal(barcode: string): Promise<Cata
   return mapRowToCatalogoResponse(result.rows.item(0));
 }
 
+/** Un producto del catálogo por Id (ficha de producto), o null si no existe. */
+export async function getCatalogoByIdLocal(id: number): Promise<CatalogoResponse | null> {
+  const db = await getDatabase();
+
+  const [result] = await db.executeSql(
+    `SELECT c.Id, c.Nombre, c.Sabor, c.Categoria, c.Pais, c.Barcode, c.Descripcion,
+            c.Notas,
+            n.Cafeina, n.Azucar, n.Calorias, n.Sodio, n.Taurina, n.NutrientesExtraJson, n.ServingSizeMl
+     FROM Catalogo c
+     LEFT JOIN Nutricion n ON n.IdMonster = c.Id
+     WHERE c.Id = ?`,
+    [id],
+  );
+
+  if (result.rows.length === 0) {
+    return null;
+  }
+
+  return mapRowToCatalogoResponse(result.rows.item(0));
+}
+
 export async function getAllCatalogoLocal(): Promise<CatalogoResponse[]> {
   const db = await getDatabase();
 
