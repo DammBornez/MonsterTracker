@@ -32,6 +32,7 @@ import CircleCheckIcon from '../assets/icons/circle-check.svg';
 import FlaskIcon from '../assets/icons/flask-conical.svg';
 import ChartIcon from '../assets/icons/chart-column.svg';
 import PlusIcon from '../assets/icons/plus.svg';
+import { postConsumoLocal } from '../database/consumoRepository';
 
 const styles = sharedStyles.productDetail;
 
@@ -85,6 +86,7 @@ function ProductDetailScreen({ idMonster }: Props) {
     const [producto, setProducto] = useState<CatalogoResponse | null>(null);
     const [desbloqueado, setDesbloqueado] = useState(false);
     const [extrasAbierto, setExtrasAbierto] = useState(false);
+    const [guardando, setGuardando] = useState(false);
 
     // Dentro del efecto porque dependen de idMonster (la ruta se reutiliza con otro id, ver pushRoute)
     useEffect(() => {
@@ -108,6 +110,20 @@ function ProductDetailScreen({ idMonster }: Props) {
         cargarProducto();
         cargarDesbloqueado();
     }, [idMonster]);
+
+    async function handleAddToHistory() {
+        if (!producto || guardando) return;   // evita dobles toques mientras guarda
+        setGuardando(true);
+        try {
+            await postConsumoLocal(producto.id, 1);
+            setDesbloqueado(true);            // el chip pasa a "Desbloqueado" sin recargar
+            ToastAndroid.show(`Añadido: ${producto.sabor ?? producto.nombre}`, ToastAndroid.SHORT);
+        } catch {
+            ToastAndroid.show('Error al añadir al historial', ToastAndroid.LONG);
+        } finally {
+            setGuardando(false);
+        }
+    }
 
     if (!producto) {
         return (
@@ -276,7 +292,8 @@ function ProductDetailScreen({ idMonster }: Props) {
 
             {/* TODO: registrar el consumo en el historial (aún sin funcionalidad) */}
             <View style={styles.footer}>
-                <Pressable style={styles.addButton} accessibilityRole="button">
+                <Pressable style={[styles.addButton, guardando && { opacity: 0.6 }]} accessibilityRole="button"
+                    onPress={handleAddToHistory} disabled={guardando}>
                     <PlusIcon color={colors.background} width={22} height={22} />
                     <Text style={styles.addButtonText}>Añadir al historial</Text>
                 </Pressable>
