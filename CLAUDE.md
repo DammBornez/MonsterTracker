@@ -7,9 +7,10 @@ Escanear el código de barras de la lata → se registra un consumo con fecha �
 
 ## Alcance de la Alfa
 
-Escaneo de código de barras, introducción manual de código de barras, contador total de latas consumidas + contadores de calorías/azúcar/cafeína, mapa de calor de consumos por día, catálogo de Monster completable.
+Escaneo de código de barras, introducción manual de código de barras, contador total de latas consumidas + contadores de calorías/azúcar/cafeína, mapa de calor de consumos por día (bloques fijos de 4 meses: ene-abr, may-ago, sep-dic).
 
-- **Alta manual + catálogo completable es un único flujo, no dos features separadas**: se escanea o teclea un código; si no existe en el catálogo, aparece un formulario rápido de alta con los campos nutricionales pendientes de completar después.
+- **Decisión (2026-11-14)**: se saca de la Alfa el alta de latas no reconocidas (formulario rápido de alta / catálogo completable desde el móvil). Un código que no está en el catálogo se ignora en silencio en el escáner; el catálogo se amplía desde la herramienta de curación del PC.
+- Tras un escaneo reconocido, la app registra el consumo y vuelve a la pantalla de Inicio (desmonta la cámara para evitar escaneos múltiples).
 - El endpoint de estadísticas agregadas por día (`GroupBy` en EF Core) se construye en la **fase 1** (backend base), no se espera a la fase 5 — el mapa de calor y los contadores dependen de él.
 - **Decisión (2026-10-12)**: se descarta el gasto acumulado — se eliminan `Precio`, `Moneda` y `DescripcionFuenteUrl` de `Catalogo` (backend y BD local del móvil).
 

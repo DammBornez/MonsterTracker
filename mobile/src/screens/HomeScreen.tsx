@@ -21,14 +21,15 @@ const USER_NAME = 'Nicolás';
 const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
 
+// Mapa de calor por cuatrimestres fijos (ene-abr, may-ago, sep-dic):
+// el rango no avanza mes a mes, solo salta al siguiente bloque cuando acaba el último mes.
+const MESES_POR_BLOQUE = 4;
+
 const now = new Date();
-const hoy = now.getDate();
-const inicioMesActual = new Date(now.getFullYear(), now.getMonth(), 1);
-inicioMesActual.setHours(0, 0, 0, 0);
-const ultimoDiaMes = new Date(now.getFullYear(), now.getMonth() + 4, 0);
-ultimoDiaMes.setHours(0, 0, 0, 0);
-const finRangoExclusivo = new Date(now.getFullYear(), now.getMonth() + 4, 1);
-finRangoExclusivo.setHours(0, 0, 0, 0);
+const mesInicioBloque = Math.floor(now.getMonth() / MESES_POR_BLOQUE) * MESES_POR_BLOQUE;
+const inicioMesActual = new Date(now.getFullYear(), mesInicioBloque, 1);
+const ultimoDiaMes = new Date(now.getFullYear(), mesInicioBloque + MESES_POR_BLOQUE, 0);
+const finRangoExclusivo = new Date(now.getFullYear(), mesInicioBloque + MESES_POR_BLOQUE, 1);
 const numDiasRango = Math.round((ultimoDiaMes.getTime() - inicioMesActual.getTime()) / (24 * 60 * 60 * 1000)) + 1;
 
 function HomeScreen() {

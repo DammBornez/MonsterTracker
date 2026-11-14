@@ -36,6 +36,7 @@ function App() {
   const navigation = {
     push: (route: Route) => setStack(prev => pushRoute(prev, route)),
     goBack: () => setStack(prev => prev.slice(0, -1)),
+    goToTab: (tab: TabKey) => selectTab(tab),
   };
 
   // Atrás de Android: desapila; sin vistas de detalle, comportamiento por defecto

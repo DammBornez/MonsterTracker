@@ -10,6 +10,7 @@ import { useCameraPermission } from 'react-native-vision-camera'
 import { fetchCatalogoByBarcodeLocal } from '../database/catalogRepository';
 import { postConsumoLocal } from '../database/consumoRepository';
 import { resetDatabaseForTesting } from '../database/db';
+import { useStackNavigation } from '../navigation/StackNavigation';
 import sharedStyles from '../styles';
 import colors from '../colors';
 
@@ -29,16 +30,19 @@ function ScannerScreen() {
 
     const [manualModalVisible, setManualModalVisible] = useState(false);
     const [manualCode, setManualCode] = useState('');
+    const { goToTab } = useStackNavigation();
 
     async function handleBarcodeScanned(barcode: string) {
         try {
             const producto = await fetchCatalogoByBarcodeLocal(barcode);
-            if (producto) {
-                await postConsumoLocal(producto.id, 1);
-                ToastAndroid.show(`${producto.nombre} (${producto.sabor ?? 'sin sabor'})`, ToastAndroid.LONG);
-            } else {
-                ToastAndroid.show(`No está en el catálogo: ${barcode}`, ToastAndroid.LONG);
+            if (!producto) {
+                return; // código no reconocido: se ignora en silencio y se sigue escaneando
             }
+            await postConsumoLocal(producto.id, 1);
+            ToastAndroid.show(`${producto.nombre} (${producto.sabor ?? 'sin sabor'})`, ToastAndroid.SHORT);
+            // Salir del escáner al registrar: desmonta la cámara (evita escaneos
+            // múltiples) y la pantalla de inicio se vuelve a montar con la nueva lata
+            goToTab('inicio');
         } catch {
             ToastAndroid.show('Error al consultar el catálogo', ToastAndroid.LONG);
         } finally {
