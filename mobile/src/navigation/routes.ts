@@ -7,7 +7,6 @@ export type NutrienteTipo = 'cafeina' | 'azucar';
 
 export type Route =
   | { name: 'nutriente'; tipo: NutrienteTipo }
-  | { name: 'mapaCalor' }
   | { name: 'detalleDia'; fecha: string } // YYYY-MM-DD
   | { name: 'detalleConsumo'; idConsumo: number; idMonster: number }
   | { name: 'fichaProducto'; idMonster: number }

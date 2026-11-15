@@ -16,6 +16,9 @@ const colors = {
   info: '#00A8E4',
   chartExtra: '#B430F0',
 
+  // Colores de los sabores en el gráfico circular de Estadísticas, por orden de consumo (el último es "Otros")
+  distribucion: ['#D0D5DD', '#00A8E4', '#78E848', '#E42854', '#B430F0'],
+
   heatmap:{
     0: '#1F3A12',
     1: '#357D1E',

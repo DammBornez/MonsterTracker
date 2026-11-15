@@ -1128,6 +1128,223 @@ const styles = {
       fontWeight: '600',
     },
   }),
+
+  // Pantalla de Estadísticas (diseño: "Neon Green Consumption Statistics Dashboard")
+  stats: StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: colors.background,
+    },
+    filtro: {
+      color: colors.textMuted,
+      fontSize: 13,
+      marginHorizontal: 16,
+      marginTop: -8,
+      marginBottom: 8,
+    },
+    contenido: {
+      paddingHorizontal: 16,
+      paddingBottom: 24,
+      gap: 12,
+    },
+    fila: {
+      flexDirection: 'row',
+      gap: 8,
+    },
+    tarjeta: {
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderRadius: 16,
+      padding: 14,
+    },
+    tarjetaCabecera: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      marginBottom: 12,
+    },
+    tarjetaTitulo: {
+      color: colors.text,
+      fontSize: 16,
+      fontWeight: '700',
+    },
+    vacio: {
+      color: colors.textMuted,
+      fontSize: 14,
+      textAlign: 'center',
+      paddingVertical: 20,
+    },
+
+    // Tarjetas de totales (3 por fila)
+    tarjetaTotal: {
+      flex: 1,
+      padding: 10,
+    },
+    tarjetaTotalCabecera: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+    },
+    tarjetaTotalTitulo: {
+      flex: 1,
+      color: colors.text,
+      fontSize: 12,
+    },
+    totalValor: {
+      color: colors.text,
+      fontSize: 24,
+      fontWeight: '700',
+      marginTop: 8,
+    },
+    totalUnidad: {
+      fontSize: 16,
+      fontWeight: '700',
+    },
+    totalDetalle: {
+      color: colors.textMuted,
+      fontSize: 11,
+      marginTop: 2,
+    },
+    cambioFila: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 2,
+      marginTop: 8,
+    },
+    cambioTexto: {
+      color: colors.primary,
+      fontSize: 14,
+      fontWeight: '600',
+    },
+    cambioComparacion: {
+      color: colors.textMuted,
+      fontSize: 10,
+      marginTop: 2,
+    },
+
+    // Leyenda del gráfico de evolución
+    leyenda: {
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'flex-end',
+      gap: 4,
+    },
+    leyendaPunto: {
+      width: 8,
+      height: 8,
+      borderRadius: 4,
+      marginLeft: 6,
+    },
+    leyendaTexto: {
+      color: colors.textMuted,
+      fontSize: 11,
+    },
+
+    // Tarjetas pequeñas de métricas diarias (4 por fila)
+    tarjetaMetrica: {
+      flex: 1,
+      padding: 10,
+      gap: 6,
+    },
+    metricaTitulo: {
+      color: colors.text,
+      fontSize: 11,
+      minHeight: 28, // 2 líneas, para que los valores queden alineados entre tarjetas
+    },
+    metricaValor: {
+      color: colors.text,
+      fontSize: 18,
+      fontWeight: '700',
+    },
+    metricaDetalle: {
+      color: colors.textMuted,
+      fontSize: 11,
+    },
+
+    // Distribución por sabores
+    distribucion: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 12,
+    },
+    donut: {
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    donutLogo: {
+      position: 'absolute',
+      width: 56,
+      height: 56,
+    },
+    saboresLista: {
+      flex: 1,
+      gap: 10,
+    },
+    saborFila: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+    },
+    saborImagen: {
+      width: 18,
+      height: 32,
+    },
+    saborSinImagen: {
+      width: 14,
+      height: 14,
+      borderRadius: 7,
+      marginHorizontal: 2,
+    },
+    saborTextos: {
+      flex: 1,
+    },
+    saborNombre: {
+      color: colors.text,
+      fontSize: 13,
+      fontWeight: '600',
+    },
+    saborConsumos: {
+      color: colors.textMuted,
+      fontSize: 11,
+    },
+    saborPorcentaje: {
+      color: colors.text,
+      fontSize: 12,
+      width: 34,
+      textAlign: 'right',
+    },
+    saborBarra: {
+      width: 50,
+    },
+
+    // Racha actual
+    racha: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 12,
+    },
+    rachaTextos: {
+      flex: 1,
+    },
+    rachaTitulo: {
+      color: colors.primary,
+      fontSize: 15,
+      fontWeight: '700',
+    },
+    rachaSubtitulo: {
+      color: colors.textMuted,
+      fontSize: 12,
+      marginTop: 2,
+    },
+    rachaValor: {
+      color: colors.text,
+      fontSize: 17,
+      fontWeight: '700',
+      marginLeft: -6,
+    },
+  }),
 };
 
 export default styles;

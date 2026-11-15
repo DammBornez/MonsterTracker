@@ -127,12 +127,7 @@ function HomeScreen() {
           </Pressable>
         </View>
       </View>
-      <Pressable
-        style={homeStyles.main.chartContainer}
-        onPress={() => push({ name: 'mapaCalor' })}
-        accessibilityRole="button"
-        accessibilityLabel="Mapa de calor de consumos">
-
+      <View style={homeStyles.main.chartContainer} accessibilityLabel="Mapa de calor de consumos">
         <ContributionGraph
           values={consumoPorFecha}
           endDate={ultimoDiaMes.toDateString()}
@@ -147,7 +142,7 @@ function HomeScreen() {
           showWeekdayLabels={false}
           colors={Object.values(colors.heatmap)}
         />
-      </Pressable>
+      </View>
       <View style={{flex: 1}}>
         <FlatList
           data={ultimosConsumos}
