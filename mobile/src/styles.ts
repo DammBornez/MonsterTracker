@@ -616,62 +616,354 @@ const styles = {
       fontSize: 14,
       fontWeight: '600',
     },
-    modalOverlay: {
+  }),
+
+  // Ventanas flotantes (Modal) — compartido por todas las pantallas para que tengan el mismo aspecto.
+  // Diseño de referencia: "Editar consumo de Monster Energy" (Dashboard app monster tracker).
+  modal: StyleSheet.create({
+    overlay: {
       flex: 1,
       backgroundColor: 'rgba(0, 0, 0, 0.6)',
       justifyContent: 'center',
       alignItems: 'center',
     },
-    modalCard: {
-      width: '85%',
+    card: {
+      width: '90%',
+      maxHeight: '90%',
       backgroundColor: colors.surface,
-      borderRadius: 16,
+      borderRadius: 24,
       borderColor: colors.border,
       borderWidth: StyleSheet.hairlineWidth,
       padding: 20,
     },
-    modalTitle: {
+    // Título simple (sin icono ni subtítulo)
+    title: {
       color: colors.text,
       fontSize: 18,
       fontWeight: '700',
       marginBottom: 16,
     },
+    // Cabecera completa: icono + título/subtítulo + botón de cerrar
+    header: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      marginBottom: 20,
+    },
+    headerIcon: {
+      marginRight: 14,
+      marginTop: 2,
+    },
+    headerTexts: {
+      flex: 1,
+    },
+    headerTitle: {
+      color: colors.text,
+      fontSize: 20,
+      fontWeight: '700',
+    },
+    headerSubtitle: {
+      color: colors.textMuted,
+      fontSize: 14,
+      marginTop: 4,
+    },
     input: {
       backgroundColor: colors.background,
       borderColor: colors.border,
       borderWidth: StyleSheet.hairlineWidth,
-      borderRadius: 8,
+      borderRadius: 14,
       paddingHorizontal: 14,
-      paddingVertical: 10,
+      paddingVertical: 12,
       fontSize: 18,
       color: colors.text,
       letterSpacing: 2,
     },
-    modalActions: {
+    // Botones a lo ancho: Cancelar con borde, acción principal en verde
+    actions: {
       flexDirection: 'row',
-      justifyContent: 'flex-end',
-      marginTop: 20,
+      marginTop: 24,
       gap: 12,
     },
     cancelButton: {
-      paddingHorizontal: 16,
-      paddingVertical: 10,
+      flex: 1,
+      height: 50,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: 14,
+      borderColor: colors.border,
+      borderWidth: 1,
     },
     cancelButtonText: {
-      color: colors.textMuted,
-      fontSize: 15,
+      color: colors.text,
+      fontSize: 16,
       fontWeight: '600',
     },
     submitButton: {
+      flex: 1,
+      height: 50,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 8,
+      borderRadius: 14,
       backgroundColor: colors.primary,
-      borderRadius: 8,
-      paddingHorizontal: 20,
-      paddingVertical: 10,
     },
     submitButtonText: {
       color: colors.background,
-      fontSize: 15,
+      fontSize: 16,
       fontWeight: '700',
+    },
+    submitButtonDisabled: {
+      opacity: 0.4,
+    },
+  }),
+
+  // Modal "Editar consumo" de una entrada del historial (usa además el namespace `modal`)
+  editarConsumo: StyleSheet.create({
+    cuerpo: {
+      flexGrow: 0,
+    },
+    etiquetaFila: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      marginBottom: 10,
+    },
+    etiqueta: {
+      color: colors.text,
+      fontSize: 15,
+      fontWeight: '500',
+    },
+    // Campo partido en dos (fecha | hora)
+    campoDoble: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: colors.background,
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderRadius: 14,
+      overflow: 'hidden',
+    },
+    campoMitad: {
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 14,
+      height: 50,
+      gap: 8,
+    },
+    campoSeparador: {
+      width: 1,
+      height: 26,
+      backgroundColor: colors.border,
+    },
+    campo: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 14,
+      height: 50,
+      gap: 8,
+      backgroundColor: colors.background,
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderRadius: 14,
+    },
+    campoActivo: {
+      backgroundColor: 'rgba(120, 232, 72, 0.08)', // colors.primary al 8%
+    },
+    campoTexto: {
+      flex: 1,
+      color: colors.text,
+      fontSize: 16,
+      fontWeight: '500',
+    },
+    campoTextoHora: {
+      marginLeft: 4,
+    },
+    // Panel desplegado bajo un campo (calendario, ruedas de hora o grid)
+    panel: {
+      marginTop: 8,
+      backgroundColor: colors.background,
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderRadius: 14,
+      padding: 8,
+    },
+    monsterFila: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 14,
+      marginTop: 20,
+    },
+    miniatura: {
+      width: 72,
+      height: 84,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.background,
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderRadius: 14,
+    },
+    miniaturaImagen: {
+      width: 60,
+      height: 72,
+    },
+    monsterColumna: {
+      flex: 1,
+    },
+    etiquetaMonster: {
+      color: colors.textMuted,
+      fontSize: 14,
+      marginBottom: 6,
+    },
+    // Grid de Monster: mismo aspecto que las tarjetas del glosario, en pequeño
+    grid: {
+      maxHeight: 300,
+      padding: 0,
+    },
+    gridContenido: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      padding: 8,
+    },
+    celda: {
+      alignItems: 'center',
+      padding: 6,
+      borderRadius: 12,
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+      backgroundColor: colors.surface,
+    },
+    celdaSeleccionada: {
+      borderColor: colors.primary,
+      borderWidth: 1.5,
+    },
+    celdaImagen: {
+      width: 64,
+      height: 64,
+      borderRadius: 8,
+      backgroundColor: colors.background,
+    },
+    // Alto reservado a 2 líneas para que todas las celdas midan lo mismo
+    celdaTexto: {
+      color: colors.text,
+      fontSize: 12,
+      fontWeight: '700',
+      textAlign: 'center',
+      marginTop: 4,
+      minHeight: 32,
+    },
+    celdaCheck: {
+      position: 'absolute',
+      top: 4,
+      right: 4,
+    },
+    error: {
+      color: colors.danger,
+      fontSize: 13,
+      marginTop: 12,
+    },
+  }),
+
+  // Calendario de react-native-ui-datepicker (claves = las de la librería) con los colores de la app
+  calendario: StyleSheet.create({
+    header: {
+      marginBottom: 6,
+    },
+    month_selector_label: {
+      color: colors.text,
+      fontSize: 16,
+      fontWeight: '700',
+      textTransform: 'capitalize',
+    },
+    year_selector_label: {
+      color: colors.text,
+      fontSize: 16,
+      fontWeight: '700',
+    },
+    time_selector_label: {
+      color: colors.primary,
+      fontSize: 16,
+      fontWeight: '700',
+    },
+    weekday_label: {
+      color: colors.textMuted,
+      fontSize: 12,
+      fontWeight: '600',
+      textTransform: 'uppercase',
+    },
+    day: {
+      borderRadius: 8,
+    },
+    day_label: {
+      color: colors.text,
+    },
+    today: {
+      borderColor: colors.primary,
+      borderWidth: 1,
+    },
+    today_label: {
+      color: colors.primary,
+    },
+    selected: {
+      backgroundColor: colors.primary,
+    },
+    selected_label: {
+      color: colors.background,
+      fontWeight: '700',
+    },
+    outside_label: {
+      color: colors.textDim,
+    },
+    disabled_label: {
+      color: colors.textDim,
+      opacity: 0.5,
+    },
+    month: {
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderRadius: 8,
+    },
+    month_label: {
+      color: colors.text,
+      textTransform: 'capitalize',
+    },
+    selected_month: {
+      backgroundColor: colors.primary,
+    },
+    selected_month_label: {
+      color: colors.background,
+      fontWeight: '700',
+    },
+    year: {
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderRadius: 8,
+    },
+    year_label: {
+      color: colors.text,
+    },
+    active_year: {
+      borderColor: colors.primary,
+    },
+    active_year_label: {
+      color: colors.primary,
+    },
+    selected_year: {
+      backgroundColor: colors.primary,
+    },
+    selected_year_label: {
+      color: colors.background,
+      fontWeight: '700',
+    },
+    time_label: {
+      color: colors.text,
+      fontSize: 22,
+      fontWeight: '600',
+    },
+    time_selected_indicator: {
+      backgroundColor: colors.surface,
+      borderRadius: 8,
     },
   }),
 
@@ -792,6 +1084,48 @@ const styles = {
       color: colors.textMuted,
       fontSize: 21,
       marginLeft: 6.3,
+    },
+    // Fila resaltada mientras su desplegable de opciones está abierto
+    containerSeleccionado: {
+      borderColor: colors.danger,
+    },
+    // Desplegable de pulsación larga (eliminar entrada)
+    menuOverlay: {
+      flex: 1,
+      backgroundColor: 'rgba(0, 0, 0, 0.35)',
+    },
+    menu: {
+      position: 'absolute',
+      backgroundColor: colors.surface,
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderRadius: 12.6,
+      overflow: 'hidden',
+      elevation: 8,
+    },
+    menuItem: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      paddingVertical: 14,
+      paddingHorizontal: 16,
+    },
+    menuItemPulsado: {
+      backgroundColor: colors.border,
+    },
+    menuItemTexto: {
+      color: colors.text,
+      fontSize: 15,
+      fontWeight: '600',
+    },
+    menuSeparador: {
+      height: StyleSheet.hairlineWidth,
+      backgroundColor: colors.border,
+    },
+    menuItemTextoPeligro: {
+      color: colors.danger,
+      fontSize: 15,
+      fontWeight: '600',
     },
   }),
 };

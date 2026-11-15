@@ -12,9 +12,10 @@ import ConsumoCustomRow from '../components/ConsumoCustomRow';
 import colors from '../colors';
 import { useEffect, useState } from 'react';
 import { CAFEINA_MAX_MG_DIA, AZUCAR_MAX_G_DIA } from '../config/config';
-import { getResumenConsumoHoy, getConsumoPorFecha, getUltimosConsumos, UltimosConsumos } from '../database/consumoRepository';
+import { getResumenConsumoHoy, getConsumoPorFecha, getUltimosConsumos, UltimosConsumos, deleteConsumoLocal } from '../database/consumoRepository';
 import { ContributionGraph } from "react-native-chart-kit/v2";
 import { useStackNavigation } from '../navigation/StackNavigation';
+import EditarConsumoModal, { ConsumoEditable } from '../components/EditarConsumoModal';
 
 const USER_NAME = 'Nicolás';
 
@@ -37,13 +38,28 @@ function HomeScreen() {
   const [azucarHoy, setAzucarHoy] = useState(0);
   const [consumoPorFecha, setConsumoPorFecha] = useState<{date: string; count: number}[]>([]);
   const [ultimosConsumos, setUltimosConsumos] = useState<UltimosConsumos[]>([]);
+  const [consumoEditando, setConsumoEditando] = useState<ConsumoEditable | null>(null);
   const { push } = useStackNavigation();
 
   useEffect(() => {
+    cargarDatos();
+  }, []);
+
+  function cargarDatos() {
     cargarResumen();
     cargarConsumoPorFecha();
     cargarUltimosConsumos();
-  }, []);
+  }
+
+  // Al borrar una entrada cambian también el resumen del día y el mapa, no solo la lista
+  async function eliminarConsumo(idConsumo: number) {
+    try {
+      await deleteConsumoLocal(idConsumo);
+      cargarDatos();
+    } catch {
+      ToastAndroid.show('Error al eliminar la entrada', ToastAndroid.LONG);
+    }
+  }
 
   async function cargarResumen() {
     try {
@@ -144,10 +160,17 @@ function HomeScreen() {
               cafeinaMg={item.cafeina ?? 0}
               azucarG={item.azucar ?? 0}
               onPress={() => push({ name: 'detalleConsumo', idConsumo: item.id, idMonster: item.idMonster })}
+              onEdit={() => setConsumoEditando(item)}
+              onDelete={() => eliminarConsumo(item.id)}
             />
           )}
         />
       </View>
+      <EditarConsumoModal
+        consumo={consumoEditando}
+        onClose={() => setConsumoEditando(null)}
+        onGuardado={() => { setConsumoEditando(null); cargarDatos(); }}
+      />
     </View>
   );
 }

@@ -37,6 +37,46 @@ export async function postConsumoLocal(idMonster: number, cantidad: number = 1):
   };
 }
 
+/** Borra una entrada del historial de consumos de la BD del teléfono. */
+export async function deleteConsumoLocal(idConsumo: number): Promise<void> {
+  const db = await getDatabase();
+
+  const [existe] = await db.executeSql('SELECT Id FROM Consumos WHERE Id = ?', [idConsumo]);
+  if (existe.rows.length === 0) {
+    throw new Error(`No existe ningún consumo con id ${idConsumo} en el historial local`);
+  }
+  await db.executeSql('DELETE FROM Consumos WHERE Id = ?', [idConsumo]);
+}
+
+/** Edita el producto (idMonster) y la fecha de una entrada del historial. */
+export async function updateConsumoLocal(idConsumo: number, idMonster: number, fecha: string): Promise<ConsumoResponse>{
+  const db = await getDatabase();
+  const [existe] = await db.executeSql('SELECT Cantidad FROM Consumos WHERE Id = ?', [idConsumo]);
+  if (existe.rows.length === 0) {
+    throw new Error(`No existe ningún consumo con id ${idConsumo} en el historial local`);
+  }
+
+  const [producto] = await db.executeSql('SELECT Id FROM Catalogo WHERE Id = ?', [idMonster]);
+  if (producto.rows.length === 0) {
+    throw new Error(`No existe ningún producto con id ${idMonster} en el catálogo local`);
+  }
+
+  const fechaConsumo = new Date(fecha).toISOString();
+  await db.executeSql(`
+    UPDATE Consumos
+    SET IdMonster = ?, FechaConsumo = ?
+    WHERE Id = ?`,
+    [idMonster, fechaConsumo, idConsumo]
+  );
+
+  return {
+    id: idConsumo,
+    idMonster,
+    cantidad: existe.rows.item(0).Cantidad,
+    fechaConsumo,
+  };
+}
+
 /** Equivalente local de getConsumos (consumoApi.ts) — misma firma más el
  *  sabor (join con Catalogo), lee de la BD del teléfono en vez de la API
  *  remota. Orden: más reciente primero. */

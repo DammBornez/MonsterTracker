@@ -15,6 +15,7 @@ import sharedStyles from '../styles';
 import colors from '../colors';
 
 const styles = sharedStyles.scanner;
+const modalStyles = sharedStyles.modal;
 
 
 function ScannerScreen() {
@@ -119,11 +120,11 @@ function ScannerScreen() {
               animationType="fade"
               onRequestClose={() => setManualModalVisible(false)}
             >
-                <View style={styles.modalOverlay}>
-                    <View style={styles.modalCard}>
-                        <Text style={styles.modalTitle}>Introducir código de barras</Text>
+                <View style={modalStyles.overlay}>
+                    <View style={modalStyles.card}>
+                        <Text style={modalStyles.title}>Introducir código de barras</Text>
                         <TextInput
-                          style={styles.input}
+                          style={modalStyles.input}
                           value={manualCode}
                           onChangeText={setManualCode}
                           keyboardType="default"
@@ -133,15 +134,15 @@ function ScannerScreen() {
                           placeholderTextColor={colors.textDim}
                           autoFocus
                         />
-                        <View style={styles.modalActions}>
+                        <View style={modalStyles.actions}>
                             <Pressable
-                              style={styles.cancelButton}
+                              style={modalStyles.cancelButton}
                               onPress={() => { setManualModalVisible(false); setManualCode(''); }}
                             >
-                                <Text style={styles.cancelButtonText}>Cancelar</Text>
+                                <Text style={modalStyles.cancelButtonText}>Cancelar</Text>
                             </Pressable>
-                            <Pressable style={styles.submitButton} onPress={handleManualSubmit}>
-                                <Text style={styles.submitButtonText}>Buscar</Text>
+                            <Pressable style={modalStyles.submitButton} onPress={handleManualSubmit}>
+                                <Text style={modalStyles.submitButtonText}>Buscar</Text>
                             </Pressable>
                         </View>
                     </View>

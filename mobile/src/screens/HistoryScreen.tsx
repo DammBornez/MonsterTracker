@@ -1,11 +1,12 @@
 import {useEffect, useState, useMemo} from 'react';
 import {FlatList, Text, ToastAndroid, View} from 'react-native';
-import {getConsumosLocal, ConsumoConSabor, getUltimosConsumos, UltimosConsumos} from '../database/consumoRepository';
+import {deleteConsumoLocal, getUltimosConsumos, UltimosConsumos} from '../database/consumoRepository';
 import ConsumoCustomRow from '../components/ConsumoCustomRow';
 import FilterChips from '../components/FilterChips';
 import ScreenHeader from '../components/ScreenHeader';
 import sharedStyles from '../styles';
 import {useStackNavigation} from '../navigation/StackNavigation';
+import EditarConsumoModal, {ConsumoEditable} from '../components/EditarConsumoModal';
 
 const styles = sharedStyles.history;
 
@@ -29,9 +30,9 @@ function fechaDesde(filtro: string): Date | null {
 }
 
 function HistoryScreen() {
-    const [consumos, setConsumos] = useState<ConsumoConSabor[]>([]);
     const [ultimosConsumos, setUltimosConsumos] = useState<UltimosConsumos[]>([]);
     const [filtro, setFiltro] = useState<string>(FILTRO_TODOS);
+    const [consumoEditando, setConsumoEditando] = useState<ConsumoEditable | null>(null);
     const {push} = useStackNavigation();
 
     const consumosFiltrados = useMemo(() => {
@@ -43,18 +44,8 @@ function HistoryScreen() {
     }, [ultimosConsumos, filtro]);
 
     useEffect(() => {
-        cargarConsumos();
         cargarUltimosConsumos();
     }, []);
-
-    async function cargarConsumos() {
-        try {
-            const data = await getConsumosLocal();
-            setConsumos(data);
-        } catch {
-            ToastAndroid.show('Error al cargar el historial', ToastAndroid.LONG);
-        }
-    }
 
     async function cargarUltimosConsumos() {
         try{
@@ -62,6 +53,15 @@ function HistoryScreen() {
             setUltimosConsumos(ultimosConsumos);
         } catch {
             ToastAndroid.show('Error al cargar los últimos consumos', ToastAndroid.LONG);
+        }
+    }
+
+    async function eliminarConsumo(idConsumo: number) {
+        try {
+            await deleteConsumoLocal(idConsumo);
+            await cargarUltimosConsumos();
+        } catch {
+            ToastAndroid.show('Error al eliminar la entrada', ToastAndroid.LONG);
         }
     }
 
@@ -80,8 +80,15 @@ function HistoryScreen() {
                     cafeinaMg={item.cafeina ?? 0}
                     azucarG={item.azucar ?? 0}
                     onPress={() => push({name: 'detalleConsumo', idConsumo: item.id, idMonster: item.idMonster})}
+                    onEdit={() => setConsumoEditando(item)}
+                    onDelete={() => eliminarConsumo(item.id)}
                     />
                 )}
+            />
+            <EditarConsumoModal
+                consumo={consumoEditando}
+                onClose={() => setConsumoEditando(null)}
+                onGuardado={() => { setConsumoEditando(null); cargarUltimosConsumos(); }}
             />
         </View>
     );
