@@ -36,6 +36,24 @@ const styles = {
       borderRadius: 24,
       backgroundColor: colors.surface,
     },
+    // "Ver estadísticas ›" bajo el mapa de calor: indica que la tarjeta se puede pulsar
+    chartFooter: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      alignSelf: 'stretch',
+      gap: 8,
+      marginTop: 4,
+      paddingTop: 10,
+      paddingHorizontal: 4,
+      borderTopColor: colors.border,
+      borderTopWidth: StyleSheet.hairlineWidth,
+    },
+    chartFooterText: {
+      flex: 1,
+      color: colors.text,
+      fontSize: 14,
+      fontWeight: '600',
+    },
   }),
 
   progressBar: StyleSheet.create({
@@ -100,38 +118,6 @@ const styles = {
       color: colors.text,
       fontSize: 18,
       fontWeight: '700',
-    },
-  }),
-
-  // Esqueleto común de las vistas de detalle + LinkButton
-  detailScreen: StyleSheet.create({
-    container: {
-      flex: 1,
-      backgroundColor: colors.background,
-    },
-    body: {
-      padding: 16,
-      gap: 12,
-    },
-    linkButton: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      minHeight: 48,
-      paddingHorizontal: 16,
-      borderRadius: 14,
-      borderColor: colors.border,
-      borderWidth: StyleSheet.hairlineWidth,
-      backgroundColor: colors.surface,
-    },
-    linkButtonText: {
-      color: colors.text,
-      fontSize: 15,
-      fontWeight: '600',
-    },
-    linkButtonChevron: {
-      color: colors.textMuted,
-      fontSize: 21,
     },
   }),
 
@@ -1135,12 +1121,47 @@ const styles = {
       flex: 1,
       backgroundColor: colors.background,
     },
-    filtro: {
+    // Tarjeta "Filtrando por" (estadísticas de un solo producto), encima de los rangos
+    productoFiltro: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 14,
+      marginHorizontal: 16,
+      marginTop: 4,
+      borderColor: colors.primary,
+    },
+    productoFiltroMiniatura: {
+      width: 56,
+      height: 68,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.background,
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderRadius: 12,
+    },
+    productoFiltroImagen: {
+      width: 46,
+      height: 58,
+    },
+    productoFiltroTextos: {
+      flex: 1,
+    },
+    productoFiltroEtiqueta: {
+      color: colors.primary,
+      fontSize: 12,
+      fontWeight: '600',
+    },
+    productoFiltroNombre: {
+      color: colors.text,
+      fontSize: 18,
+      fontWeight: '700',
+      marginTop: 2,
+    },
+    productoFiltroCategoria: {
       color: colors.textMuted,
       fontSize: 13,
-      marginHorizontal: 16,
-      marginTop: -8,
-      marginBottom: 8,
+      marginTop: 2,
     },
     contenido: {
       paddingHorizontal: 16,
@@ -1242,25 +1263,34 @@ const styles = {
       fontSize: 11,
     },
 
-    // Tarjetas pequeñas de métricas diarias (4 por fila)
+    // Métricas diarias: una tarjeta por fila (icono + título a la izquierda, valor a la derecha)
+    metricas: {
+      gap: 8,
+    },
     tarjetaMetrica: {
-      flex: 1,
-      padding: 10,
-      gap: 6,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 12,
+      paddingVertical: 12,
     },
     metricaTitulo: {
+      flex: 1,
       color: colors.text,
-      fontSize: 11,
-      minHeight: 28, // 2 líneas, para que los valores queden alineados entre tarjetas
+      fontSize: 14,
+    },
+    metricaValores: {
+      flexDirection: 'row',
+      alignItems: 'baseline',
+      gap: 6,
     },
     metricaValor: {
       color: colors.text,
-      fontSize: 18,
+      fontSize: 17,
       fontWeight: '700',
     },
     metricaDetalle: {
       color: colors.textMuted,
-      fontSize: 11,
+      fontSize: 12,
     },
 
     // Distribución por sabores

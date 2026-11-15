@@ -31,6 +31,7 @@ import colors from '../colors';
 import { CAFEINA_MAX_MG_DIA, AZUCAR_MAX_G_DIA } from '../config/config';
 import { getSerieDiaria, getDistribucionSabores, getDiasConConsumo, getPrimerConsumo, StatsDia } from '../database/statsRepository';
 import { getCatalogoByIdLocal } from '../database/catalogRepository';
+import type { CatalogoResponse } from '../services/catalogApi';
 import {
     Rango, RANGOS, calcularPeriodo, claveDia, rellenarSerie, sumar, variacion, mediaYDesviacion,
     maximoDiario, diasSinConsumo, calcularRacha, agruparSabores, formatear, fechaCorta,
@@ -55,16 +56,16 @@ type Datos = {
 function StatsScreen({ idMonster }: Props) {
     const [rango, setRango] = useState<Rango>('21 días');
     const [datos, setDatos] = useState<Datos | null>(null);
-    const [nombreFiltro, setNombreFiltro] = useState<string | null>(null);
+    const [productoFiltro, setProductoFiltro] = useState<CatalogoResponse | null>(null);
 
     useEffect(() => {
         if (idMonster === undefined) {
-            setNombreFiltro(null);
+            setProductoFiltro(null);
             return;
         }
         getCatalogoByIdLocal(idMonster)
-            .then(p => setNombreFiltro(p ? (p.sabor ?? p.nombre) : null))
-            .catch(() => setNombreFiltro(null));
+            .then(setProductoFiltro)
+            .catch(() => setProductoFiltro(null));
     }, [idMonster]);
 
     useEffect(() => {
@@ -111,8 +112,8 @@ function StatsScreen({ idMonster }: Props) {
     return (
         <View style={styles.container}>
             <DetailHeader title="Estadísticas de consumo" />
+            {productoFiltro && <ProductoFiltrado producto={productoFiltro} />}
             <FilterChips options={RANGOS} selected={rango} onSelect={r => setRango(r as Rango)} horizontalPadding={16} />
-            {nombreFiltro && <Text style={styles.filtro}>Solo {nombreFiltro}</Text>}
 
             {datos && (
                 <ScrollView contentContainerStyle={styles.contenido}>
@@ -207,6 +208,23 @@ function StatsScreen({ idMonster }: Props) {
 
 type IconComponent = ComponentType<SvgProps>;
 
+/** Tarjeta que indica qué Monster se está filtrando (imagen, categoría y sabor). */
+function ProductoFiltrado({ producto }: { producto: CatalogoResponse }) {
+    const imagen = producto.sabor ? imagenesMonster[producto.sabor] : undefined;
+    return (
+        <View style={[styles.tarjeta, styles.productoFiltro]}>
+            <View style={styles.productoFiltroMiniatura}>
+                {imagen && <Image source={imagen} style={styles.productoFiltroImagen} resizeMode="contain" />}
+            </View>
+            <View style={styles.productoFiltroTextos}>
+                <Text style={styles.productoFiltroEtiqueta}>Filtrando por</Text>
+                <Text style={styles.productoFiltroNombre} numberOfLines={2}>{producto.sabor ?? producto.nombre}</Text>
+                {producto.categoria && <Text style={styles.productoFiltroCategoria} numberOfLines={1}>{producto.categoria}</Text>}
+            </View>
+        </View>
+    );
+}
+
 type TarjetaTotalProps = {
     Icon: IconComponent,
     color: string,
@@ -245,7 +263,7 @@ function TarjetaTotal({ Icon, color, titulo, valor, unidad, detalle, cambio, com
     );
 }
 
-/** Fila de 4 tarjetas pequeñas: medias diarias, máximo diario y días sin consumo. */
+/** 4 tarjetas en filas apiladas: medias diarias, máximo diario y días sin consumo. */
 function MetricasDiarias({ serie }: { serie: StatsDia[] }) {
     const cafeina = mediaYDesviacion(serie.map(d => d.cafeinaMg));
     const azucar = mediaYDesviacion(serie.map(d => d.azucarG));
@@ -254,7 +272,7 @@ function MetricasDiarias({ serie }: { serie: StatsDia[] }) {
     const pctSinConsumo = serie.length > 0 ? (sinConsumo / serie.length) * 100 : 0;
 
     return (
-        <View style={styles.fila}>
+        <View style={styles.metricas}>
             <TarjetaMetrica Icon={CoffeeIcon} color={colors.primary} titulo="Media diaria (cafeína)"
                 valor={`${formatear(cafeina.media)} mg`} detalle={`(± ${formatear(cafeina.desviacion)} mg)`} />
             <TarjetaMetrica Icon={SugarIcon} color={colors.secondary} titulo="Media diaria (azúcar)"
@@ -279,9 +297,11 @@ function TarjetaMetrica({ Icon, color, titulo, valor, detalle }: TarjetaMetricaP
     return (
         <View style={[styles.tarjeta, styles.tarjetaMetrica]}>
             <Icon color={color} width={20} height={20} />
-            <Text style={styles.metricaTitulo} numberOfLines={2}>{titulo}</Text>
-            <Text style={styles.metricaValor} numberOfLines={1} adjustsFontSizeToFit>{valor}</Text>
-            <Text style={styles.metricaDetalle} numberOfLines={1}>{detalle}</Text>
+            <Text style={styles.metricaTitulo} numberOfLines={1}>{titulo}</Text>
+            <View style={styles.metricaValores}>
+                <Text style={styles.metricaValor} numberOfLines={1}>{valor}</Text>
+                {detalle !== '' && <Text style={styles.metricaDetalle} numberOfLines={1}>{detalle}</Text>}
+            </View>
         </View>
     );
 }

@@ -11,6 +11,15 @@
 
 import {getDatabase} from './db';
 
+/** Condición SQL opcional por producto. OJO: no usar `(? IS NULL OR IdMonster = ?)` pasando
+ *  null — react-native-sqlite-storage manda el null de JS como texto "null", la condición
+ *  nunca se cumple y la consulta devuelve 0 filas (verificado con la BD real del móvil). */
+function filtroProducto(columna: string, idMonster?: number): {sql: string; params: number[]} {
+  return idMonster === undefined
+    ? {sql: '', params: []}
+    : {sql: ` AND ${columna} = ?`, params: [idMonster]};
+}
+
 export type StatsDia = {
   dia: string;        // YYYY-MM-DD (hora local)
   latas: number;
@@ -29,7 +38,7 @@ export type StatsSabor = {
  *  `idMonster` opcional: filtra por un producto. */
 export async function getSerieDiaria(inicio: string, fin: string, idMonster?: number): Promise<StatsDia[]> {
   const db = await getDatabase();
-  const filtro = idMonster ?? null;
+  const filtro = filtroProducto('c.IdMonster', idMonster);
   const [result] = await db.executeSql(`
     SELECT DATE(c.FechaConsumo, 'localtime')         AS Dia,
            SUM(c.Cantidad)                           AS Latas,
@@ -37,11 +46,10 @@ export async function getSerieDiaria(inicio: string, fin: string, idMonster?: nu
            SUM(COALESCE(n.Azucar, 0)  * c.Cantidad)  AS AzucarG
     FROM Consumos c
     LEFT JOIN Nutricion n ON n.IdMonster = c.IdMonster
-    WHERE c.FechaConsumo >= ? AND c.FechaConsumo < ?
-      AND (? IS NULL OR c.IdMonster = ?)
+    WHERE c.FechaConsumo >= ? AND c.FechaConsumo < ?${filtro.sql}
     GROUP BY Dia
     ORDER BY Dia ASC
-  `, [inicio, fin, filtro, filtro]);
+  `, [inicio, fin, ...filtro.params]);
 
   const serie: StatsDia[] = [];
   for (let i = 0; i < result.rows.length; i++) {
@@ -85,13 +93,13 @@ export async function getDistribucionSabores(inicio: string, fin: string): Promi
  *  para calcular la racha actual. `idMonster` opcional: racha de un producto. */
 export async function getDiasConConsumo(idMonster?: number): Promise<string[]> {
   const db = await getDatabase();
-  const filtro = idMonster ?? null;
+  const filtro = filtroProducto('IdMonster', idMonster);
   const [result] = await db.executeSql(`
     SELECT DISTINCT DATE(FechaConsumo, 'localtime') AS Dia
     FROM Consumos
-    WHERE (? IS NULL OR IdMonster = ?)
+    WHERE 1 = 1${filtro.sql}
     ORDER BY Dia DESC
-  `, [filtro, filtro]);
+  `, filtro.params);
 
   const dias: string[] = [];
   for (let i = 0; i < result.rows.length; i++) {

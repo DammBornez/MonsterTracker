@@ -6,6 +6,8 @@ import { Text, View, ToastAndroid, Dimensions, FlatList, Pressable } from 'react
 import ScreenHeader from '../components/ScreenHeader';
 import EnergyIcon from '../assets/icons/energy.svg';
 import SugarIcon from '../assets/icons/sugar.svg';
+import ChartColumnIcon from '../assets/icons/chart-column.svg';
+import ChevronRightIcon from '../assets/icons/chevron-right.svg';
 import homeStyles from '../styles';
 import ProgressBar from '../components/ProgressBar';
 import ConsumoCustomRow from '../components/ConsumoCustomRow';
@@ -98,10 +100,7 @@ function HomeScreen() {
       />
       <View style={homeStyles.main.centeredContainer}>
         <View style={homeStyles.CaffSugarData.doubleContainer}>
-          <Pressable
-            style={homeStyles.CaffSugarData.content}
-            onPress={() => push({ name: 'nutriente', tipo: 'cafeina' })}
-            accessibilityRole="button">
+          <View style={homeStyles.CaffSugarData.content}>
             <View style={homeStyles.CaffSugarData.infoLabelRow}>
               <EnergyIcon color={colors.primary} width={14} height={14} />
               <Text style={homeStyles.CaffSugarData.infoText}>Cafeína hoy</Text>
@@ -110,12 +109,9 @@ function HomeScreen() {
             <Text style={homeStyles.CaffSugarData.SecondaryValue}>de {CAFEINA_MAX_MG_DIA} mg</Text>
             <ProgressBar value={cafeinaHoy} max={CAFEINA_MAX_MG_DIA} color={colors.primary} />
             <Text style={[homeStyles.CaffSugarData.percentage, {color: colors.primary}]}>{Math.round((cafeinaHoy / CAFEINA_MAX_MG_DIA) * 100)}%</Text>
-          </Pressable>
+          </View>
           <View style={homeStyles.main.divider} />
-          <Pressable
-            style={homeStyles.CaffSugarData.content}
-            onPress={() => push({ name: 'nutriente', tipo: 'azucar' })}
-            accessibilityRole="button">
+          <View style={homeStyles.CaffSugarData.content}>
             <View style={homeStyles.CaffSugarData.infoLabelRow}>
               <SugarIcon color={colors.secondary} width={14} height={14} />
               <Text style={homeStyles.CaffSugarData.infoText}>Azúcar hoy</Text>
@@ -124,10 +120,15 @@ function HomeScreen() {
             <Text style={homeStyles.CaffSugarData.SecondaryValue}>de {AZUCAR_MAX_G_DIA} g</Text>
             <ProgressBar value={azucarHoy} max={AZUCAR_MAX_G_DIA} color={colors.secondary} />
             <Text style={[homeStyles.CaffSugarData.percentage, {color: colors.secondary}]}>{Math.round((azucarHoy / AZUCAR_MAX_G_DIA) * 100)}%</Text>
-          </Pressable>
+          </View>
         </View>
       </View>
-      <View style={homeStyles.main.chartContainer} accessibilityLabel="Mapa de calor de consumos">
+      {/* El mapa de calor es la entrada a las estadísticas generales (todas las bebidas) */}
+      <Pressable
+        style={homeStyles.main.chartContainer}
+        onPress={() => push({ name: 'estadisticas' })}
+        accessibilityRole="button"
+        accessibilityLabel="Mapa de calor de consumos. Ver estadísticas">
         <ContributionGraph
           values={consumoPorFecha}
           endDate={ultimoDiaMes.toDateString()}
@@ -142,7 +143,12 @@ function HomeScreen() {
           showWeekdayLabels={false}
           colors={Object.values(colors.heatmap)}
         />
-      </View>
+        <View style={homeStyles.main.chartFooter}>
+          <ChartColumnIcon color={colors.primary} width={16} height={16} />
+          <Text style={homeStyles.main.chartFooterText}>Ver estadísticas</Text>
+          <ChevronRightIcon color={colors.textMuted} width={16} height={16} />
+        </View>
+      </Pressable>
       <View style={{flex: 1}}>
         <FlatList
           data={ultimosConsumos}
@@ -154,7 +160,7 @@ function HomeScreen() {
               imagen={item.imagen}
               cafeinaMg={item.cafeina ?? 0}
               azucarG={item.azucar ?? 0}
-              onPress={() => push({ name: 'detalleConsumo', idConsumo: item.id, idMonster: item.idMonster })}
+              onPress={() => push({ name: 'estadisticas', idMonster: item.idMonster })}
               onEdit={() => setConsumoEditando(item)}
               onDelete={() => eliminarConsumo(item.id)}
             />

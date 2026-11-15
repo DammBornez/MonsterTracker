@@ -79,7 +79,7 @@ function HistoryScreen() {
                     imagen={item.imagen}
                     cafeinaMg={item.cafeina ?? 0}
                     azucarG={item.azucar ?? 0}
-                    onPress={() => push({name: 'detalleConsumo', idConsumo: item.id, idMonster: item.idMonster})}
+                    onPress={() => push({name: 'estadisticas', idMonster: item.idMonster})}
                     onEdit={() => setConsumoEditando(item)}
                     onDelete={() => eliminarConsumo(item.id)}
                     />

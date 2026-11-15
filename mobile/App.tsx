@@ -20,9 +20,6 @@ import HomeScreen from './src/screens/HomeScreen';
 import ScannerScreen from './src/screens/ScannerScreen';
 import HistoryScreen from './src/screens/HistoryScreen'
 import GlossaryScreen from './src/screens/GlossaryScreen'
-import NutrientScreen from './src/screens/NutrientScreen';
-import DayDetailScreen from './src/screens/DayDetailScreen';
-import ConsumoDetailScreen from './src/screens/ConsumoDetailScreen';
 import ProductDetailScreen from './src/screens/ProductDetailScreen';
 import StatsScreen from './src/screens/StatsScreen';
 
@@ -73,12 +70,6 @@ function App() {
 
   function renderRoute(route: Route) {
     switch (route.name) {
-      case 'nutriente':
-        return <NutrientScreen tipo={route.tipo} />;
-      case 'detalleDia':
-        return <DayDetailScreen fecha={route.fecha} />;
-      case 'detalleConsumo':
-        return <ConsumoDetailScreen idConsumo={route.idConsumo} idMonster={route.idMonster} />;
       case 'fichaProducto':
         return <ProductDetailScreen idMonster={route.idMonster} />;
       case 'estadisticas':
