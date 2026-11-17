@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Icono de la app: marco de escáner con la lata (can-soda) en neón.
+       Verde = colors.primary (#78E848), fondo = colors.background (#000000). -->
+  <defs>
+    <!-- Halo neón: copia desenfocada del trazo debajo del trazo nítido -->
+    <filter id="neon" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="blurAncho"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blurCorto"/>
+      <feMerge>
+        <feMergeNode in="blurAncho"/>
+        <feMergeNode in="blurCorto"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Mismo halo para la lata: su grupo va escalado x22, así que el desenfoque va en unidades del viewBox 24x24 (14/22 y 5/22) -->
+    <filter id="neonLata" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.64" result="blurAncho"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.23" result="blurCorto"/>
+      <feMerge>
+        <feMergeNode in="blurAncho"/>
+        <feMergeNode in="blurCorto"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Resplandor suave detrás de la lata -->
+    <radialGradient id="resplandor" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#78E848" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#78E848" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#78E848" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="1024" height="1024" fill="#000000"/>
+
+  <g fill="none" stroke="#78E848" stroke-linecap="round" stroke-linejoin="round" filter="url(#neon)">
+    <!-- Esquinas del visor del escáner -->
+    <g stroke-width="32">
+      <path d="M190 340 V250 A60 60 0 0 1 250 190 H340"/>
+      <path d="M684 190 H774 A60 60 0 0 1 834 250 V340"/>
+      <path d="M834 684 V774 A60 60 0 0 1 774 834 H684"/>
+      <path d="M340 834 H250 A60 60 0 0 1 190 774 V684"/>
+    </g>
+  </g>
+
+  <!-- Resplandor de la lata -->
+  <ellipse cx="512" cy="512" rx="260" ry="320" fill="url(#resplandor)"/>
+
+  <!-- Lata (can-soda.svg, viewBox 24x24 escalado x22 y centrado) -->
+  <g transform="translate(248 248) scale(22)">
+    <!-- Cuerpo de la lata relleno en negro para que el resplandor no se vea a través -->
+    <path d="M7 2 L17 2 L18.664 4.496 A2 2 0 0 1 19 5.606 V18.394 A2 2 0 0 1 18.664 19.504 L17 22 H7 L5.336 19.504 A2 2 0 0 1 5 18.394 V5.606 A2 2 0 0 1 5.336 4.496 Z" fill="#000000"/>
+    <g fill="none" stroke="#78E848" stroke-width="1.4" filter="url(#neonLata)" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m17 22 1.664-2.496a2 2 0 00.336-1.11V5.606a2 2 0 00-.336-1.11L17 2"/>
+      <path d="M18 22H6"/>
+      <path d="M18 2H6"/>
+      <path d="M5 17h14"/>
+      <path d="M5 7h14"/>
+      <path d="m7 22-1.664-2.496A2 2 0 015 18.394V5.606a2 2 0 01.336-1.11L7 2"/>
+    </g>
+  </g>
+</svg>

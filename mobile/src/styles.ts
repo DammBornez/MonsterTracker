@@ -417,8 +417,37 @@ const styles = {
     },
   }),
 
-  // Chips de filtro reutilizables (glosario, historial)
+  // Chips de filtro reutilizables (glosario, historial, estadísticas) + icono de calendario opcional
   filterChips: StyleSheet.create({
+    fila: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    scroll: {
+      flex: 1,
+    },
+    // Botón redondo del calendario, a la derecha de los chips (mismo alto que un chip)
+    calendario: {
+      width: 38,
+      height: 38,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: 999,
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+      backgroundColor: colors.surface,
+    },
+    calendarioActivo: {
+      borderColor: colors.primary,
+      borderWidth: 1,
+    },
+    textoCalendario: {
+      color: colors.primary,
+      fontSize: 13,
+      fontWeight: '600',
+      marginTop: -10,
+      marginBottom: 12,
+    },
     content: {
       paddingVertical: 18,
       gap: 8,
@@ -950,6 +979,55 @@ const styles = {
     time_selected_indicator: {
       backgroundColor: colors.surface,
       borderRadius: 8,
+    },
+    // Modo rango (RangoFechasModal): extremos con `selected`, días intermedios con el relleno
+    range_fill: {
+      backgroundColor: 'rgba(120, 232, 72, 0.18)', // colors.primary al 18%
+    },
+    range_middle_label: {
+      color: colors.text,
+    },
+  }),
+
+  // Modal "Elegir fechas" (usa además los namespaces `modal` y `calendario`)
+  rangoFechas: StyleSheet.create({
+    calendario: {
+      backgroundColor: colors.background,
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderRadius: 14,
+      padding: 8,
+    },
+    resumen: {
+      flexDirection: 'row',
+      alignItems: 'baseline',
+      justifyContent: 'space-between',
+      marginTop: 16,
+    },
+    resumenTexto: {
+      color: colors.primary,
+      fontSize: 16,
+      fontWeight: '700',
+    },
+    resumenDias: {
+      color: colors.textMuted,
+      fontSize: 14,
+    },
+    resumenVacio: {
+      color: colors.textMuted,
+      fontSize: 14,
+    },
+    quitar: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      alignSelf: 'flex-start',
+      gap: 6,
+      marginTop: 12,
+    },
+    quitarTexto: {
+      color: colors.textMuted,
+      fontSize: 14,
+      textDecorationLine: 'underline',
     },
   }),
 

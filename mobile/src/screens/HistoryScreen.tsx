@@ -7,6 +7,7 @@ import ScreenHeader from '../components/ScreenHeader';
 import sharedStyles from '../styles';
 import {useStackNavigation} from '../navigation/StackNavigation';
 import EditarConsumoModal, {ConsumoEditable} from '../components/EditarConsumoModal';
+import RangoFechasModal, {RangoFechas, textoRango} from '../components/RangoFechasModal';
 
 const styles = sharedStyles.history;
 
@@ -33,15 +34,30 @@ function HistoryScreen() {
     const [ultimosConsumos, setUltimosConsumos] = useState<UltimosConsumos[]>([]);
     const [filtro, setFiltro] = useState<string>(FILTRO_TODOS);
     const [consumoEditando, setConsumoEditando] = useState<ConsumoEditable | null>(null);
+    const [rangoFechas, setRangoFechas] = useState<RangoFechas | null>(null); // franja del calendario (tiene prioridad sobre los chips)
+    const [calendarioVisible, setCalendarioVisible] = useState(false);
     const {push} = useStackNavigation();
 
     const consumosFiltrados = useMemo(() => {
+        if (rangoFechas) {
+            const hastaExclusivo = new Date(rangoFechas.hasta);
+            hastaExclusivo.setDate(hastaExclusivo.getDate() + 1); // incluye el último día entero
+            return ultimosConsumos.filter(c => {
+                const fecha = new Date(c.fechaConsumo);
+                return fecha >= rangoFechas.desde && fecha < hastaExclusivo;
+            });
+        }
         const desde = fechaDesde(filtro);
         if (!desde) {
             return ultimosConsumos;
         }
         return ultimosConsumos.filter(c => new Date(c.fechaConsumo) >= desde);
-    }, [ultimosConsumos, filtro]);
+    }, [ultimosConsumos, filtro, rangoFechas]);
+
+    function elegirFiltro(opcion: string) {
+        setRangoFechas(null);
+        setFiltro(opcion);
+    }
 
     useEffect(() => {
         cargarUltimosConsumos();
@@ -68,7 +84,15 @@ function HistoryScreen() {
     return (
         <View style={styles.container}>
             <ScreenHeader title="Historial" subtitle="Cada lata que te has tomado, en orden" />
-            <FilterChips options={FILTROS} selected={filtro} onSelect={setFiltro} horizontalPadding={16} />
+            <FilterChips
+                options={FILTROS}
+                selected={rangoFechas ? '' : filtro}
+                onSelect={elegirFiltro}
+                horizontalPadding={16}
+                onPressCalendario={() => setCalendarioVisible(true)}
+                calendarioActivo={rangoFechas !== null}
+                textoCalendario={rangoFechas ? textoRango(rangoFechas) : undefined}
+            />
             <FlatList
                 data={consumosFiltrados}
                 keyExtractor={item => item.id.toString()}
@@ -89,6 +113,13 @@ function HistoryScreen() {
                 consumo={consumoEditando}
                 onClose={() => setConsumoEditando(null)}
                 onGuardado={() => { setConsumoEditando(null); cargarUltimosConsumos(); }}
+            />
+            <RangoFechasModal
+                visible={calendarioVisible}
+                rango={rangoFechas}
+                onClose={() => setCalendarioVisible(false)}
+                onAplicar={r => { setRangoFechas(r); setCalendarioVisible(false); }}
+                onQuitar={() => { setRangoFechas(null); setCalendarioVisible(false); }}
             />
         </View>
     );

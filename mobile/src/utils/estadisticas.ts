@@ -37,6 +37,15 @@ export function calcularPeriodo(rango: Rango, primerConsumo: string | null): Per
     return { inicio, fin, numDias, inicioAnterior: inicio.subtract(numDias, 'day') };
 }
 
+/** Periodo de una franja elegida en el calendario (ambos días incluidos). Se compara con
+ *  los mismos días justo antes, igual que los rangos de N días. */
+export function periodoPersonalizado(desde: Date, hasta: Date): Periodo {
+    const inicio = dayjs(desde).startOf('day');
+    const fin = dayjs(hasta).startOf('day').add(1, 'day');
+    const numDias = fin.diff(inicio, 'day');
+    return { inicio, fin, numDias, inicioAnterior: inicio.subtract(numDias, 'day') };
+}
+
 /** Clave de día YYYY-MM-DD en hora local (mismo formato que DATE(..., 'localtime') en SQLite). */
 export function claveDia(d: Dayjs): string {
     return d.format('YYYY-MM-DD');

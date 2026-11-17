@@ -11,6 +11,7 @@ import { Image, ScrollView, Text, ToastAndroid, View } from 'react-native';
 import { SvgProps } from 'react-native-svg';
 import DetailHeader from '../components/DetailHeader';
 import FilterChips from '../components/FilterChips';
+import RangoFechasModal, { RangoFechas, textoRango } from '../components/RangoFechasModal';
 import ProgressBar from '../components/ProgressBar';
 import EvolucionDiariaChart from '../components/EvolucionDiariaChart';
 import DonutChart from '../components/DonutChart';
@@ -33,9 +34,9 @@ import { getSerieDiaria, getDistribucionSabores, getDiasConConsumo, getPrimerCon
 import { getCatalogoByIdLocal } from '../database/catalogRepository';
 import type { CatalogoResponse } from '../services/catalogApi';
 import {
-    Rango, RANGOS, calcularPeriodo, claveDia, rellenarSerie, sumar, variacion, mediaYDesviacion,
+    Rango, RANGOS, calcularPeriodo, periodoPersonalizado, claveDia, rellenarSerie, sumar, variacion, mediaYDesviacion,
     maximoDiario, diasSinConsumo, calcularRacha, agruparSabores, formatear, fechaCorta,
-    Totales, SaborDistribucion,
+    Totales, SaborDistribucion, Periodo,
 } from '../utils/estadisticas';
 
 const styles = sharedStyles.stats;
@@ -57,6 +58,8 @@ function StatsScreen({ idMonster }: Props) {
     const [rango, setRango] = useState<Rango>('21 días');
     const [datos, setDatos] = useState<Datos | null>(null);
     const [productoFiltro, setProductoFiltro] = useState<CatalogoResponse | null>(null);
+    const [rangoFechas, setRangoFechas] = useState<RangoFechas | null>(null); // franja del calendario (tiene prioridad sobre los chips)
+    const [calendarioVisible, setCalendarioVisible] = useState(false);
 
     useEffect(() => {
         if (idMonster === undefined) {
@@ -72,8 +75,13 @@ function StatsScreen({ idMonster }: Props) {
         let cancelado = false; // evita pintar datos de un rango anterior si se cambia rápido de filtro
         async function cargar() {
             try {
-                const primerConsumo = rango === 'Todo' ? await getPrimerConsumo() : null;
-                const periodo = calcularPeriodo(rango, primerConsumo);
+                let periodo: Periodo;
+                if (rangoFechas) {
+                    periodo = periodoPersonalizado(rangoFechas.desde, rangoFechas.hasta);
+                } else {
+                    const primerConsumo = rango === 'Todo' ? await getPrimerConsumo() : null;
+                    periodo = calcularPeriodo(rango, primerConsumo);
+                }
                 const desde = periodo.inicioAnterior ?? periodo.inicio;
 
                 const [filas, distribucion, dias] = await Promise.all([
@@ -105,15 +113,40 @@ function StatsScreen({ idMonster }: Props) {
         }
         cargar();
         return () => { cancelado = true; };
-    }, [rango, idMonster]);
+    }, [rango, rangoFechas, idMonster]);
 
-    const textoComparacion = rango === 'Todo' ? null : `vs. ${rango} anteriores`;
+    function elegirRango(opcion: string) {
+        setRangoFechas(null);
+        setRango(opcion as Rango);
+    }
+
+    let textoComparacion: string | null;
+    if (rangoFechas) {
+        textoComparacion = datos ? `vs. ${datos.numDias} ${datos.numDias === 1 ? 'día anterior' : 'días anteriores'}` : null;
+    } else {
+        textoComparacion = rango === 'Todo' ? null : `vs. ${rango} anteriores`;
+    }
 
     return (
         <View style={styles.container}>
             <DetailHeader title="Estadísticas de consumo" />
             {productoFiltro && <ProductoFiltrado producto={productoFiltro} />}
-            <FilterChips options={RANGOS} selected={rango} onSelect={r => setRango(r as Rango)} horizontalPadding={16} />
+            <FilterChips
+                options={RANGOS}
+                selected={rangoFechas ? '' : rango}
+                onSelect={elegirRango}
+                horizontalPadding={16}
+                onPressCalendario={() => setCalendarioVisible(true)}
+                calendarioActivo={rangoFechas !== null}
+                textoCalendario={rangoFechas ? textoRango(rangoFechas) : undefined}
+            />
+            <RangoFechasModal
+                visible={calendarioVisible}
+                rango={rangoFechas}
+                onClose={() => setCalendarioVisible(false)}
+                onAplicar={r => { setRangoFechas(r); setCalendarioVisible(false); }}
+                onQuitar={() => { setRangoFechas(null); setCalendarioVisible(false); }}
+            />
 
             {datos && (
                 <ScrollView contentContainerStyle={styles.contenido}>
