@@ -5,7 +5,8 @@
 
 export type Route =
   | { name: 'fichaProducto'; idMonster: number }
-  | { name: 'estadisticas'; idMonster?: number }; // idMonster → filtrada por ese producto
+  | { name: 'estadisticas'; idMonster?: number } // idMonster → filtrada por ese producto
+  | { name: 'detalleConsumo'; idConsumo: number };
 
 /**
  * Apila una vista. Si ya hay una vista del mismo tipo en la pila, se vuelve a

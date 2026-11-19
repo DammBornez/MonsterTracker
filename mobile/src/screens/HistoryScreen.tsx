@@ -36,7 +36,7 @@ function HistoryScreen() {
     const [consumoEditando, setConsumoEditando] = useState<ConsumoEditable | null>(null);
     const [rangoFechas, setRangoFechas] = useState<RangoFechas | null>(null); // franja del calendario (tiene prioridad sobre los chips)
     const [calendarioVisible, setCalendarioVisible] = useState(false);
-    const {push} = useStackNavigation();
+    const {push, datosVersion} = useStackNavigation();
 
     const consumosFiltrados = useMemo(() => {
         if (rangoFechas) {
@@ -59,9 +59,10 @@ function HistoryScreen() {
         setFiltro(opcion);
     }
 
+    // datosVersion cambia al editar/borrar un consumo desde su vista de detalle
     useEffect(() => {
         cargarUltimosConsumos();
-    }, []);
+    }, [datosVersion]);
 
     async function cargarUltimosConsumos() {
         try{
@@ -103,7 +104,7 @@ function HistoryScreen() {
                     imagen={item.imagen}
                     cafeinaMg={item.cafeina ?? 0}
                     azucarG={item.azucar ?? 0}
-                    onPress={() => push({name: 'estadisticas', idMonster: item.idMonster})}
+                    onPress={() => push({name: 'detalleConsumo', idConsumo: item.id})}
                     onEdit={() => setConsumoEditando(item)}
                     onDelete={() => eliminarConsumo(item.id)}
                     />

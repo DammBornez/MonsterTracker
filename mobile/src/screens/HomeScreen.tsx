@@ -41,11 +41,12 @@ function HomeScreen() {
   const [consumoPorFecha, setConsumoPorFecha] = useState<{date: string; count: number}[]>([]);
   const [ultimosConsumos, setUltimosConsumos] = useState<UltimosConsumos[]>([]);
   const [consumoEditando, setConsumoEditando] = useState<ConsumoEditable | null>(null);
-  const { push } = useStackNavigation();
+  const { push, datosVersion } = useStackNavigation();
 
+  // datosVersion cambia al editar/borrar un consumo desde su vista de detalle
   useEffect(() => {
     cargarDatos();
-  }, []);
+  }, [datosVersion]);
 
   function cargarDatos() {
     cargarResumen();
@@ -160,7 +161,7 @@ function HomeScreen() {
               imagen={item.imagen}
               cafeinaMg={item.cafeina ?? 0}
               azucarG={item.azucar ?? 0}
-              onPress={() => push({ name: 'estadisticas', idMonster: item.idMonster })}
+              onPress={() => push({ name: 'detalleConsumo', idConsumo: item.id })}
               onEdit={() => setConsumoEditando(item)}
               onDelete={() => eliminarConsumo(item.id)}
             />

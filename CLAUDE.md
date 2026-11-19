@@ -7,11 +7,12 @@ Escanear el código de barras de la lata → se registra un consumo con fecha �
 
 ## Alcance de la Alfa
 
-Escaneo de código de barras, introducción manual de código de barras, contador total de latas consumidas + contadores de calorías/azúcar/cafeína, mapa de calor de consumos por día (bloques fijos de 4 meses: ene-abr, may-ago, sep-dic).
+Escaneo de código de barras, introducción manual de código de barras, contador total de latas consumidas + contadores de azúcar/cafeína, mapa de calor de consumos por día (bloques fijos de 4 meses: ene-abr, may-ago, sep-dic).
 
 - **Decisión (2026-11-14)**: se saca de la Alfa el alta de latas no reconocidas (formulario rápido de alta / catálogo completable desde el móvil). Un código que no está en el catálogo se ignora en silencio en el escáner; el catálogo se amplía desde la herramienta de curación del PC.
 - Tras un escaneo reconocido, la app registra el consumo y vuelve a la pantalla de Inicio (desmonta la cámara para evitar escaneos múltiples).
 - El endpoint de estadísticas agregadas por día (`GroupBy` en EF Core) se construye en la **fase 1** (backend base), no se espera a la fase 5 — el mapa de calor y los contadores dependen de él.
+- **Decisión (2026-11-19)**: se descarta el contador de calorías — los contadores de la Alfa son latas, azúcar y cafeína (ya cubiertos en Estadísticas). `Calorías` sigue en `Nutricion` como dato del catálogo, solo no se muestra como contador.
 - **Decisión (2026-10-12)**: se descarta el gasto acumulado — se eliminan `Precio`, `Moneda` y `DescripcionFuenteUrl` de `Catalogo` (backend y BD local del móvil).
 
 - **Hecho (2026-11-15)**: edición y borrado de entradas de consumo (antes "pendiente de decidir") — pulsación larga en las filas de Inicio/Historial.
@@ -96,7 +97,6 @@ Este proyecto es el portfolio central del plan de estudio del usuario hacia Desa
   - **Estilos de ventanas unificados**: namespace `modal` en `styles.ts` (tarjeta, cabecera con icono/subtítulo/cerrar, botones Cancelar con borde + acción en verde), compartido por el modal de edición y el de entrada manual del escáner. Calendario con los colores de la app en el namespace `calendario`.
   - Limpieza: quitada una consulta sobrante (`getConsumosLocal`) en `HistoryScreen`. La función sigue en el repositorio, ahora sin uso.
 - **Pendiente / siguiente**:
-  - Contadores **totales** de la Alfa (latas totales, calorías/azúcar/cafeína acumuladas): ahora solo hay los del día.
   - Pantallas que existen solo como esqueleto: `StatsScreen`, `ConsumoDetailScreen`, `DayDetailScreen`, `NutrientScreen`, `HeatmapScreen`.
   - El usuario mencionó un **segundo sitio** para la opción de eliminar entradas que aún no ha concretado (¿Detalle de consumo?).
   - Limpieza menor: `// TODO` obsoleto en `ProductDetailScreen.tsx` (el botón ya funciona); `services/catalogApi.ts`/`consumoApi.ts` solo se usan para tipos; el código manual `DELETE` del escáner (reinicia la BD) es solo para pruebas.

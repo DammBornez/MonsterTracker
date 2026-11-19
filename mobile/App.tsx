@@ -22,10 +22,12 @@ import HistoryScreen from './src/screens/HistoryScreen'
 import GlossaryScreen from './src/screens/GlossaryScreen'
 import ProductDetailScreen from './src/screens/ProductDetailScreen';
 import StatsScreen from './src/screens/StatsScreen';
+import ConsumoDetailScreen from './src/screens/ConsumoDetailScreen';
 
 function App() {
   const [activeTab, setActiveTab] = useState<TabKey>('inicio');
   const [stack, setStack] = useState<Route[]>([]);
+  const [datosVersion, setDatosVersion] = useState(0); // sube al editar/borrar desde una vista de detalle
   const activeLabel = TABS.find(tab => tab.key === activeTab)?.label ?? '';
   const currentRoute = stack.length > 0 ? stack[stack.length - 1] : null;
 
@@ -33,6 +35,8 @@ function App() {
     push: (route: Route) => setStack(prev => pushRoute(prev, route)),
     goBack: () => setStack(prev => prev.slice(0, -1)),
     goToTab: (tab: TabKey) => selectTab(tab),
+    datosVersion,
+    notificarCambioDatos: () => setDatosVersion(v => v + 1),
   };
 
   // Atrás de Android: desapila; sin vistas de detalle, comportamiento por defecto
@@ -74,6 +78,8 @@ function App() {
         return <ProductDetailScreen idMonster={route.idMonster} />;
       case 'estadisticas':
         return <StatsScreen idMonster={route.idMonster} />;
+      case 'detalleConsumo':
+        return <ConsumoDetailScreen idConsumo={route.idConsumo} />;
     }
   }
 

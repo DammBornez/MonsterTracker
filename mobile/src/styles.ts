@@ -1453,6 +1453,330 @@ const styles = {
       marginLeft: -6,
     },
   }),
+
+  // Detalle de una entrada del historial (ConsumoDetailScreen)
+  consumoDetail: StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: colors.background,
+    },
+    scrollContent: {
+      paddingBottom: 24,
+    },
+    hero: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 16,
+      paddingBottom: 20,
+    },
+    heroImagen: {
+      width: 90,
+      height: 160,
+    },
+    heroTexts: {
+      flex: 1,
+      marginLeft: 16,
+    },
+    categoriaPill: {
+      alignSelf: 'flex-start',
+      paddingHorizontal: 10,
+      paddingVertical: 3,
+      borderRadius: 999,
+      backgroundColor: colors.primary,
+      marginBottom: 8,
+    },
+    categoriaPillText: {
+      color: colors.background,
+      fontSize: 13,
+      fontWeight: '700',
+    },
+    heroSabor: {
+      color: colors.text,
+      fontSize: 24,
+      fontWeight: '800',
+    },
+    heroFechaRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+      marginTop: 6,
+    },
+    heroFecha: {
+      color: colors.textMuted,
+      fontSize: 14,
+    },
+    heroStats: {
+      flexDirection: 'row',
+      gap: 16,
+      marginTop: 12,
+    },
+    miniStat: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+    },
+    miniStatValor: {
+      color: colors.text,
+      fontSize: 18,
+      fontWeight: '700',
+    },
+    miniStatUnidad: {
+      fontSize: 14,
+      fontWeight: '700',
+    },
+    fichaButton: {
+      alignSelf: 'flex-start',
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 4,
+      marginTop: 14,
+      paddingLeft: 14,
+      paddingRight: 10,
+      minHeight: 40,
+      borderRadius: 999,
+      borderColor: colors.border,
+      borderWidth: 1,
+    },
+    fichaButtonText: {
+      color: colors.text,
+      fontSize: 14,
+      fontWeight: '600',
+    },
+    card: {
+      marginHorizontal: 16,
+      marginBottom: 12,
+      padding: 16,
+      backgroundColor: colors.surface,
+      borderRadius: 16,
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+    },
+    cardHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+    },
+    cardTitle: {
+      flex: 1,
+      color: colors.text,
+      fontSize: 17,
+      fontWeight: '700',
+    },
+    cardHeaderNote: {
+      color: colors.textMuted,
+      fontSize: 13,
+    },
+    cardHeaderDivider: {
+      height: StyleSheet.hairlineWidth,
+      backgroundColor: colors.border,
+      marginVertical: 12,
+    },
+    // Tarjeta "Tu Nª lata de …" / "Desbloqueaste este sabor"
+    saborCard: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 14,
+    },
+    saborCardDestacada: {
+      borderColor: colors.primary,
+      borderWidth: 1,
+    },
+    saborIcon: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.background,
+      borderColor: colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+    },
+    saborIconDestacado: {
+      backgroundColor: colors.primary,
+      borderColor: colors.primary,
+    },
+    saborTexts: {
+      flex: 1,
+    },
+    saborTitulo: {
+      color: colors.text,
+      fontSize: 16,
+      fontWeight: '700',
+    },
+    saborSubtitulo: {
+      color: colors.textMuted,
+      fontSize: 13,
+      marginTop: 2,
+    },
+    // Barras de aportación al día (cafeína / azúcar)
+    barra: {
+      marginBottom: 14,
+    },
+    barraLabelRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+    },
+    barraLabel: {
+      flex: 1,
+      color: colors.text,
+      fontSize: 14,
+    },
+    barraValor: {
+      color: colors.text,
+      fontSize: 15,
+      fontWeight: '700',
+    },
+    barraMax: {
+      color: colors.textMuted,
+      fontSize: 13,
+      fontWeight: '400',
+    },
+    barraTrack: {
+      flexDirection: 'row',
+      height: 8,
+      borderRadius: 4,
+      marginTop: 8,
+      backgroundColor: colors.border,
+      overflow: 'hidden',
+    },
+    barraSegmento: {
+      height: '100%',
+    },
+    barraSegmentoAntes: {
+      opacity: 0.35,   // lo que ya llevabas ese día, atenuado frente a lo que añade esta lata
+    },
+    barraNota: {
+      color: colors.textMuted,
+      fontSize: 12,
+      marginTop: 6,
+    },
+    barraNotaAviso: {
+      color: colors.warning,
+    },
+    totalDia: {
+      color: colors.textMuted,
+      fontSize: 13,
+      marginTop: 2,
+    },
+    // Ritmo
+    ritmoRow: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      gap: 10,
+    },
+    ritmoRowSeparada: {
+      marginTop: 14,
+    },
+    ritmoTexts: {
+      flex: 1,
+    },
+    ritmoValor: {
+      flex: 1,
+      color: colors.text,
+      fontSize: 15,
+      fontWeight: '600',
+    },
+    ritmoNota: {
+      color: colors.textMuted,
+      fontSize: 12,
+      marginTop: 4,
+    },
+    // Latas del mismo día (sin navegación)
+    lataRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      paddingVertical: 8,
+      paddingHorizontal: 8,
+      borderRadius: 12,
+      borderColor: 'transparent',
+      borderWidth: 1,
+    },
+    lataRowActual: {
+      borderColor: colors.primary,
+      backgroundColor: colors.background,
+    },
+    lataHora: {
+      width: 44,
+      color: colors.textMuted,
+      fontSize: 13,
+      fontWeight: '600',
+    },
+    lataImagen: {
+      width: 24,
+      height: 36,
+    },
+    lataSabor: {
+      flex: 1,
+      color: colors.text,
+      fontSize: 15,
+    },
+    lataPill: {
+      paddingHorizontal: 8,
+      paddingVertical: 2,
+      borderRadius: 999,
+      backgroundColor: colors.primary,
+    },
+    lataPillText: {
+      color: colors.background,
+      fontSize: 11,
+      fontWeight: '700',
+    },
+    lataCafeina: {
+      color: colors.textMuted,
+      fontSize: 13,
+      minWidth: 56,
+      textAlign: 'right',
+    },
+    // Acciones
+    footer: {
+      flexDirection: 'row',
+      gap: 12,
+      paddingHorizontal: 16,
+      paddingTop: 8,
+      paddingBottom: 12,
+      backgroundColor: colors.background,
+    },
+    editButton: {
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 8,
+      minHeight: 52,
+      borderRadius: 16,
+      borderColor: colors.border,
+      borderWidth: 1,
+    },
+    editButtonText: {
+      color: colors.text,
+      fontSize: 16,
+      fontWeight: '700',
+    },
+    deleteButton: {
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 8,
+      minHeight: 52,
+      borderRadius: 16,
+      borderColor: colors.danger,
+      borderWidth: 1,
+    },
+    deleteButtonConfirmando: {
+      backgroundColor: colors.danger,
+    },
+    deleteButtonText: {
+      color: colors.danger,
+      fontSize: 16,
+      fontWeight: '700',
+    },
+    deleteButtonTextConfirmando: {
+      color: colors.text,
+    },
+  }),
 };
 
 export default styles;

@@ -2,6 +2,7 @@ import type {ImageSourcePropType} from 'react-native';
 import {getDatabase} from './db';
 import type {ConsumoResponse} from '../services/consumoApi';
 import imagenesMonster from '../assets/imagenesMonster';
+import {CAFEINA_VIDA_MEDIA_H, CAFEINA_HORAS_ESTIMACION} from '../config/config';
 
 export type ConsumoConSabor = ConsumoResponse & {
   sabor: string | null;
@@ -12,6 +13,119 @@ export type UltimosConsumos = ConsumoConSabor & {
   cafeina: number | null;
   azucar: number | null;
 };
+
+/** Una lata del mismo día que la entrada (incluida ella misma). */
+export type LataDelDia = {
+  id: number;
+  sabor: string;
+  fechaConsumo: string;   // ISO, igual que Consumos.FechaConsumo
+  cafeinaMg: number;      // por lata × cantidad (0 si no hay dato)
+  azucarG: number;
+};
+
+/** Datos de la vista Detalle de consumo (ConsumoDetailScreen). */
+export type DetalleConsumo = {
+  id: number;
+  idMonster: number;
+  fechaConsumo: string;
+  sabor: string;
+  categoria: string | null;
+  cafeinaMg: number | null;           // de esta entrada (null = sin dato en Nutricion)
+  azucarG: number | null;
+  latasDelDia: LataDelDia[];          // todas las del día local, ordenadas por hora (e Id)
+  fechaAnterior: string | null;       // consumo inmediatamente anterior (cualquier día); null = es la primera registrada
+  numeroDelSabor: number;             // 1 = primera vez con ese producto
+  cafeinaRestanteMg: number | null;   // estimación para entradas recientes; null = no se muestra
+};
+
+/** Detalle de una entrada del historial, o null si ya no existe (p. ej. se acaba de borrar). */
+export async function getDetalleConsumo(idConsumo: number): Promise<DetalleConsumo | null> {
+  const db = await getDatabase();
+
+  // a. La entrada en sí
+  const [entrada] = await db.executeSql(`
+      SELECT con.Id, con.IdMonster, con.FechaConsumo, con.Cantidad, cat.Sabor, cat.Nombre, cat.Categoria, n.Cafeina, n.Azucar
+      FROM Consumos con
+      JOIN Catalogo cat ON cat.Id = con.IdMonster
+      LEFT JOIN Nutricion n ON n.IdMonster = con.IdMonster
+      WHERE con.Id = ?
+  `, [idConsumo]);
+  if (entrada.rows.length === 0) {
+    return null;
+  }
+
+  const row = entrada.rows.item(0);
+  const fechaConsumo = row.FechaConsumo;
+  const idMonster = row.IdMonster;
+  const id = row.Id;
+  const sabor = row.Sabor ?? row.Nombre;
+  const cafeinaMg = row.Cafeina == null ? null : row.Cafeina * row.Cantidad;
+  const azucarG = row.Azucar == null ? null : row.Azucar * row.Cantidad;
+  const categoria = row.Categoria;
+
+  // b. Latas del mismo día (hora local), incluida esta
+  const [latas] = await db.executeSql(`
+    SELECT con.Id, con.FechaConsumo, con.Cantidad,
+    COALESCE(cat.Sabor, cat.Nombre) AS Sabor,
+    n.Cafeina, n.Azucar
+    FROM Consumos con
+    LEFT JOIN Catalogo cat ON cat.Id = con.IdMonster
+    LEFT JOIN Nutricion n ON n.IdMonster = con.IdMonster
+    WHERE DATE(con.FechaConsumo, 'localtime') = DATE(?, 'localtime')
+    ORDER BY con.FechaConsumo, con.Id
+  `, [fechaConsumo]);
+
+  const latasDelDia: LataDelDia[] = [];
+  for (let i = 0; i < latas.rows.length; i++) {
+    const fila = latas.rows.item(i);
+    latasDelDia.push({
+      id: fila.Id,
+      sabor: fila.Sabor,
+      fechaConsumo: fila.FechaConsumo,
+      cafeinaMg: (fila.Cafeina ?? 0) * fila.Cantidad,
+      azucarG: (fila.Azucar ?? 0) * fila.Cantidad,
+    });
+  }
+
+  // c. Consumo inmediatamente anterior (cualquier día). Con la misma fecha exacta
+  //    (posible al editar) desempata el Id: cuenta como anterior la de Id menor.
+  const [anterior] = await db.executeSql(`
+    SELECT FechaConsumo
+    FROM Consumos
+    WHERE FechaConsumo < ? OR (FechaConsumo = ? AND Id < ?)
+    ORDER BY FechaConsumo DESC, Id DESC
+    LIMIT 1
+  `, [fechaConsumo, fechaConsumo, id]);
+  const fechaAnterior: string | null = anterior.rows.length > 0 ? anterior.rows.item(0).FechaConsumo : null;
+
+  // d. Qué número de lata de este producto es (1 = la que lo desbloqueó), mismo desempate
+  const [numero] = await db.executeSql(`
+    SELECT COUNT(*) AS Numero
+    FROM Consumos
+    WHERE IdMonster = ? AND (FechaConsumo < ? OR (FechaConsumo = ? AND Id <= ?))
+  `, [idMonster, fechaConsumo, fechaConsumo, id]);
+  const numeroDelSabor: number = numero.rows.item(0).Numero;
+
+  // e. Cafeína de esta lata que sigue en el cuerpo: estimación por vida media, solo en las últimas horas
+  const horas = (Date.now() - new Date(fechaConsumo).getTime()) / (60 * 60 * 1000);
+  const cafeinaRestanteMg = cafeinaMg !== null && horas >= 0 && horas < CAFEINA_HORAS_ESTIMACION
+    ? cafeinaMg * Math.pow(0.5, horas / CAFEINA_VIDA_MEDIA_H)
+    : null;
+
+  return {
+    id,
+    idMonster,
+    fechaConsumo,
+    sabor,
+    categoria,
+    cafeinaMg,
+    azucarG,
+    latasDelDia,
+    fechaAnterior,
+    numeroDelSabor,
+    cafeinaRestanteMg,
+  };
+}
 
 /** Equivalente local de postConsumo (consumoApi.ts) — misma firma, inserta
  *  en la BD del teléfono en vez de llamar a la API remota. */
