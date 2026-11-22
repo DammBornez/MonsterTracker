@@ -97,6 +97,7 @@ function HistoryScreen() {
             <FlatList
                 data={consumosFiltrados}
                 keyExtractor={item => item.id.toString()}
+                removeClippedSubviews={false} // ver nota en GlossaryScreen.tsx (cierre en release con Fabric)
                 renderItem={({item}) => (
                     <ConsumoCustomRow
                     sabor={item.sabor ?? 'Desconocido'}

@@ -101,9 +101,13 @@ function GlossaryScreen() {
                 </View>
             </View>
             <FilterChips options={FILTROS} selected={filtro} onSelect={setFiltro} horizontalPadding={20} />
+            {/* removeClippedSubviews={false}: con Fabric, el recorte de vistas fuera de pantalla
+                (activado por defecto en Android) descuadra los hijos nativos y cierra la app en release
+                ("addViewAt: failed to insert view ... IndexOutOfBoundsException"). */}
             <FlatList
                 data={itemsFiltrados}
                 keyExtractor={item => String(item.id)}
+                removeClippedSubviews={false}
                 numColumns={3}
                 columnWrapperStyle={styles.gridRow}
                 contentContainerStyle={styles.gridContent}
