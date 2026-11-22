@@ -3,7 +3,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
-import { Modal, Pressable, StyleSheet, Text, TextInput, ToastAndroid, View } from 'react-native';
+import { AppState, Modal, Pressable, StyleSheet, Text, TextInput, ToastAndroid, View } from 'react-native';
 import { Camera, useCameraDevice, useCodeScanner } from 'react-native-vision-camera'
 import { CodeScanner } from 'react-native-vision-camera';
 import { useCameraPermission } from 'react-native-vision-camera'
@@ -17,13 +17,26 @@ import colors from '../colors';
 const styles = sharedStyles.scanner;
 const modalStyles = sharedStyles.modal;
 
+/** true mientras la app está en primer plano (AppState 'active'). */
+function useIsForeground(): boolean {
+    const [isForeground, setIsForeground] = useState(AppState.currentState === 'active');
+
+    useEffect(() => {
+        const sub = AppState.addEventListener('change', state => setIsForeground(state === 'active'));
+        return () => sub.remove();
+    }, []);
+
+    return isForeground;
+}
 
 function ScannerScreen() {
 
     const { hasPermission, requestPermission } = useCameraPermission()
-    //const isFocused = useIsFocused()
-    //const isForeground = useIsForeground()
-    const isActive = true //isFocused && isForeground
+    // Solo en primer plano: el diálogo de permisos manda la app a segundo plano y la ventana
+    // se recoloca; si la cámara arranca entonces, la vista previa se queda con el tamaño
+    // antiguo (franja negra abajo). Así arranca al volver, con el tamaño definitivo.
+    // (No hace falta "isFocused": al cambiar de pestaña la pantalla se desmonta entera.)
+    const isActive = useIsForeground()
     const device = useCameraDevice('back');
     const isProcessing = useRef(false);
     const lastScanned = useRef<{ barcode: string; at: number } | null>(null);
@@ -100,7 +113,10 @@ function ScannerScreen() {
     if (device == null) return null
 
     return (
-        <View style={{ flex: 1 }}>
+        // collapsable={false}: que React Native no elimine esta vista. VisionCamera recoloca la
+        // cámara en (0, 0) de su padre al añadir la vista previa; si el padre fuera el contenedor
+        // de fuera, quedaría por detrás de la barra de estado y con una franja negra abajo.
+        <View style={{ flex: 1 }} collapsable={false}>
             <Camera
               style={StyleSheet.absoluteFill}
               device={device}

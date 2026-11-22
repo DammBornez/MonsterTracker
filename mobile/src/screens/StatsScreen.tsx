@@ -17,7 +17,7 @@ import EvolucionDiariaChart from '../components/EvolucionDiariaChart';
 import DonutChart from '../components/DonutChart';
 import EnergyIcon from '../assets/icons/energy.svg';
 import SugarIcon from '../assets/icons/sugar.svg';
-import CupSodaIcon from '../assets/icons/cup-soda.svg';
+import CanSodaIcon from '../assets/icons/can-soda.svg';
 import ChartLineIcon from '../assets/icons/chart-line.svg';
 import CoffeeIcon from '../assets/icons/coffee.svg';
 import CalendarCheckIcon from '../assets/icons/calendar-check.svg';
@@ -173,7 +173,7 @@ function StatsScreen({ idMonster }: Props) {
                             comparacion={textoComparacion}
                         />
                         <TarjetaTotal
-                            Icon={CupSodaIcon}
+                            Icon={CanSodaIcon}
                             color={colors.text}
                             titulo="Latas consumidas"
                             valor={formatear(datos.totales.latas)}
@@ -310,7 +310,7 @@ function MetricasDiarias({ serie }: { serie: StatsDia[] }) {
                 valor={`${formatear(cafeina.media)} mg`} detalle={`(± ${formatear(cafeina.desviacion)} mg)`} />
             <TarjetaMetrica Icon={SugarIcon} color={colors.secondary} titulo="Media diaria (azúcar)"
                 valor={`${formatear(azucar.media)} g`} detalle={`(± ${formatear(azucar.desviacion)} g)`} />
-            <TarjetaMetrica Icon={CupSodaIcon} color={colors.text} titulo="Máximo diario"
+            <TarjetaMetrica Icon={CanSodaIcon} color={colors.text} titulo="Máximo diario"
                 valor={maximo ? `${formatear(maximo.cafeinaMg)} mg` : '—'} detalle={maximo ? `(${fechaCorta(maximo.dia)})` : ''} />
             <TarjetaMetrica Icon={CalendarCheckIcon} color={colors.primary} titulo="Días sin consumo"
                 valor={formatear(sinConsumo)} detalle={`(${formatear(pctSinConsumo, 1)}%)`} />
